@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 # Preview stays out of search engines until launch (remove at go-live with PUBLIC_NOINDEX=false)
 [[headers]]
   for = "/*"
