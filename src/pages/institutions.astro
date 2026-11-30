@@ -1,0 +1,116 @@
+---
+// For institutions, fleets and tenders: the facts a purchase file needs, all from content/*.json, plus the tender pack ZIP.
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, CLIENTS, CERTS, AWARDS, TESTS, RANGES, inRange, ahRange, products, wa } from '../data/site';
+const size = (u: string) => { try { const b = fs.statSync(new URL(`../../public${u}`, import.meta.url)).size; return b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`; } catch { return ''; } };
+const PACK = '/docs/kaycee-tender-pack.zip';
+const ALL = '/docs/spec/kaycee-all-spec-sheets.pdf';
+const certRow = (c: any) => c.rows.filter((r: any) => /no\./i.test(r.label)).map((r: any) => `${r.label} ${r.value}`).join(' · ');
+const zed = (CERTS as any[]).find((c) => /ZED/.test(c.t));
+const udyam = zed?.rows.find((r: any) => /Udyam/i.test(r.label))?.value;
+const facts: [string, string][] = [
+  ['Manufacturer', SITE.company],
+  ['Brand', 'Kaycee'],
+  ['Making batteries since', String(SITE.since)],
+  ['Plant and registered office', SITE.address],
+  ['Production', `${SITE.monthly} batteries a month`],
+  ['Range', `${products.length} models in ${RANGES.length} ranges: ${RANGES.map((r) => r.name).join(', ')}`],
+  ...(CERTS as any[]).map((c) => [c.t, `${c.sub}${certRow(c) ? ` · ${certRow(c)}` : ''}`] as [string, string]),
+  ...(udyam ? [['Udyam registration', udyam] as [string, string]] : []),
+  ['Dealer network', `${SITE.retailers} retailers and wholesalers`],
+];
+const waText = 'Hi Kaycee, I am buying batteries for an institution / tender. Please contact me. Details: ';
+---
+<Base title="For Institutions & Tenders: Bulk Battery Supply" description={`Battery supply for institutions, fleets and tenders from ${SITE.company}, Jalandhar: ISO 9001, ISO 14001 and MSME ZED Silver certified, ${SITE.monthly} batteries a month. Download the tender pack.`} waText={waText}>
+  <PageHero title="Batteries for institutions, fleets and tenders" lead="Action Batteries is a regular supplier to the Ministry of Defence, state roadways, railways, port trusts and many more government and private institutions. Everything your purchase file needs is on this page." crumbs={[['Institutions & tenders']]} eyebrow="Bulk & government buyers">
+    <div class="btns" style="margin-top:22px">
+      <a class="btn btn-y" href={PACK} download><Icon name="download" />Download the tender pack <span style="opacity:.7;font-weight:500">ZIP · {size(PACK)}</span></a>
+      <a class="btn btn-ghost" href="/enquiry/"><Icon name="list" />Send a bulk enquiry</a>
+    </div>
+  </PageHero>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="eyebrow">Who we supply</div>
+      <h2>Trusted where a failure is not an option</h2>
+      <div class="logos" style="margin-top:24px">
+        {CLIENTS.map((c) => <div class="it"><figure><img src={c.img} alt={c.n} loading="lazy" /></figure><figcaption>{c.n}</figcaption></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap inst">
+      <div>
+        <div class="eyebrow">For your purchase file</div>
+        <h2>Company facts</h2>
+        <div class="tscroll" style="margin-top:18px"><table class="tbl kv"><tbody>{facts.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+      </div>
+      <aside class="packbox">
+        <span class="ic"><Icon name="file" /></span>
+        <h3>Tender pack</h3>
+        <p>One ZIP file with everything below, ready to attach to a tender or purchase file.</p>
+        <ul>
+          <li><a href={ALL} download>All {products.length} spec sheets (one PDF)</a><small>{size(ALL)}</small></li>
+          <li><a href="/docs/kaycee-catalogue.pdf" download>Kaycee catalogue</a><small>{size('/docs/kaycee-catalogue.pdf')}</small></li>
+          {(CERTS as any[]).map((c) => <li><a href={c.pdf} download>{c.t} certificate</a><small>{size(c.pdf)}</small></li>)}
+        </ul>
+        <a class="btn btn-y wide" href={PACK} download><Icon name="download" />Download all · {size(PACK)}</a>
+        <p class="fine">Need another document for your file? <a href={wa('Hi Kaycee, I need a document for a tender / purchase file: ')} target="_blank" rel="noopener">Ask us on WhatsApp</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="eyebrow">Tested in our own lab</div>
+        <h2>Our testing lab</h2>
+        <p class="muted">Every Kaycee battery is made and tested in our plant in Jalandhar. <a href="/about/manufacturing/">See the 12-step process</a>.</p>
+        <div class="tscroll" style="margin-top:14px"><table class="tbl"><thead><tr><th>Test</th><th>Equipment</th></tr></thead><tbody>{TESTS.map((t) => <tr><td><b>{t.t}</b></td><td>{t.m}</td></tr>)}</tbody></table></div>
+      </div>
+      <div>
+        <div class="eyebrow">Recognition</div>
+        <h2>Awards</h2>
+        <div class="instaw">
+          {AWARDS.map((a) => <figure><img src={a.img} alt={a.t} loading="lazy" /><figcaption><b>{a.y} · {a.t}</b><span>{a.d}</span></figcaption></figure>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">What we make</div><h2>Ranges for fleets and buildings</h2></div><a class="link" href="/downloads/">Spec sheet for every model <Icon name="arrow" /></a></div>
+      <div class="cats">
+        {RANGES.map((r) => (
+          <a class="cat" href={`/batteries/${r.slug}/`}>
+            <span class="cnt">{inRange(r).length} models</span>
+            <div class="ar"><img src={`/img/cut/${r.render}-1-sm.webp`} alt={`Kaycee ${r.name} battery`} width="480" height="360" loading="lazy" /></div>
+            <div class="tx"><h3>{r.name}</h3><p>{ahRange(r)} · {r.short}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <div class="eyebrow">How to order in bulk</div>
+      <h2>Three steps to a quote</h2>
+      <ol class="sure inststeps">
+        <li><b>Make your list.</b> Pick the models and quantities. <a href="/enquiry/">Open the bulk enquiry list</a></li>
+        <li><b>Send it.</b> One tap sends the whole list on WhatsApp, or by email to {SITE.email}.</li>
+        <li><b>Hear back from Kaycee.</b> Our team contacts you about prices and supply.</li>
+      </ol>
+      <div class="btns" style="margin-top:22px">
+        <a class="btn btn-y" href="/enquiry/"><Icon name="list" />Open the bulk enquiry list</a>
+        <a class="btn btn-wa" href={wa(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp us</a>
+        <a class="btn btn-line" href={SITE.tollFreeHref}><Icon name="phone" />Toll-free {SITE.tollFree}</a>
+      </div>
+    </div>
+  </section>
+</Base>

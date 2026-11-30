@@ -1,0 +1,19 @@
+{
+  "category": "Car / SUV",
+  "series": "DIN",
+  "model": "DIN45",
+  "capacity_ah_c20": 45,
+  "length_mm": 226,
+  "width_mm": 175,
+  "height_mm": 190,
+  "layout": "L",
+  "applications": "Fiat-Uno (P), Pal, Peuget 309 (P), 118 Ne/339 (P), Fiat Siena, Palio Stile, Petra, Linea (P) Escort (P), Mondeo (P), Ford Fiesta (P/D), Ikon(P/D), Fusion, Endeavour (P), Ford Escort (D), San Strom (D), U-va, Accent (P)",
+  "render": "DIN45",
+  "warranty_months": 18,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p4",
+  "render_is_family": false,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 5,
+  "image": ""
+}

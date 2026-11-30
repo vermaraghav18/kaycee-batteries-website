@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { type Product, ahOf, imgOf, urlOf, vehiclesOf, wa, layoutText } from '../data/site';
+interface Props { p: Product; }
+const { p } = Astro.props;
+const v = vehiclesOf(p);
+const isVehicle = /Car|Truck/.test(p.category);
+---
+<article class="pcard" data-ah={ahOf(p)} data-series={p.series} data-model={p.model} data-len={p.length_mm}>
+  <a class="pic" href={urlOf(p)} tabindex="-1" aria-hidden="true">
+    {p.warranty_months && <span class="tag">{p.warranty_months} months warranty*</span>}
+    <img src={imgOf(p, 1, true)} alt="" width="480" height="360" loading="lazy" />
+  </a>
+  <div class="body">
+    <div class="top">
+      <span class="series">{p.series === 'Golf Car' ? 'Golf cart' : p.series} series</span>
+      <label class="cmpk"><input type="checkbox" data-cmp={p.model} aria-label={`Compare Kaycee ${p.model}`} />Compare</label>
+    </div>
+    <h3><a href={urlOf(p)}>Kaycee {p.model}</a></h3>
+    <div class="chips">
+      <span class="chip y"><b>{ahOf(p)} Ah</b></span>
+      <span class="chip">{p.voltage}</span>
+      <span class="chip">{p.length_mm}×{p.width_mm}×{p.height_mm} mm</span>
+      {layoutText(p.layout) && <span class="chip">Layout {p.layout}</span>}
+    </div>
+    {isVehicle && <p class="fits mb0">Fits {v.slice(0, 4).join(', ')}{v.length > 4 ? ` and ${v.length - 4} more` : ''}</p>}
+    <div class="acts">
+      <a class="btn btn-line" href={urlOf(p)}>Details</a>
+      <a class="btn btn-wa" href={wa(`Hi Kaycee, please share the price and details of the Kaycee ${p.model} battery.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />Price</a>
+    </div>
+  </div>
+</article>

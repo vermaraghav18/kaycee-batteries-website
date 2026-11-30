@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import DealerBand from '../../components/DealerBand.astro';
+import { CERTS, AWARDS, wa } from '../../data/site';
+const OTHER = [
+  'MSME Award 2009 for Outstanding Entrepreneurship',
+  'Quality certified by the Controller of Quality Assurance (CQA), Bangalore',
+  'Certified by the Ministry of Defence and the Central Institute of Road Transport (CIRT), Pune',
+  'Products meet DIN, JIS, BCI, IEC and SAE standards',
+];
+---
+<Base title="Certificates & Awards: ISO 9001, ISO 14001, MSME ZED Silver" description="Action Batteries (Kaycee) is ISO 9001:2015 and ISO 14001:2015 certified, holds MSME ZED Silver, and won the National Award from the President of India in 2010.">
+  <PageHero title="Certificates and awards" lead="Download our certificates for tenders and dealer files." crumbs={[['About us', '/about/'], ['Certificates & awards']]} eyebrow="Certified quality" />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g3 one-sm">
+        {CERTS.map((c) => (
+          <div class="card cert">
+            <a class="doc" href={c.pdf} target="_blank" rel="noopener"><img src={c.img} alt={`${c.t} certificate of Action Batteries Pvt. Ltd.`} loading="lazy" width="900" height="1273" /></a>
+            <h3>{c.t}</h3><span class="muted">{c.sub}</span>
+            <div class="rows">{c.rows.map((r) => <div><span>{r.label}</span><b>{r.value}</b></div>)}</div>
+            <div class="btns"><a class="btn btn-line btn-sm" href={c.pdf} target="_blank" rel="noopener"><Icon name="eye" />View</a><a class="btn btn-ink btn-sm" href={c.pdf} download><Icon name="download" />Download PDF</a></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section white">
+    <div class="wrap">
+      <div class="eyebrow">Awards</div>
+      <h2>Recognised by the nation</h2>
+      <div class="grid g2" style="margin-top:20px">
+        {AWARDS.map((a) => <div class="card award"><img src={a.img} alt={a.t} loading="lazy" /><div class="tx"><span class="y">{a.y}</span><h3>{a.t}</h3><p class="muted mb0">{a.d}</p></div></div>)}
+      </div>
+      <h3 style="margin-top:36px">Other approvals and recognition</h3>
+      <ul class="ticks">{OTHER.map((o) => <li><Icon name="shield" />{o}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="card" style="display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div><h3 class="mb0">Dealer price list and catalogue</h3><p class="muted mb0">The price list is shared with dealers on WhatsApp. The product catalogue is free to download.</p></div>
+        <div class="btns">
+          <a class="btn btn-wa" href={wa('Hi Kaycee, I am a dealer. Please share your latest price list.')} target="_blank" rel="noopener"><Icon name="whatsapp" />Request price list</a>
+          <a class="btn btn-line" href="/docs/kaycee-catalogue.pdf" download><Icon name="download" />Catalogue PDF</a>
+          <a class="btn btn-line" href="/institutions/"><Icon name="file" />Tender pack (ZIP)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <DealerBand />
+</Base>

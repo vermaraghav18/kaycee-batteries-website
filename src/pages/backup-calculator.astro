@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ToolTabs from '../components/ToolTabs.astro';
+import Icon from '../components/Icon.astro';
+import { RANGES, inRange, ahOf, urlOf, wa, inuseSrc, INUSE } from '../data/site';
+import { APPLIANCES, FACTOR } from '../lib/backup';
+const tubular = inRange(RANGES[2]).map((p) => ({ m: p.model, ah: ahOf(p), u: urlOf(p) })).sort((a, b) => a.ah - b.ah);
+---
+<Base
+  title="Inverter Battery Backup Calculator: How Many Hours Will It Last?"
+  description="Add the fans, lights and appliances you run in a power cut and see how many hours each Kaycee tubular inverter battery (150 to 250 Ah) can run them."
+  image={inuseSrc('inverter', 1200)}
+  waText="Hi Kaycee, I need help choosing an inverter battery."
+>
+  <PageHero title="Inverter backup calculator" lead="Add what you run in a power cut. We'll show roughly how long each Kaycee tubular battery can keep it going, and the inverter size you need." crumbs={[['Batteries', '/batteries/'], ['Inverter & Tubular', '/batteries/inverter/'], ['Backup calculator']]} eyebrow="Tool" photo="inverter">
+    <ToolTabs on="calc" />
+  </PageHero>
+
+  <section class="section tight">
+    <div class="wrap tool" data-calc>
+      <div class="panel">
+        <div class="stepno">Step 1</div>
+        <h2>What will you run in a power cut?</h2>
+        <p class="sub">Typical watts are filled in. Check the label on your appliance and change them if you know better.</p>
+        <a class="calc-mini" href="#calc-result" data-mini aria-hidden="true"></a>
+        <ul class="apps">
+          {APPLIANCES.map((a) => (
+            <li data-k={a.k} class={a.d ? 'on' : ''}>
+              <span class="nm">{a.n}</span>
+              <label class="w"><input type="number" inputmode="numeric" min="1" max="3000" value={a.w} aria-label={`${a.n} watts`} data-w /> W each</label>
+              <span class="qty"><button type="button" aria-label={`One less ${a.n}`} data-minus>−</button><output data-n>{a.d}</output><button type="button" aria-label={`One more ${a.n}`} data-plus>+</button></span>
+            </li>
+          ))}
+        </ul>
+        <div class="stepno" style="margin-top:24px">Step 2</div>
+        <h2>How many hours of backup do you want?</h2>
+        <div class="chipset" data-hours role="group" aria-label="Hours of backup" style="margin-top:10px">
+          {[2, 3, 4, 5, 6, 8].map((h) => <button type="button" data-h={h} aria-pressed={h === 4 ? 'true' : 'false'}>{h} hours</button>)}
+        </div>
+      </div>
+
+      <div class="sticky">
+        <div class="result" id="calc-result" aria-live="polite">
+          <div class="sub">Your load</div>
+          <div class="big" data-load>0 W</div>
+          <div class="sub" data-setup></div>
+          <div class="pick" data-pick></div>
+          <h3 style="font-size:1rem;margin:16px 0 4px">Backup with each Kaycee tubular battery</h3>
+          <div class="bars" data-bars></div>
+          <a class="btn btn-wa" style="width:100%;margin-top:18px" data-wa href={wa('Hi Kaycee, I need help choosing an inverter battery.')} target="_blank" rel="noopener"><Icon name="whatsapp" />Send this to Kaycee for the price</a>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:12px">
+          How it's worked out: backup hours ≈ battery Ah × battery volts × {Math.round(FACTOR * 100)}% ÷ load in watts. The {Math.round(FACTOR * 100)}% allows for inverter losses and for not running the battery completely flat.
+          Inverter size ≈ load ÷ 0.8. Real backup also depends on your inverter, the battery's age and how fully it was charged, so treat this as a guide. Fridges, coolers and motors draw extra power when they start.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight white">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Kaycee tubular batteries</div>
+        <h2>150 Ah to 250 Ah, made in Jalandhar</h2>
+        <p class="lead">Seven tubular models for home and office inverters. The tubular plates are made on our own pressure die-casting line.</p>
+        <div class="btns"><a class="btn btn-y" href="/batteries/inverter/">See all inverter batteries</a><a class="btn btn-line" href="/guides/inverter-battery-backup/">Read the backup guide</a></div>
+      </div>
+      <figure class="inuse-fig"><img src={inuseSrc('inverter', 1200)} alt={INUSE.inverter.alt} loading="lazy" width="1200" height="670" /></figure>
+    </div>
+  </section>
+  <script type="application/json" id="calc-data" set:html={JSON.stringify(tubular)} />
+</Base>
+<script>
+  import { backupHours, fmtHours, inverterVA, ahNeeded } from '../lib/backup';
+  const list = JSON.parse(document.getElementById('calc-data')!.textContent!) as { m: string; ah: number; u: string }[];
+  const root = document.querySelector<HTMLElement>('[data-calc]')!;
+  const WA = (t: string) => `https://wa.me/919779160647?text=${encodeURIComponent(t)}`;
+  let used = false, sent = false;
+  const caps = [...new Set(list.map((x) => x.ah))];
+  const calc = () => {
+    let W = 0; const items: string[] = [];
+    root.querySelectorAll<HTMLElement>('.apps li').forEach((li) => {
+      const n = +li.querySelector('output')!.value || +li.querySelector('output')!.textContent!;
+      const w = Math.max(0, +li.querySelector<HTMLInputElement>('[data-w]')!.value || 0);
+      li.classList.toggle('on', n > 0);
+      if (n > 0) { W += n * w; items.push(`${n} × ${li.querySelector('.nm')!.textContent}`); }
+    });
+    const H = +root.querySelector<HTMLButtonElement>('[data-hours] [aria-pressed="true"]')!.dataset.h!;
+    const va = inverterVA(W);
+    const n = va > 1100 ? 2 : 1;
+    root.querySelector('[data-load]')!.textContent = `${W} W`;
+    root.querySelector('[data-setup]')!.textContent = W ? `Inverter about ${va} VA · ${n === 2 ? '24 V system, 2 batteries' : '12 V system, 1 battery'}` : 'Add at least one appliance';
+    const fit = list.find((x) => backupHours(x.ah, W, n) >= H);
+    const pick = root.querySelector<HTMLElement>('[data-pick]')!;
+    if (!W) pick.innerHTML = 'Use the + buttons to add what you run.';
+    else if (W > 3000) pick.innerHTML = `That's a big load for a home inverter. <a href="${WA(`Hi Kaycee, my inverter load is about ${W} W. Please suggest a battery setup.`)}" target="_blank" rel="noopener">Ask us for a setup</a>.`;
+    else if (fit) pick.innerHTML = `For ${H} hours, pick <b><a href="${fit.u}">Kaycee ${fit.m}</a></b> (${fit.ah} Ah)${n === 2 ? ' × 2' : ''}: about <b>${fmtHours(backupHours(fit.ah, W, n))}</b>.`;
+    else pick.innerHTML = `${H} hours at ${W} W needs about ${Math.ceil(ahNeeded(W, H) / n)} Ah${n === 2 ? ' per battery' : ''}, more than our biggest 250 Ah model. Run less in a power cut, or <a href="${WA(`Hi Kaycee, I want ${H} hours of backup for about ${W} W. Please suggest a setup.`)}" target="_blank" rel="noopener">ask us for a bigger setup</a>.`;
+    const max = Math.max(H * 1.6, ...caps.map((ah) => Math.min(backupHours(ah, W, n), 24)));
+    root.querySelector('[data-bars]')!.innerHTML = caps.map((ah) => {
+      const h = W ? backupHours(ah, W, n) : 0;
+      const ms = list.filter((x) => x.ah === ah);
+      return `<div class="bar${fit && ah === fit.ah ? ' ok' : ''}"><span><b style="color:#fff">${ah} Ah</b><br><span style="font-size:12px">${ms.map((x) => `<a href="${x.u}">${x.m}</a>`).join(' · ')}</span></span><span class="tr"><span class="fl" style="width:${W ? Math.min(100, (Math.min(h, 24) / max) * 100) : 0}%"></span></span><span class="h">${W ? fmtHours(h) : '–'}</span></div>`;
+    }).join('');
+    root.querySelector<HTMLAnchorElement>('[data-wa]')!.href = WA(`Hi Kaycee, I want to run ${items.join(', ') || 'my home'} (about ${W} W) for ${H} hours in a power cut.${fit ? ` The calculator suggests Kaycee ${fit.m}${n === 2 ? ' × 2' : ''}.` : ''} Please share the price.`);
+    root.querySelector<HTMLElement>('[data-mini]')!.innerHTML = W ? `<span><b>${W} W</b> · ${fit ? `${fit.m}${n === 2 ? ' × 2' : ''} · ${fmtHours(backupHours(fit.ah, W, n))}` : 'see result'}</span><span>Result ↓</span>` : '<span>Add what you run</span>';
+    if (used && W && !sent) { (window as any).kcTrack?.('calculator_use', { load_w: W, hours: H, pick: fit?.m || 'none' }); sent = true; }
+  };
+  root.querySelectorAll<HTMLElement>('.apps li').forEach((li) => {
+    const out = li.querySelector('output')!;
+    const set = (d: number) => { out.value = String(Math.max(0, Math.min(20, (+out.textContent! || 0) + d))); out.textContent = out.value; used = true; calc(); };
+    li.querySelector('[data-plus]')!.addEventListener('click', () => set(1));
+    li.querySelector('[data-minus]')!.addEventListener('click', () => set(-1));
+    li.querySelector('[data-w]')!.addEventListener('input', () => { used = true; calc(); });
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-hours] button').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll('[data-hours] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); used = true; calc();
+  }));
+  calc();
+</script>

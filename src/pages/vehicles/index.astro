@@ -1,0 +1,79 @@
+---
+// Every vehicle in the Kaycee catalogue fitment lists, grouped by type and brand, with a live filter.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import DealerBand from '../../components/DealerBand.astro';
+import { VEHICLES, VTYPES, vUrl, productsFor } from '../../data/vehicles';
+const groups = VTYPES.map((t) => {
+  const vs = VEHICLES.filter((v) => v.type === t.key);
+  const brands = [...new Set(vs.map((v) => v.brand))].sort();
+  return { t, vs, byBrand: t.key === 'equipment' ? [['', vs]] as [string, typeof vs][] : brands.map((b) => [b, vs.filter((v) => v.brand === b)] as [string, typeof vs]) };
+}).filter((g) => g.vs.length);
+---
+<Base title="Battery for Your Vehicle: Cars, Tractors, Trucks, Buses" description={`Find the Kaycee battery for your vehicle: ${VEHICLES.length} cars, tractors, trucks, buses, 3-wheelers and machines from the Kaycee catalogue, each with the battery that fits.`}>
+  <PageHero title="Find the battery for your vehicle" lead={`${VEHICLES.length} vehicles from the Kaycee catalogue. Type a name or pick a type, then open your vehicle to see the battery that fits.`} crumbs={[['Vehicles']]} eyebrow="By vehicle" photo="tractor">
+    <div class="vfind dark">
+      <label for="vq" class="sr">Type your vehicle</label>
+      <div class="vfin"><Icon name="search" /><input id="vq" type="search" placeholder="Type your vehicle, e.g. Swift, Swaraj, Eicher" autocomplete="off" enterkeyhint="search" data-vq /></div>
+      <div class="ftabs vtypes" role="group" aria-label="Vehicle type">
+        <button type="button" aria-pressed="true" data-vt="">All</button>
+        {groups.map((g) => <button type="button" aria-pressed="false" data-vt={g.t.key}>{g.t.name} <span>{g.vs.length}</span></button>)}
+      </div>
+    </div>
+  </PageHero>
+  <p class="wrap vnone" hidden data-vnone>No vehicle by that name in our list yet. <a href="https://wa.me/919779160647?text=Hi%20Kaycee%2C%20which%20battery%20fits%20my%20vehicle%3F" target="_blank" rel="noopener" data-vwa>Ask us on WhatsApp</a> and we will tell you the right battery.</p>
+  {groups.map((g, i) => (
+    <section class={`section tight vgroup${i % 2 ? '' : ' white'}`} data-vgroup={g.t.key}>
+      <div class="wrap">
+        <div class="head"><div><div class="eyebrow">{g.vs.length} {g.vs.length === 1 ? 'vehicle' : 'vehicles'}</div><h2>{g.t.name}</h2></div></div>
+        <div class="vbrands">
+          {g.byBrand.map(([b, vs]) => (
+            <div class="vbrand" data-vbrand>
+              {b && <h3>{b}</h3>}
+              <ul>
+                {vs.map((v) => (
+                  <li data-vname={`${v.name} ${v.brand}`.toLowerCase()}>
+                    <a href={vUrl(v)}><span>{v.name}</span><small>{productsFor(v).map((p) => p.model).join(' · ')}</small></a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="section tight">
+    <div class="wrap"><p class="muted mb0" style="max-width:760px">The list comes from the vehicle names in the Kaycee battery catalogue. Your vehicle not here? Batteries go by size, so <a href="/battery-finder/">use the battery finder</a> or <a href="https://wa.me/919779160647?text=Hi%20Kaycee%2C%20which%20battery%20fits%20my%20vehicle%3F" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p></div>
+  </section>
+  <DealerBand />
+</Base>
+<script>
+  const q = document.querySelector<HTMLInputElement>('[data-vq]')!;
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-vt]')];
+  const none = document.querySelector<HTMLElement>('[data-vnone]')!;
+  const wa = document.querySelector<HTMLAnchorElement>('[data-vwa]')!;
+  let type = '';
+  const run = () => {
+    const s = q.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-vgroup]').forEach((g) => {
+      let n = 0;
+      const typeOk = !type || g.dataset.vgroup === type;
+      g.querySelectorAll<HTMLElement>('[data-vbrand]').forEach((b) => {
+        let k = 0;
+        b.querySelectorAll<HTMLElement>('li').forEach((li) => { const on = typeOk && (!s || li.dataset.vname!.includes(s)); li.hidden = !on; if (on) k++; });
+        b.hidden = !k; n += k;
+      });
+      g.hidden = !n; shown += n;
+    });
+    none.hidden = shown > 0;
+    wa.href = `https://wa.me/919779160647?text=${encodeURIComponent(`Hi Kaycee, which battery fits my ${q.value.trim() || 'vehicle'}?`)}`;
+  };
+  q.addEventListener('input', run);
+  tabs.forEach((b) => b.addEventListener('click', () => { type = b.dataset.vt!; tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); run(); }));
+  const sp = new URLSearchParams(location.search);
+  const pre = sp.get('q'); if (pre) { q.value = pre; run(); }
+  const pt = tabs.find((b) => b.dataset.vt && b.dataset.vt === sp.get('type')); if (pt) pt.click();
+</script>

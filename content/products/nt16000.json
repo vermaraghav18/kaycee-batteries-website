@@ -1,0 +1,19 @@
+{
+  "category": "Inverter & Tubular",
+  "series": "Tubular",
+  "model": "NT16000",
+  "capacity_ah_c20": 150,
+  "length_mm": 520,
+  "width_mm": 275,
+  "height_mm": 295,
+  "layout": null,
+  "applications": "Home & office inverters, standby power",
+  "render": "NT16000",
+  "warranty_months": 36,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p6",
+  "render_is_family": false,
+  "full_charge_sg": "1.265 ± 0.005",
+  "order": 22,
+  "image": ""
+}

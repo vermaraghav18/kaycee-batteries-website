@@ -1,0 +1,21 @@
+{
+  "category": "Golf Cart",
+  "series": "Golf Car",
+  "model": "GC150",
+  "capacity_ah_c20": 150,
+  "length_mm": 332,
+  "width_mm": 180,
+  "height_mm": 283,
+  "layout": null,
+  "applications": "Golf carts",
+  "render": "GC12V",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p7",
+  "bci_group": "N/A",
+  "capacity_ah_c5": 120,
+  "render_is_family": false,
+  "full_charge_sg": "1.265 ± 0.005",
+  "order": 27,
+  "image": ""
+}

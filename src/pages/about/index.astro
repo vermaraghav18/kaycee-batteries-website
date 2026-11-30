@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Video from '../../components/Video.astro';
+import DealerBand from '../../components/DealerBand.astro';
+import { SITE, TEAM, CLIENTS, VIDEOS, mapsLink } from '../../data/site';
+---
+<Base title="About Us: Action Batteries Pvt. Ltd., Jalandhar" description={`Kaycee is made by Action Batteries Pvt. Ltd., a Jalandhar battery manufacturer since ${SITE.since}. ${SITE.monthly} batteries a month, ${SITE.retailers} retailers, supplier to Defence and Railways.`}>
+  <PageHero title="The company behind Kaycee" lead={`Kaycee batteries are made by ${SITE.company} in Jalandhar, Punjab. We have been manufacturing batteries since ${SITE.since}.`} crumbs={[['About us']]} eyebrow="About us" />
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Who we are</div>
+        <h2>Quality and modernity, for the replacement market</h2>
+        <p>Since {SITE.since}, Action Batteries has been manufacturing automotive, standby, tubular, e-rickshaw and golf-car batteries for the replacement market. We combine the latest technology with a skilled and dedicated workforce, so our batteries meet national and international standards.</p>
+        <p>We are a regular supplier to the Ministry of Defence, state roadways, railways, port trusts and many more government and private institutions, and we upgrade the design and technology of our plant year after year.</p>
+        <div class="nums" style="margin-top:24px">
+          <div><b>{SITE.since}</b><span>Since</span></div>
+          <div><b>{SITE.monthly}</b><span>Batteries a month</span></div>
+          <div><b>{SITE.retailers}</b><span>Retailers & wholesalers</span></div>
+          <div><b>{SITE.customers}</b><span>Customers</span></div>
+        </div>
+      </div>
+      <img src="/img/plant/14-office-entrance.webp" alt="Entrance of the Action Batteries office in Focal Point, Jalandhar" loading="lazy" style="border-radius:var(--radius)" />
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <div class="eyebrow">Our brands</div>
+      <h2>One plant, several trusted brands</h2>
+      <p class="lead">Action Batteries does business under the brand names Kaycee, Action, Grand Power, Quantum and Xtreme Power. Kaycee is our flagship brand for car, commercial, inverter, e-rickshaw and golf-cart batteries.</p>
+      <div class="grid g3 one-sm" style="margin-top:24px">
+        <div class="card"><h3>Automotive batteries</h3><p class="muted mb0">Car, SUV/MUV, tractor and commercial vehicle batteries.</p></div>
+        <div class="card"><h3>Standby batteries</h3><p class="muted mb0">Tubular and flat-plate inverter batteries.</p></div>
+        <div class="card"><h3>Deep-cycle batteries</h3><p class="muted mb0">Golf cart and e-rickshaw batteries.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack">
+      <div class="eyebrow">Leadership</div>
+      <h2>A message from our founders</h2>
+      <div class="founder">
+        <img src="/img/team/kewal-k-chaudhary-chairman.webp" alt="Mr. Kewal K Chaudhary, Chairman" loading="lazy" />
+        <blockquote>
+          <p>“At Action Batteries, we believe that strong ethics, values and customer trust are the foundation of long-lasting success. From humble beginnings to a network of {SITE.retailers} retailers and wholesalers, we have grown into a trusted name serving thousands of customers across North India and beyond. Our aim is to build an Indian brand that customers can trust and feel proud to choose.”</p>
+          <cite>Mr. Kewal K Chaudhary, Chairman</cite>
+        </blockquote>
+      </div>
+      <div class="founder">
+        <img src="/img/team/samir-chaudhary-md.webp" alt="Mr. Samir Chaudhary, Managing Director" loading="lazy" />
+        <blockquote>
+          <p>“We pride ourselves on delivering the highest value to every customer and stakeholder, with the highest ethics. The business has grown from a small-scale operation into a {SITE.retailers} retailer and wholesaler company, with a dedicated management team to ensure customer satisfaction at all times. Our core strength is solving customers' problems with the latest technology.”</p>
+          <cite>Mr. Samir Chaudhary, Managing Director</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <div class="eyebrow">Our team</div>
+      <h2>The people who run the plant and sales</h2>
+      <div class="grid g5" style="margin-top:24px">
+        {TEAM.map((t) => <div class="person"><img src={t.img} alt={t.n} loading="lazy" width="600" height="600" /><b>{t.n}</b><span>{t.r}<br />with us since {t.since}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="eyebrow">Our clients</div>
+      <h2>Supplying those who can't afford a failure</h2>
+      <div class="logos" style="margin-top:24px">
+        {CLIENTS.map((c) => <div class="it"><figure><img src={c.img} alt={c.n} loading="lazy" /></figure><figcaption>{c.n}</figcaption></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g3 one-sm">
+        <a class="card" href="/about/our-story/" style="text-decoration:none"><h3>Our story</h3><p class="muted">From {SITE.since} to a national award and ZED Silver.</p><span class="link">Read <Icon name="arrow" /></span></a>
+        <a class="card" href="/about/manufacturing/" style="text-decoration:none"><h3>Our plant & quality</h3><p class="muted">The 12-step process and our testing lab.</p><span class="link">See inside <Icon name="arrow" /></span></a>
+        <a class="card" href="/about/certifications/" style="text-decoration:none"><h3>Certificates & awards</h3><p class="muted">ISO 9001, ISO 14001, MSME ZED Silver.</p><span class="link">View <Icon name="arrow" /></span></a>
+      </div>
+      <div class="split" style="margin-top:40px">
+        <Video id={VIDEOS.plant.id} title={VIDEOS.plant.title} />
+        <div class="stack">
+          <a class="cc" href={mapsLink} target="_blank" rel="noopener"><span class="ic"><Icon name="pin" /></span><span><b>Plant & office</b><span>{SITE.address}</span></span></a>
+          <a class="cc" href={SITE.tollFreeHref}><span class="ic"><Icon name="phone" /></span><span><b>{SITE.tollFree}</b><span>Toll-free</span></span></a>
+          <a class="cc" href={SITE.phoneHref}><span class="ic"><Icon name="phone" /></span><span><b>{SITE.phone}</b><span>Office</span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <DealerBand />
+</Base>

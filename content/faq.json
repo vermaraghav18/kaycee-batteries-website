@@ -1,0 +1,168 @@
+{
+  "intro": "Quick answers about buying, choosing and looking after a Kaycee battery.",
+  "cats": [
+    {
+      "cat": "Buying a Kaycee battery",
+      "items": [
+        {
+          "q": "Where are Kaycee batteries made?",
+          "a": "In our own plant at {{address}}. Kaycee is a brand of {{company}}, which has been making batteries in Jalandhar since {{since}}. The plant is ISO 9001:2015 and ISO 14001:2015 certified and holds the MSME ZED Silver certificate. [See how we make them](/about/manufacturing/).",
+          "home": false,
+          "q_hi": "Kaycee बैटरियाँ कहाँ बनती हैं?",
+          "a_hi": "हमारे अपने प्लांट में, पता: {{address}}। Kaycee, {{company}} का ब्रांड है, जो {{since}} से जालंधर में बैटरियाँ बना रही है। प्लांट ISO 9001:2015 और ISO 14001:2015 सर्टिफ़ाइड है और उसके पास MSME ZED Silver सर्टिफ़िकेट है। [देखें हम इन्हें कैसे बनाते हैं](/about/manufacturing/)।"
+        },
+        {
+          "q": "Where can I buy a Kaycee battery?",
+          "a": "Kaycee batteries are sold through {{retailers}} retailers and wholesalers across North India. Send your city or area to us on [WhatsApp {{mobile}}]({{whatsappLink}}) and we'll tell you the nearest one. [Find a dealer](/find-a-dealer/).",
+          "home": false,
+          "q_hi": "Kaycee बैटरी कहाँ से ख़रीदूँ?",
+          "a_hi": "Kaycee बैटरियाँ उत्तर भारत के {{retailers}} रिटेलरों और होलसेलरों के ज़रिए बिकती हैं। अपना शहर या इलाक़ा हमें [व्हाट्सऐप {{mobile}}]({{whatsappLink}}) पर भेजें, हम सबसे नज़दीकी दुकान बता देंगे। [डीलर खोजें](/find-a-dealer/)।"
+        },
+        {
+          "q": "How much does a Kaycee battery cost?",
+          "a": "Prices depend on the model and on your dealer, so we don't list them online. Message us on [WhatsApp]({{whatsappLink}}) or call toll-free [{{tollFree}}]({{tollFreeLink}}) with the model you need, and we'll share the price.",
+          "home": true,
+          "q_hi": "Kaycee बैटरी की कीमत कितनी है?",
+          "a_hi": "कीमत मॉडल और आपके डीलर पर निर्भर करती है, इसलिए हम इसे ऑनलाइन नहीं दिखाते। जिस मॉडल की ज़रूरत है, उसका नाम हमें [व्हाट्सऐप]({{whatsappLink}}) पर भेजें या टोल-फ़्री [{{tollFree}}]({{tollFreeLink}}) पर कॉल करें, हम कीमत बता देंगे।"
+        },
+        {
+          "q": "Which battery fits my car, tractor or inverter?",
+          "a": "Use the [Battery Finder](/battery-finder/). It checks the fitment lists in the Kaycee catalogue. If your vehicle isn't listed, ask us on WhatsApp.",
+          "home": true,
+          "q_hi": "मेरी कार, ट्रैक्टर या इन्वर्टर में कौन-सी बैटरी लगेगी?",
+          "a_hi": "[बैटरी फ़ाइंडर](/battery-finder/) इस्तेमाल करें। यह Kaycee कैटलॉग की फिटमेंट लिस्ट देखता है। अगर आपकी गाड़ी लिस्ट में नहीं है, तो व्हाट्सऐप पर पूछें।"
+        },
+        {
+          "q": "What batteries does Kaycee make?",
+          "a": "{{models}} models in {{ranges}} ranges: {{rangeLinks}}. [Download the catalogue (PDF)](/docs/kaycee-catalogue.pdf).",
+          "home": false,
+          "q_hi": "Kaycee कौन-सी बैटरियाँ बनाती है?",
+          "a_hi": "{{ranges}} रेंज में {{models}} मॉडल: {{rangeLinksHi}}। [कैटलॉग डाउनलोड करें (PDF)](/docs/kaycee-catalogue.pdf)।"
+        }
+      ],
+      "cat_hi": "Kaycee बैटरी ख़रीदना"
+    },
+    {
+      "cat": "Understanding the specs",
+      "items": [
+        {
+          "q": "What does Ah mean?",
+          "a": "Ah (ampere-hours) is how much charge a battery stores. More Ah means a car battery has more reserve, and an inverter battery runs longer. Kaycee capacities are given at the 20-hour rate (C20). Golf cart batteries also list the 5-hour rate (C5), which is lower because the battery is drained faster.",
+          "home": false,
+          "q_hi": "Ah का मतलब क्या है?",
+          "a_hi": "Ah (एम्पियर-घंटे) बताता है कि बैटरी कितना चार्ज रखती है। ज़्यादा Ah का मतलब है कि कार बैटरी में ज़्यादा रिज़र्व है और इन्वर्टर बैटरी ज़्यादा देर चलती है। Kaycee की कैपेसिटी 20-घंटे रेट (C20) पर दी गई है। गोल्फ कार्ट बैटरियों में 5-घंटे रेट (C5) भी दिया है, जो कम होता है क्योंकि बैटरी जल्दी ख़ाली होती है।"
+        },
+        {
+          "q": "What do names like 38B20 and DIN65 mean?",
+          "a": "They are standard case sizes. JIS sizes such as 38B20 and 80D26 are used in most Indian and Japanese cars: the first number is the performance rank, the letter is the width-and-height group, and the last number is the length in centimetres. DIN sizes such as DIN65 are European sizes. The size has to match your car's battery tray.",
+          "home": false,
+          "q_hi": "38B20 और DIN65 जैसे नामों का मतलब क्या है?",
+          "a_hi": "ये स्टैंडर्ड केस साइज़ हैं। 38B20 और 80D26 जैसे JIS साइज़ ज़्यादातर भारतीय और जापानी कारों में लगते हैं: पहला नंबर परफ़ॉर्मेंस रैंक है, अक्षर चौड़ाई-ऊँचाई का ग्रुप है, और आख़िरी नंबर सेंटीमीटर में लंबाई है। DIN65 जैसे DIN साइज़ यूरोपियन साइज़ हैं। साइज़ आपकी कार की बैटरी ट्रे से मिलना चाहिए।"
+        },
+        {
+          "q": "What is the terminal layout?",
+          "a": "It tells you which way round the + and − terminals sit on the battery (L or R). It must match your old battery, or your cables won't reach. Each Kaycee model page lists the layout; the 38B20 and 80D26 come in both left and right versions.",
+          "home": false,
+          "q_hi": "टर्मिनल लेआउट क्या है?",
+          "a_hi": "यह बताता है कि बैटरी पर + और − टर्मिनल किस तरफ़ हैं (L या R)। यह आपकी पुरानी बैटरी जैसा होना चाहिए, वरना केबल नहीं पहुँचेंगे। हर Kaycee मॉडल पेज पर लेआउट दिया है; 38B20 और 80D26 बाएँ और दाएँ, दोनों में आती हैं।"
+        },
+        {
+          "q": "Can I use a car battery for my inverter?",
+          "a": "It isn't a good idea. A car battery is built to give a big burst of power for a few seconds to start the engine. An inverter drains the battery slowly and deeply, again and again, which a tubular battery is built for. [See Kaycee tubular batteries](/batteries/inverter/).",
+          "home": false,
+          "q_hi": "क्या मैं इन्वर्टर में कार बैटरी लगा सकता हूँ?",
+          "a_hi": "यह ठीक नहीं है। कार बैटरी इंजन स्टार्ट करने के लिए कुछ सेकंड का तेज़ करंट देने के लिए बनी है। इन्वर्टर बैटरी को धीरे-धीरे और पूरा, बार-बार ख़ाली करता है, और ट्यूबलर बैटरी इसी के लिए बनी है। [Kaycee ट्यूबलर बैटरियाँ देखें](/batteries/inverter/)।"
+        }
+      ],
+      "cat_hi": "स्पेसिफ़िकेशन समझें"
+    },
+    {
+      "cat": "Inverter batteries",
+      "items": [
+        {
+          "q": "How many hours will an inverter battery run?",
+          "a": "It depends on the battery's Ah and how many watts you run. Roughly: Ah × 12 V × 70% ÷ watts. A 200 Ah battery running 300 W lasts about 5½ hours. Try the [backup calculator](/backup-calculator/) for your own appliances.",
+          "home": true,
+          "q_hi": "इन्वर्टर बैटरी कितने घंटे चलेगी?",
+          "a_hi": "यह बैटरी के Ah और आपके चलाए गए वॉट पर निर्भर करता है। मोटा हिसाब: Ah × 12 V × 70% ÷ वॉट। 300 W चलाने पर 200 Ah की बैटरी लगभग 5½ घंटे चलती है। अपने उपकरणों के लिए [बैकअप कैलकुलेटर](/backup-calculator/) आज़माएँ।"
+        },
+        {
+          "q": "Do I need one battery or two?",
+          "a": "Most home inverters up to roughly 1,100 VA use one 12 V battery. Bigger inverters use two batteries in series (24 V). Your inverter's manual or label says which it needs. Always pair two batteries of the same model and age.",
+          "home": false,
+          "q_hi": "मुझे एक बैटरी चाहिए या दो?",
+          "a_hi": "लगभग 1,100 VA तक के ज़्यादातर घरेलू इन्वर्टर एक 12 V बैटरी पर चलते हैं। बड़े इन्वर्टर दो बैटरियाँ सीरीज़ में (24 V) इस्तेमाल करते हैं। आपके इन्वर्टर की किताब या लेबल पर लिखा होता है कि कितनी चाहिए। दो बैटरियाँ हमेशा एक ही मॉडल और एक ही उम्र की लगाएँ।"
+        }
+      ],
+      "cat_hi": "इन्वर्टर बैटरियाँ"
+    },
+    {
+      "cat": "Warranty and service",
+      "items": [
+        {
+          "q": "What warranty do Kaycee batteries have?",
+          "a": "Each battery's warranty is printed on its label (*conditions apply): 60 months on the TT20000, 48 months on the TT16000, 36 months on the NT16000 and the 115E41 tractor battery, 30 months on the 38B20, 80D26, 105D31, DIN55 and DIN65 car batteries, and 18 months on the DIN45. See the full list on the [warranty page](/warranty/). For any other model, ask us on [WhatsApp]({{whatsappLink}}) or call [{{tollFree}}]({{tollFreeLink}}) before you buy.",
+          "home": false,
+          "q_hi": "Kaycee बैटरियों पर कितनी वारंटी है?",
+          "a_hi": "हर बैटरी की वारंटी उसके लेबल पर छपी है (*शर्तें लागू): TT20000 पर 60 महीने, TT16000 पर 48 महीने, NT16000 और 115E41 ट्रैक्टर बैटरी पर 36 महीने, 38B20, 80D26, 105D31, DIN55 और DIN65 कार बैटरियों पर 30 महीने, और DIN45 पर 18 महीने। पूरी लिस्ट [वारंटी पेज](/warranty/) पर देखें। किसी दूसरे मॉडल के लिए ख़रीदने से पहले [व्हाट्सऐप]({{whatsappLink}}) पर पूछें या [{{tollFree}}]({{tollFreeLink}}) पर कॉल करें।"
+        },
+        {
+          "q": "How do I register or claim warranty?",
+          "a": "Fill in the form on the [warranty page](/warranty/) with the battery's serial number and upload your bill. Our team will get back to you. You can also send the details on WhatsApp.",
+          "home": false,
+          "q_hi": "वारंटी रजिस्टर या क्लेम कैसे करूँ?",
+          "a_hi": "[वारंटी पेज](/warranty/) पर फ़ॉर्म भरें, बैटरी का सीरियल नंबर डालें और बिल अपलोड करें। हमारी टीम आपसे संपर्क करेगी। आप ये जानकारी व्हाट्सऐप पर भी भेज सकते हैं।"
+        },
+        {
+          "q": "What should I keep after buying?",
+          "a": "Keep your purchase bill and note the serial number punched on the battery. Every Kaycee battery gets a serial number at packing, and you'll need both for a warranty claim.",
+          "home": false,
+          "q_hi": "ख़रीदने के बाद क्या संभालकर रखूँ?",
+          "a_hi": "अपना बिल संभालकर रखें और बैटरी पर पंच किया सीरियल नंबर नोट कर लें। हर Kaycee बैटरी को पैकिंग के समय सीरियल नंबर मिलता है, और वारंटी क्लेम के लिए दोनों चाहिए।"
+        }
+      ],
+      "cat_hi": "वारंटी और सर्विस"
+    },
+    {
+      "cat": "Care and safety",
+      "items": [
+        {
+          "q": "Does my battery need water topping?",
+          "a": "Batteries with filler caps, such as tubular inverter batteries and e-rickshaw batteries, need their water level checked every month or two and topped up with distilled water only. Never add acid or tap water. [Read the care guide](/guides/battery-care/).",
+          "home": false,
+          "q_hi": "क्या मेरी बैटरी में पानी डालना पड़ता है?",
+          "a_hi": "जिन बैटरियों पर फ़िलर कैप होते हैं, जैसे ट्यूबलर इन्वर्टर और ई-रिक्शा बैटरियाँ, उनका पानी का लेवल हर एक-दो महीने में देखें और सिर्फ़ डिस्टिल्ड पानी से भरें। एसिड या नल का पानी कभी न डालें। [देखभाल गाइड पढ़ें](/guides/battery-care/)।"
+        },
+        {
+          "q": "How do I know if my battery is fully charged?",
+          "a": "A hydrometer measures the specific gravity of the acid. A fully charged Kaycee battery reads {{sg}}.",
+          "home": false,
+          "q_hi": "कैसे पता करूँ कि बैटरी पूरी चार्ज है?",
+          "a_hi": "हाइड्रोमीटर एसिड की स्पेसिफ़िक ग्रैविटी मापता है। पूरी चार्ज Kaycee बैटरी {{sg}} दिखाती है।"
+        },
+        {
+          "q": "What should I do with my old battery?",
+          "a": "Never throw it away: lead and acid are hazardous. Hand it back to your battery dealer or an authorised recycler when you buy a new one.",
+          "home": false,
+          "q_hi": "पुरानी बैटरी का क्या करूँ?",
+          "a_hi": "इसे कभी कूड़े में न फेंकें: लेड और एसिड ख़तरनाक हैं। नई बैटरी ख़रीदते समय इसे अपने बैटरी डीलर या अधिकृत रिसाइक्लर को लौटा दें।"
+        }
+      ],
+      "cat_hi": "देखभाल और सुरक्षा"
+    },
+    {
+      "cat": "Dealers",
+      "items": [
+        {
+          "q": "How can I become a Kaycee dealer or distributor?",
+          "a": "Fill in the [dealer enquiry form](/become-a-dealer/) with your shop or firm details and city. Our sales team will contact you.",
+          "home": false,
+          "q_hi": "Kaycee डीलर या डिस्ट्रीब्यूटर कैसे बनूँ?",
+          "a_hi": "अपनी दुकान या फ़र्म की जानकारी और शहर के साथ [डीलर फ़ॉर्म](/become-a-dealer/) भरें। हमारी सेल्स टीम आपसे संपर्क करेगी।"
+        }
+      ],
+      "cat_hi": "डीलर"
+    }
+  ],
+  "intro_hi": "Kaycee बैटरी ख़रीदने, चुनने और उसकी देखभाल के बारे में जल्दी जवाब।"
+}

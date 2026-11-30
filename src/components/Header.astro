@@ -1,0 +1,129 @@
+---
+import Icon from './Icon.astro';
+import { RANGES, ahRange, inRange, products, urlOf, ahOf, vehiclesOf, rangeOf, imgOf, RANGE_ICON } from '../data/site';
+const path = Astro.url.pathname;
+const cur = (p: string) => (path.startsWith(p) ? 'page' : undefined);
+const links = [
+  ['/about/', 'About'],
+  ['/about/manufacturing/', 'Our Plant'],
+  ['/find-a-dealer/', 'Find a Dealer'],
+  ['/contact/', 'Contact'],
+];
+const HELP = [
+  ['/battery-finder/', 'Battery Finder', 'Answer 2 questions, get your model', 'target'],
+  ['/compare/', 'Compare batteries', 'Up to 3 models side by side', 'compare'],
+  ['/match-my-battery/', 'Match my old battery', 'Same size as your old one', 'search'],
+  ['/backup-calculator/', 'Inverter backup calculator', 'How long will the power last?', 'calc'],
+  ['/battery-health-check/', 'Battery health check', 'Is my battery dying?', 'pulse'],
+  ['/guides/', 'Battery guides', 'Choosing, care and backup explained', 'book'],
+  ['/faq/', 'FAQs', 'Quick answers', 'help'],
+  ['/videos/', 'Videos', 'Our plant and batteries on YouTube', 'video'],
+  ['/warranty/', 'Warranty', 'Register or claim', 'shield'],
+];
+// v2 search overlay: every model (with the vehicles it fits), every range and the help pages.
+const SIDX = {
+  p: products.map((p) => ({ t: `Kaycee ${p.model}`, s: `${rangeOf(p).name} · ${ahOf(p)} Ah · ${p.voltage}`, u: urlOf(p), i: imgOf(p, 1, true), k: [p.model, rangeOf(p).name, p.series, `${ahOf(p)}ah`, ...vehiclesOf(p)].join(' ').toLowerCase() })),
+  r: RANGES.map((r) => ({ t: `${r.name} batteries`, s: `${inRange(r).length} models · ${ahRange(r)}`, u: `/batteries/${r.slug}/`, c: RANGE_ICON[r.slug], k: `${r.name} ${r.short} ${r.vehicleWord}`.toLowerCase() })),
+  g: HELP.map(([u, t, s, c]) => ({ t, s, u, c, k: `${t} ${s}`.toLowerCase() })),
+};
+---
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Kaycee Batteries home"><img src="/img/brand/kaycee-logo.webp" alt="Kaycee Batteries" width="640" height="359" /></a>
+    <nav class="nav" aria-label="Main">
+      <div class="dd">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Batteries <Icon name="down" /></button>
+        <div class="menu">
+          {RANGES.map((r) => (
+            <a href={`/batteries/${r.slug}/`}>
+              <img src={`/img/cut/${r.render}-1-sm.webp`} alt="" width="64" height="48" loading="lazy" />
+              <span><b>{r.name}</b><small>{inRange(r).length} models · {ahRange(r)}</small></span>
+            </a>
+          ))}
+          <a href="/batteries/"><span><b>All batteries</b><small>Every model with sizes</small></span></a>
+          <a href="/vehicles/"><span><b>Find by vehicle</b><small>Cars, tractors, trucks, buses</small></span></a>
+          <a href="/enquiry/"><span><b>Bulk enquiry list</b><small>Quote for many batteries</small></span></a>
+          <a href="/downloads/"><span><b>Spec sheets & downloads</b><small>PDF for every model</small></span></a>
+          <a href="/institutions/"><span><b>Institutions & tenders</b><small>Bulk supply, tender pack</small></span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Help &amp; Tools <Icon name="down" /></button>
+        <div class="menu">
+          {HELP.map(([href, t, d, ic]) => (
+            <a href={href}><span class="ic"><Icon name={ic} /></span><span><b>{t}</b><small>{d}</small></span></a>
+          ))}
+        </div>
+      </div>
+      {links.map(([href, t]) => <a href={href} aria-current={cur(href)}>{t}</a>)}
+    </nav>
+    <div class="lang" role="group" aria-label="Language / भाषा" data-lang><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hi" lang="hi" aria-pressed="false">हिं</button></div>
+    <button class="iconbtn sbtn" type="button" aria-label="Search batteries" data-sopen><Icon name="search" /></button>
+    <a class="btn btn-y btn-sm cta" href="/become-a-dealer/">Become a Dealer</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><Icon name="menu" /></button>
+  </div>
+</header>
+<div class="search" role="dialog" aria-label="Search" data-search>
+  <div class="sbox">
+    <div class="in"><Icon name="search" /><input type="search" placeholder="Search a model, Ah or vehicle: Swift, Swaraj, 150 Ah…" autocomplete="off" enterkeyhint="search" aria-label="Search" /><button class="btn btn-line btn-sm" type="button" data-sclose>Esc</button></div>
+    <div class="sres" aria-live="polite"></div>
+  </div>
+  <script type="application/json" set:html={JSON.stringify(SIDX)} />
+  <template data-icons>{['car','tractor','home','erick','golf',...HELP.map((h) => h[3])].filter((v, i, a) => a.indexOf(v) === i).map((n) => <span data-ic={n}><Icon name={n} /></span>)}</template>
+</div>
+<div class="drawer" role="dialog" aria-label="Menu">
+  <div class="bg" data-close></div>
+  <div class="panel">
+    <button class="close" type="button" aria-label="Close menu" data-close><Icon name="close" /></button>
+    <h4>Batteries</h4>
+    {RANGES.map((r) => <a href={`/batteries/${r.slug}/`}>{r.name}</a>)}
+    <a href="/batteries/">All batteries</a>
+    <a href="/vehicles/">Find by vehicle</a>
+    <a href="/enquiry/">Bulk enquiry list</a>
+    <a href="/downloads/">Spec sheets & downloads</a>
+    <a href="/institutions/">Institutions & tenders</a>
+    <h4>Company</h4>
+    <a href="/about/">About us</a>
+    <a href="/about/our-story/">Our story</a>
+    <a href="/about/manufacturing/">Our plant & quality</a>
+    <a href="/about/certifications/">Certificates & awards</a>
+    <h4>Help &amp; tools</h4>
+    {HELP.map(([href, t]) => <a href={href}>{t}</a>)}
+    <h4>Talk to us</h4>
+    <a href="/find-a-dealer/">Find a dealer</a>
+    <a href="/become-a-dealer/">Become a dealer or distributor</a>
+    <a href="/contact/">Contact us</a>
+    <div class="dfoot"><a class="btn btn-y" href="/become-a-dealer/">Become a Dealer</a><a class="btn btn-ghost" href="tel:18001802263"><Icon name="phone" />Toll-free 1800-180-2263</a></div>
+  </div>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-search]');
+  if (box) {
+    const D = JSON.parse(box.querySelector('script[type="application/json"]')!.textContent!);
+    const tpl = box.querySelector('template')!.content;
+    const ic = (n: string) => tpl.querySelector(`[data-ic="${n}"]`)?.innerHTML ?? '';
+    const input = box.querySelector('input')!; const out = box.querySelector<HTMLElement>('.sres')!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const row = (x: any) => `<a href="${x.u}"><span class="th">${x.i ? `<img src="${x.i}" alt="" loading="lazy">` : ic(x.c)}</span><span><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span></a>`;
+    const SUG = ['Swift', 'Swaraj', 'Bolero', 'Inverter', 'E-rickshaw', '150 Ah'];
+    const render = () => {
+      const q = input.value.trim().toLowerCase().replace(/\s+ah\b/, 'ah');
+      if (q.length < 2) {
+        out.innerHTML = `<h6>Try</h6><div class="sugg">${SUG.map((s) => `<button type="button">${s}</button>`).join('')}</div><h6>Ranges</h6>${D.r.map(row).join('')}`;
+        out.querySelectorAll('.sugg button').forEach((b) => b.addEventListener('click', () => { input.value = b.textContent!; render(); input.focus(); }));
+        return;
+      }
+      const words = q.split(/\s+/); const m = (x: any) => words.every((w: string) => x.k.includes(w));
+      const p = D.p.filter(m), r = D.r.filter(m), g = D.g.filter(m);
+      out.innerHTML = (r.length ? `<h6>Ranges</h6>${r.map(row).join('')}` : '') + (p.length ? `<h6>Batteries (${p.length})</h6>${p.slice(0, 12).map(row).join('')}` : '') + (g.length ? `<h6>Help & tools</h6>${g.map(row).join('')}` : '')
+        || `<h6>No match</h6><a href="https://wa.me/919779160647?text=${encodeURIComponent('Hi Kaycee, I am looking for a battery for: ' + input.value.trim())}" target="_blank" rel="noopener"><span class="th">${ic('help')}</span><span><b>Ask us on WhatsApp</b><span>We'll tell you which Kaycee battery fits</span></span></a>`;
+    };
+    let t: number;
+    input.addEventListener('input', () => { render(); clearTimeout(t); if (input.value.trim().length >= 2) t = window.setTimeout(() => (window as any).kcTrack?.('site_search', { query: input.value.trim() }), 1200); });
+    const open = (o: boolean) => { box.classList.toggle('on', o); document.body.style.overflow = o ? 'hidden' : ''; if (o) { render(); setTimeout(() => input.focus(), 30); } };
+    document.querySelectorAll('[data-sopen]').forEach((b) => b.addEventListener('click', () => open(true)));
+    box.querySelector('[data-sclose]')!.addEventListener('click', () => open(false));
+    box.addEventListener('click', (e) => { if (e.target === box) open(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) { e.preventDefault(); open(true); } });
+  }
+</script>

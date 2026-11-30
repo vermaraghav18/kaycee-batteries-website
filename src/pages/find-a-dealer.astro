@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, RANGES } from '../data/site';
+// No public dealer list exists yet, so this page connects the buyer to Kaycee's own team on WhatsApp.
+---
+<Base title="Find a Kaycee Dealer Near You" description={`Find a Kaycee battery dealer near you. Tell us your city on WhatsApp and our team will share the nearest of our ${SITE.retailers} retailers.`}>
+  <PageHero title="Find a dealer near you" lead={`We have ${SITE.retailers} retailers and wholesalers across North India. Tell us your city and the battery you need, and we'll send you the nearest shop on WhatsApp.`} crumbs={[['Find a dealer']]} eyebrow="Buy locally" />
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="formcard">
+        <form class="form" id="dealer-wa">
+          <div><label for="f-city">Your city or town</label><input id="f-city" name="city" required autocomplete="address-level2" placeholder="e.g. Ludhiana" /></div>
+          <div><label for="f-range">Battery you need</label>
+            <select id="f-range" name="range"><option value="">Not sure yet</option>{RANGES.map((r) => <option>{r.name}</option>)}</select></div>
+          <div><label for="f-model">Model or vehicle (optional)</label><input id="f-model" name="model" placeholder="e.g. 115E41, or Swift diesel" /></div>
+          <button class="btn btn-wa" type="submit"><Icon name="whatsapp" />Send on WhatsApp</button>
+          <p class="hint mb0">Opens WhatsApp with your message ready to send to Kaycee customer care ({SITE.mobile}).</p>
+        </form>
+      </div>
+      <div class="stack">
+        <h2 style="font-size:1.5rem">Prefer to call?</h2>
+        <a class="cc" href={SITE.tollFreeHref}><span class="ic"><Icon name="phone" /></span><span><b>{SITE.tollFree}</b><span>Toll-free</span></span></a>
+        <a class="cc" href={SITE.mobileHref}><span class="ic"><Icon name="phone" /></span><span><b>{SITE.mobile}</b><span>Customer care</span></span></a>
+        <div class="note-box">Own a battery shop? <a href="/become-a-dealer/"><b>Become a Kaycee dealer</b></a> and get listed for buyers in your area.</div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const f = document.getElementById('dealer-wa') as HTMLFormElement;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const parts = [`Hi Kaycee, please share the nearest dealer in ${d.get('city')}.`];
+    if (d.get('range')) parts.push(`I need a ${d.get('range')} battery.`);
+    if (d.get('model')) parts.push(`Model / vehicle: ${d.get('model')}.`);
+    window.open(`https://wa.me/919779160647?text=${encodeURIComponent(parts.join(' '))}`, '_blank', 'noopener');
+  });
+</script>

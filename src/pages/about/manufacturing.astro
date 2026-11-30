@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Video from '../../components/Video.astro';
+import DealerBand from '../../components/DealerBand.astro';
+import { SITE, PROCESS, TESTS, VIDEOS } from '../../data/site';
+// Selected machinery, profile pages 14-15.
+const MACH = [['3', 'Port furnaces for lead refining'], ['11', 'Grid-casting machines'], ['2', 'Pasting machines'], ['6', 'Battery sealers'], ['4', 'Inter-cell welding machines'], ['13', 'Battery charging towers'], ['3', 'Washing tunnels'], ['1,310 KVA', 'Power across two units']];
+---
+<Base title="Our Plant & Quality: How Kaycee Batteries Are Made" description={`Inside the Kaycee battery plant in Jalandhar: 12 in-house steps from lead refining to packing, ${SITE.monthly} batteries a month, and an in-house testing lab.`}>
+  <PageHero title="Our plant and quality" lead={`Every Kaycee battery goes through 12 steps in our own plant at Focal Point, Jalandhar: ${SITE.monthly} batteries a month.`} crumbs={[['About us', '/about/'], ['Our plant & quality']]} eyebrow="Made in our own plant" />
+
+  <section class="section">
+    <div class="wrap split">
+      <Video id={VIDEOS.plant.id} title={VIDEOS.plant.title} />
+      <div>
+        <h2>State-of-the-art machinery, skilled people</h2>
+        <p>Our plant runs world-class equipment, from lead refining furnaces and grid casters to a fully automatic assembly line and 13 charging towers. Stringent quality checks are carried out at every stage of manufacturing.</p>
+        <p class="mb0">Our batteries meet national and international standards such as DIN, JIS, BCI, IEC and SAE.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="eyebrow">The process</div>
+      <h2>12 steps, all in-house</h2>
+      <ol class="steps" style="margin-top:24px">
+        {PROCESS.map((s) => (
+          <li style="list-style:none"><div class="step">
+            {s.img && <div class="ph"><img src={s.img} alt={s.t} loading="lazy" width="900" height="675" /></div>}
+            <div class="tx"><span class="n">STEP {String(s.n).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></div>
+          </div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="eyebrow">Testing</div>
+        <h2>Every batch is tested</h2>
+        <p>Each production batch passes through several levels of testing in our in-house spectro, electrical and chemical labs.</p>
+        <div class="tscroll"><table class="tbl"><thead><tr><th>Test</th><th>Equipment</th></tr></thead><tbody>{TESTS.map((t) => <tr><td><b>{t.t}</b></td><td>{t.m}</td></tr>)}</tbody></table></div>
+      </div>
+      <div>
+        <div class="eyebrow">Research & development</div>
+        <h2>Always improving</h2>
+        <p>Our R&D department works on advanced design, better quality and competitive pricing. New and improved battery types are introduced regularly to increase performance.</p>
+        <div class="grid g2" style="margin-top:20px">
+          {MACH.map(([n, t]) => <div class="card" style="padding:14px 16px"><b style="font:800 1.4rem var(--font-h)">{n}</b><div class="muted" style="font-size:14px">{t}</div></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <div class="grid g2">
+        <img src="/img/plant/13-factory-street-exterior.webp" alt="Our factory at Focal Point Extension, Jalandhar" loading="lazy" style="border-radius:var(--radius);width:100%;aspect-ratio:16/10;object-fit:cover" />
+        <img src="/img/plant/14-office-entrance.webp" alt="Office entrance" loading="lazy" style="border-radius:var(--radius);width:100%;aspect-ratio:16/10;object-fit:cover" />
+      </div>
+      <div class="btns" style="margin-top:24px"><a class="btn btn-y" href="/about/certifications/">View our certificates <Icon name="arrow" /></a><a class="btn btn-line" href="/become-a-dealer/">Become a dealer</a></div>
+    </div>
+  </section>
+  <DealerBand />
+</Base>

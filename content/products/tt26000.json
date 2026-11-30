@@ -1,0 +1,19 @@
+{
+  "category": "Inverter & Tubular",
+  "series": "Tubular",
+  "model": "TT26000",
+  "capacity_ah_c20": 250,
+  "length_mm": 505,
+  "width_mm": 190,
+  "height_mm": 410,
+  "layout": null,
+  "applications": "Home & office inverters, standby power",
+  "render": "TT20000",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p6",
+  "render_is_family": true,
+  "full_charge_sg": "1.265 ± 0.005",
+  "order": 16,
+  "image": ""
+}

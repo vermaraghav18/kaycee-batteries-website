@@ -1,0 +1,99 @@
+{
+  "ranges": [
+    {
+      "slug": "car",
+      "key": "Car / SUV",
+      "name": "Car & SUV",
+      "short": "Hatchbacks, sedans, SUVs and MUVs",
+      "intro": "Kaycee car batteries come in two families: JIS sizes for most Indian and Japanese cars, and DIN sizes for European cars and SUVs. Each model lists the cars it fits.",
+      "features": [
+        "JIS series: 4 models, 35 to 80 Ah",
+        "DIN series: 6 models, 45 to 88 Ah",
+        "Built to DIN and JIS standards",
+        "Full-charge specific gravity 1.260 ± 0.005"
+      ],
+      "featureSource": "Catalogue page 4",
+      "render": "38b20",
+      "video": "car",
+      "vehicleWord": "car",
+      "inuse": "car"
+    },
+    {
+      "slug": "truck-tractor",
+      "key": "Truck, Bus & Tractor",
+      "name": "Truck, Bus & Tractor",
+      "short": "Tractors, trucks, buses, gensets and earth movers",
+      "intro": "Heavy-duty batteries for tractors, trucks, buses, harvesters, cranes, gensets and earth movers, from 95 Ah to 180 Ah.",
+      "features": [
+        "Special alloys to stand the worst conditions",
+        "Additives that reduce corrosion",
+        "Improved grid design",
+        "High-purity lead oxide for the active material",
+        "Long-life separators",
+        "Balanced active material for longer life"
+      ],
+      "featureSource": "Catalogue page 5",
+      "render": "115e41",
+      "video": "tractor",
+      "video2": "truck",
+      "vehicleWord": "vehicle",
+      "inuse": "tractor"
+    },
+    {
+      "slug": "inverter",
+      "key": "Inverter & Tubular",
+      "name": "Inverter & Tubular",
+      "short": "Home and office inverters, standby power",
+      "intro": "Tubular batteries for home and office inverters and standby power, from 150 Ah to 250 Ah. The tubular plates are made on our own pressure die-casting line.",
+      "features": [
+        "Picks up well after deep discharge",
+        "Special alloys to stand the worst conditions",
+        "Additives that reduce corrosion",
+        "Pressure die-cast spines for the positive plates",
+        "High-purity lead oxide for the active material"
+      ],
+      "featureSource": "Catalogue page 7, profile page 9",
+      "render": "tt20000",
+      "video": "plant",
+      "vehicleWord": "inverter",
+      "inuse": "inverter"
+    },
+    {
+      "slug": "e-rickshaw",
+      "key": "E-Rickshaw",
+      "name": "E-Rickshaw",
+      "short": "Battery-powered e-rickshaws",
+      "intro": "Deep-cycle tubular batteries made for the daily charge-and-run cycle of e-rickshaws.",
+      "features": [
+        "Picks up well after deep discharge",
+        "Special alloys to stand the worst conditions",
+        "Additives that reduce corrosion",
+        "Pressure die-cast spines for the positive plates",
+        "High-purity lead oxide for the active material"
+      ],
+      "featureSource": "Catalogue page 7",
+      "render": "ev2100",
+      "video": "erick",
+      "vehicleWord": "e-rickshaw",
+      "inuse": "erick"
+    },
+    {
+      "slug": "golf-cart",
+      "key": "Golf Cart",
+      "name": "Golf Cart",
+      "short": "6 V, 8 V and 12 V deep-cycle batteries",
+      "intro": "Deep-cycle golf-car batteries in 6 V, 8 V and 12 V, rated at both the 5-hour and 20-hour rate. GC 240 and GC 180 follow BCI group sizes GC 2 and GC 8.",
+      "features": [
+        "Picks up well after deep discharge",
+        "Special alloys to stand the worst conditions",
+        "Additives that reduce corrosion",
+        "Pressure die-cast spines for the positive plates",
+        "High-purity lead oxide for the active material"
+      ],
+      "featureSource": "Catalogue page 7",
+      "render": "gc6v",
+      "vehicleWord": "golf cart",
+      "inuse": "golf"
+    }
+  ]
+}

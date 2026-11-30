@@ -1,0 +1,260 @@
+{
+  "process": [
+    {
+      "n": 1,
+      "t": "Refining & alloying",
+      "d": "In-house lead refining on 3 port furnaces.",
+      "img": ""
+    },
+    {
+      "n": 2,
+      "t": "Grid casting",
+      "d": "Grids made on 11 grid-casting machines.",
+      "img": ""
+    },
+    {
+      "n": 3,
+      "t": "Oxide making",
+      "d": "Ball mills and a Barton mill; red and grey oxide mixing.",
+      "img": "/img/plant/03-bartan-oxide.webp"
+    },
+    {
+      "n": 4,
+      "t": "Pressure die casting",
+      "d": "Tubular plates for inverter and deep-cycle batteries.",
+      "img": "/img/plant/04-pressure-die-casting.webp"
+    },
+    {
+      "n": 5,
+      "t": "Plate pasting",
+      "d": "Pasting machines with overhead paste mixers.",
+      "img": "/img/plant/05-plate-pasting.webp"
+    },
+    {
+      "n": 6,
+      "t": "Plate drying",
+      "d": "Controlled drying in a dry-charge oven.",
+      "img": "/img/plant/06-plate-drying.webp"
+    },
+    {
+      "n": 7,
+      "t": "Cutting & brushing",
+      "d": "Plate cutting and lug brushing.",
+      "img": "/img/plant/07-plate-cutting-brushing.webp"
+    },
+    {
+      "n": 8,
+      "t": "Tool room",
+      "d": "Cast-on-strap (COS) machine for cell making.",
+      "img": "/img/plant/08-tool-room.webp"
+    },
+    {
+      "n": 9,
+      "t": "Assembly",
+      "d": "Inter-cell welding and battery sealing.",
+      "img": "/img/plant/09-electrical-lab.webp"
+    },
+    {
+      "n": 10,
+      "t": "Fully automatic assembly",
+      "d": "Automated line for consistent build quality.",
+      "img": "/img/plant/10-fully-auto-assembly.webp"
+    },
+    {
+      "n": 11,
+      "t": "Charging",
+      "d": "Formation and charging on 13 charging towers.",
+      "img": "/img/plant/11-battery-charging.webp"
+    },
+    {
+      "n": 12,
+      "t": "Packing",
+      "d": "Shrink wrap, corrugated strapping and serial-number punching.",
+      "img": "/img/plant/12-battery-packing.webp"
+    }
+  ],
+  "tests": [
+    {
+      "t": "Lead testing",
+      "m": "Spectrometer"
+    },
+    {
+      "t": "Capacity and life-cycle testing",
+      "m": "7 microprocessor-based testers"
+    },
+    {
+      "t": "High-rate discharge test",
+      "m": "High-rate discharge (HRD) tester"
+    },
+    {
+      "t": "Vibration test",
+      "m": "Vibration tester"
+    },
+    {
+      "t": "Low-temperature test",
+      "m": "Cold chamber"
+    },
+    {
+      "t": "High-temperature test",
+      "m": "5 heating water-bath tubs"
+    },
+    {
+      "t": "Chemical tests",
+      "m": "Chemical lab: titration, muffle furnace, separator resistance, oxide tests"
+    }
+  ],
+  "certs": [
+    {
+      "t": "ISO 9001:2015",
+      "sub": "Quality management system",
+      "img": "/img/certificates/iso-9001-2015.webp",
+      "pdf": "/docs/iso-9001-2015-certificate.pdf",
+      "rows": [
+        {
+          "label": "Issued by",
+          "value": "InterCert"
+        },
+        {
+          "label": "Registration no.",
+          "value": "ICI-QM-2102051"
+        },
+        {
+          "label": "First certified",
+          "value": "13 Feb 2021"
+        },
+        {
+          "label": "Recertification due",
+          "value": "12 Feb 2027"
+        }
+      ]
+    },
+    {
+      "t": "ISO 14001:2015",
+      "sub": "Environmental management system",
+      "img": "/img/certificates/iso-14001-2015.webp",
+      "pdf": "/docs/iso-14001-2015-certificate.pdf",
+      "rows": [
+        {
+          "label": "Issued by",
+          "value": "InterCert"
+        },
+        {
+          "label": "Registration no.",
+          "value": "ICI-EM-2107125"
+        },
+        {
+          "label": "First certified",
+          "value": "26 Jul 2021"
+        },
+        {
+          "label": "Recertification due",
+          "value": "25 Jul 2027"
+        }
+      ]
+    },
+    {
+      "t": "MSME ZED Silver",
+      "sub": "Zero Defect Zero Effect, Ministry of MSME",
+      "img": "/img/certificates/msme-zed-silver.webp",
+      "pdf": "/docs/msme-zed-silver-certificate.pdf",
+      "rows": [
+        {
+          "label": "Certificate no.",
+          "value": "16032024_016228"
+        },
+        {
+          "label": "Udyam no.",
+          "value": "UDYAM-PB-10-0006407"
+        },
+        {
+          "label": "Issued",
+          "value": "16 Mar 2024"
+        },
+        {
+          "label": "Valid",
+          "value": "3 years from issue"
+        }
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "img": "/img/awards/national-award-president-2010.webp",
+      "y": "2010",
+      "t": "National Award for Outstanding Entrepreneurship",
+      "d": "Presented by the President of India, Smt. Pratibha Devisingh Patil, at Vigyan Bhawan, New Delhi, 31 Aug 2010."
+    },
+    {
+      "img": "/img/awards/jewels-of-punjab-gadkari-2024.webp",
+      "y": "2024",
+      "t": "Jewels of Punjab",
+      "d": "Received from Union Minister Shri Nitin Gadkari at Leela Palace, New Delhi, 27 Aug 2024."
+    }
+  ],
+  "clients": [
+    {
+      "img": "/img/clients/indian-air-force.webp",
+      "n": "Indian Air Force"
+    },
+    {
+      "img": "/img/clients/indian-army.webp",
+      "n": "Indian Army"
+    },
+    {
+      "img": "/img/clients/indian-railways.webp",
+      "n": "Indian Railways"
+    },
+    {
+      "img": "/img/clients/state-transport.webp",
+      "n": "State Transport"
+    },
+    {
+      "img": "/img/clients/coal-mines.webp",
+      "n": "Coal Mines"
+    },
+    {
+      "img": "/img/clients/amara-raja.webp",
+      "n": "Amara Raja"
+    },
+    {
+      "img": "/img/clients/servokon.webp",
+      "n": "Servokon"
+    },
+    {
+      "img": "/img/clients/lis-lucas.webp",
+      "n": "LIS"
+    }
+  ],
+  "team": [
+    {
+      "img": "/img/team/s-kumar-general-manager.webp",
+      "n": "S. Kumar",
+      "r": "General Manager",
+      "since": 2008
+    },
+    {
+      "img": "/img/team/hs-sahota-global-head-sales.webp",
+      "n": "H.S. Sahota",
+      "r": "Global Head, Sales",
+      "since": 2000
+    },
+    {
+      "img": "/img/team/gs-malhotra-technical-head.webp",
+      "n": "G.S. Malhotra",
+      "r": "Technical Head",
+      "since": 2004
+    },
+    {
+      "img": "/img/team/rajesh-handa-plant-head.webp",
+      "n": "Rajesh Handa",
+      "r": "Plant Head",
+      "since": 2003
+    },
+    {
+      "img": "/img/team/mohd-n-afzal-country-head.webp",
+      "n": "Mohd. N. Afzal",
+      "r": "Country Head",
+      "since": 1995
+    }
+  ]
+}

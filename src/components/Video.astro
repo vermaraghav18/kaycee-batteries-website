@@ -1,0 +1,13 @@
+---
+// Lite YouTube: shows the thumbnail, loads the player only when tapped.
+import Icon from './Icon.astro';
+interface Props { id: string; title: string; caption?: boolean; }
+const { id, title, caption = true } = Astro.props;
+---
+<div>
+  <button class="vid" type="button" data-id={id} data-title={title} aria-label={`Play video: ${title}`}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+    <span class="play"><Icon name="play" /></span>
+  </button>
+  {caption && <div class="vcap">{title}</div>}
+</div>

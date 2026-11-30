@@ -1,0 +1,39 @@
+---
+// "Enquiry list (n)" pill + the [data-enq="MODEL"] add buttons on product and vehicle pages.
+import Icon from './Icon.astro';
+---
+<a class="enqpill" href="/enquiry/" hidden data-enqpill aria-label="Open your enquiry list"><Icon name="list" /><span>Enquiry list</span><b data-n>0</b></a>
+<div class="enqtoast" role="status" aria-live="polite" hidden data-enqtoast><span data-msg></span><a href="/enquiry/">View list</a></div>
+<script>
+  import { readEnq, writeEnq, totalQty } from '../lib/enquiry';
+  const pill = document.querySelector<HTMLAnchorElement>('[data-enqpill]')!;
+  const toast = document.querySelector<HTMLElement>('[data-enqtoast]')!;
+  const onPage = location.pathname.startsWith('/enquiry');
+  let tt: number;
+  const render = () => {
+    const e = readEnq();
+    const n = totalQty(e);
+    pill.hidden = onPage || n === 0;
+    document.body.classList.toggle('has-enq', !pill.hidden);
+    pill.querySelector('[data-n]')!.textContent = String(n);
+    document.querySelectorAll<HTMLButtonElement>('button[data-enq]').forEach((b) => {
+      const q = e[b.dataset.enq!] || 0;
+      b.setAttribute('aria-pressed', String(q > 0));
+      b.querySelector('[data-t]')!.textContent = q ? `In list (${q})` : 'Add to list';
+    });
+  };
+  document.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest?.('button[data-enq]') as HTMLButtonElement | null;
+    if (!b) return;
+    const m = b.dataset.enq!;
+    const e = readEnq();
+    if (e[m]) { location.href = '/enquiry/'; return; }
+    e[m] = 1; writeEnq(e);
+    (window as any).kcTrack?.('enquiry_add', { model: m });
+    toast.querySelector('[data-msg]')!.textContent = `Kaycee ${m} added to your enquiry list.`;
+    toast.hidden = false; clearTimeout(tt); tt = window.setTimeout(() => (toast.hidden = true), 3500);
+  });
+  window.addEventListener('kc-enq', render);
+  window.addEventListener('storage', render);
+  render();
+</script>

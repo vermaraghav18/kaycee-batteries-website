@@ -1,0 +1,21 @@
+{
+  "category": "Golf Cart",
+  "series": "Golf Car",
+  "model": "GC180",
+  "capacity_ah_c20": 180,
+  "length_mm": 261,
+  "width_mm": 180,
+  "height_mm": 276,
+  "layout": null,
+  "applications": "Golf carts",
+  "render": "GC8V",
+  "warranty_months": null,
+  "voltage": "8V",
+  "source": "Catalogue-KC-19-08-2026 p7",
+  "bci_group": "GC 8",
+  "capacity_ah_c5": 145,
+  "render_is_family": false,
+  "full_charge_sg": "1.265 ± 0.005",
+  "order": 26,
+  "image": ""
+}

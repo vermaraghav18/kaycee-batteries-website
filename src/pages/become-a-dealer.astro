@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, RANGES, products, wa } from '../data/site';
+// Reasons are facts from the documents, not promised margins or terms.
+const WHY = [
+  ['50 years of trust', `Making batteries since ${SITE.since}. National Award winner, supplier to Defence and Railways.`],
+  [`${products.length} models, 5 ranges`, 'Car, truck & tractor, inverter, e-rickshaw and golf cart: one supplier for your whole counter.'],
+  ['Steady supply', `${SITE.monthly} batteries made every month in our own Jalandhar plant.`],
+  ['Certified quality', 'ISO 9001:2015, ISO 14001:2015 and MSME ZED Silver.'],
+];
+const STATES = ['Punjab', 'Haryana', 'Himachal Pradesh', 'Jammu & Kashmir', 'Chandigarh', 'Delhi', 'Rajasthan', 'Uttar Pradesh', 'Uttarakhand', 'Other'];
+---
+<Base title="Become a Kaycee Dealer or Distributor" description={`Sell Kaycee batteries in your city. Join ${SITE.retailers} retailers and wholesalers across North India. Apply online as a dealer or distributor.`} waText="Hi Kaycee, I want to become a dealer.">
+  <PageHero title="Become a Kaycee dealer or distributor" lead={`Join our network of ${SITE.retailers} retailers and wholesalers across North India.`} crumbs={[['Become a dealer']]} eyebrow="Grow with Kaycee" />
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2>Why sell Kaycee</h2>
+        <div class="grid g2" style="margin:20px 0">{WHY.map(([t, d]) => <div class="card"><h3>{t}</h3><p class="muted mb0">{d}</p></div>)}</div>
+        <h3>How it works</h3>
+        <ol style="padding-left:20px;margin:0 0 20px">
+          <li>Send the form (takes 1 minute).</li>
+          <li>Our sales team calls you to discuss your area.</li>
+          <li>You receive the dealer price list and catalogue.</li>
+        </ol>
+        <a class="btn btn-wa" href={wa('Hi Kaycee, I want to become a dealer. My shop is in: ')} target="_blank" rel="noopener"><Icon name="whatsapp" />Or apply on WhatsApp</a>
+      </div>
+      <div class="formcard" id="apply">
+        <h2 style="font-size:1.5rem">Apply now</h2>
+        <form class="form" name="dealer" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_site">
+          <input type="hidden" name="form-name" value="dealer" />
+          <p class="hp"><label>Leave this empty <input name="company_site" /></label></p>
+          <div>
+            <span style="font:600 14px var(--font-b);display:block;margin-bottom:6px">I want to be a</span>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="type" value="Dealer" checked /><span>Dealer</span></label>
+              <label><input type="radio" name="type" value="Distributor" /><span>Distributor</span></label>
+            </div>
+          </div>
+          <div class="two">
+            <div><label for="d-name">Your name</label><input id="d-name" name="name" required autocomplete="name" /></div>
+            <div><label for="d-mob">Mobile number</label><input id="d-mob" name="mobile" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" /><div class="hint">10 digits, we'll call and WhatsApp you</div></div>
+          </div>
+          <div class="two">
+            <div><label for="d-shop">Shop / firm name</label><input id="d-shop" name="shop" required autocomplete="organization" /></div>
+            <div><label for="d-email">Email (optional)</label><input id="d-email" name="email" type="email" autocomplete="email" /></div>
+          </div>
+          <div class="two">
+            <div><label for="d-city">City / town</label><input id="d-city" name="city" required autocomplete="address-level2" /></div>
+            <div><label for="d-state">State</label><select id="d-state" name="state" required><option value="">Choose</option>{STATES.map((s) => <option>{s}</option>)}</select></div>
+          </div>
+          <div class="two">
+            <div><label for="d-years">Years in business</label><select id="d-years" name="years"><option value="">Choose</option><option>New business</option><option>1–3 years</option><option>3–10 years</option><option>10+ years</option></select></div>
+            <div><label for="d-vol">Batteries you sell a month</label><select id="d-vol" name="monthly_volume"><option value="">Choose</option><option>Under 25</option><option>25–100</option><option>100–500</option><option>500+</option></select></div>
+          </div>
+          <div>
+            <span style="font:600 14px var(--font-b);display:block;margin-bottom:6px">Ranges you want to sell</span>
+            <div class="chips">{RANGES.map((r) => <label class="chip" style="display:inline-flex;gap:6px;align-items:center;padding:8px 12px;font-weight:500;margin:0;cursor:pointer"><input type="checkbox" name="ranges" value={r.name} style="width:18px;min-height:18px;height:18px" />{r.name}</label>)}</div>
+          </div>
+          <div><label for="d-brands">Brands you sell now (optional)</label><input id="d-brands" name="current_brands" /></div>
+          <div><label for="d-msg">Anything else (optional)</label><textarea id="d-msg" name="message" style="min-height:80px"></textarea></div>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required />I agree to be contacted by call and WhatsApp about this application.</label>
+          <button class="btn btn-y" type="submit">Submit application <Icon name="arrow" /></button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    if (new URLSearchParams(location.search).get('type') === 'distributor') {
+      const r = document.querySelector<HTMLInputElement>('input[name="type"][value="Distributor"]'); if (r) r.checked = true;
+    }
+  </script>
+</Base>

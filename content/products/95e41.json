@@ -1,0 +1,19 @@
+{
+  "category": "Truck, Bus & Tractor",
+  "series": "Commercial",
+  "model": "95E41",
+  "capacity_ah_c20": 95,
+  "length_mm": 410,
+  "width_mm": 175,
+  "height_mm": 232,
+  "layout": "L",
+  "applications": "Mahindra Jeep, Escort Tractor, Bajaj Excel, Eicher 10.50 Ford Tractors, Sonalika Tractors, Ambassador (CNG), Indo Farm Tractors, JCB P-99 Cranes, John Deere Tractors, M&M Tractor, New Holland Tractors, Preet Tractors, Ruston Greaves Gensets, Standard Tractors.",
+  "render": "95E41",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p5",
+  "render_is_family": false,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 11,
+  "image": ""
+}

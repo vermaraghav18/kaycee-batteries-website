@@ -1,0 +1,44 @@
+---
+// Type a vehicle name -> every Kaycee model whose catalogue application list mentions it.
+import Icon from './Icon.astro';
+import { products, urlOf, ahOf, vehiclesOf } from '../data/site';
+import { VEHICLES, vUrl, productsFor } from '../data/vehicles';
+interface Props { only?: string[]; label?: string; }
+const { only, label = 'Search by your vehicle' } = Astro.props;
+const idx = products
+  .filter((p) => (only ? only.includes(p.category) : /Car|Truck/.test(p.category)))
+  .map((p) => ({ m: p.model, u: urlOf(p), a: ahOf(p), v: vehiclesOf(p) }));
+const vix = VEHICLES.filter((v) => productsFor(v).some((p) => (only ? only.includes(p.category) : /Car|Truck/.test(p.category)))).map((v) => ({ n: v.name, b: v.brand, u: vUrl(v), m: productsFor(v).map((p) => p.model).join(' · ') }));
+const uid = 'vs' + Math.random().toString(36).slice(2, 7);
+---
+<div class="vsearch" data-vs>
+  <label for={uid}>{label}</label>
+  <div class="row">
+    <input id={uid} type="search" placeholder="e.g. Swift, Scorpio, Swaraj, Eicher" autocomplete="off" enterkeyhint="search" />
+  </div>
+  <ul class="vres" aria-live="polite"></ul>
+  <script type="application/json" set:html={JSON.stringify({ idx, vix })} />
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vs]').forEach((box) => {
+    const { idx: data, vix } = JSON.parse(box.querySelector('script[type="application/json"]')!.textContent!);
+    const input = box.querySelector('input')!;
+    const out = box.querySelector('.vres')!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    let t: number;
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      clearTimeout(t);
+      if (q.length >= 2) t = window.setTimeout(() => (window as any).kcTrack?.('vehicle_search', { query: q, results: out.querySelectorAll('a[href^="/"]').length }), 1200);
+      if (q.length < 2) { out.innerHTML = ''; return; }
+      const hits = data
+        .map((p: any) => ({ ...p, h: p.v.filter((v: string) => v.toLowerCase().includes(q)) }))
+        .filter((p: any) => p.h.length);
+      const vh = vix.filter((v: any) => `${v.n} ${v.b}`.toLowerCase().includes(q)).slice(0, 3);
+      const vhtml = vh.map((v: any) => `<li class="vp"><a href="${v.u}"><b>${esc(v.n)} battery</b><span class="hit">${esc(v.m)} →</span></a></li>`).join('');
+      out.innerHTML = vhtml + (hits.length
+        ? hits.slice(0, vh.length ? 5 : 8).map((p: any) => `<li><a href="${p.u}"><b>Kaycee ${esc(p.m)} · ${p.a} Ah</b><span class="hit">${esc(p.h.slice(0, 2).join(', '))}</span></a></li>`).join('')
+        : vh.length ? '' : `<li><a href="https://wa.me/919779160647?text=${encodeURIComponent('Hi Kaycee, which battery fits my ' + input.value.trim() + '?')}" target="_blank" rel="noopener"><b>Not in our list yet</b><span class="hit">Ask us on WhatsApp →</span></a></li>`);
+    });
+  });
+</script>

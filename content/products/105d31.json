@@ -1,0 +1,19 @@
+{
+  "category": "Car / SUV",
+  "series": "JIS",
+  "model": "105D31",
+  "capacity_ah_c20": 80,
+  "length_mm": 308,
+  "width_mm": 172,
+  "height_mm": 222,
+  "layout": "R",
+  "applications": "Tata Mobile, Safari Dicore, Aria (D), Sierra, Winger, 207DI, 407, M&M Armada, Commander Max, Marshal, Scorpio, Bolero, Sumo, Bolero Camper, Eicher-10.50, Ambassador (D), Trekker, Trax, Tafe Tractors, Sonalika Tractor, Escort Tractor, Bajaj Tempo, Lancer (D), Swaraj Mazda, Action Cranes, Ace Tractor, Haulage-bison, Comet 1611, 4x4, Cg, 1613, Super 2518, Tusker Super 1616, Hippo Haulage Tractor, Dyne/Canter Eicher LCV-10.50/10.59/10.60/10.70/10.75/10.90/10.95/mcv-11.10, Eicher Tractor-312/364/368/380/485, Force Tractors, Ford Endeavour (D), Indo FarmTractor, New Holland Tractor, Preet Tractors, Standard Tractor, Tata Xenon, Hyundai Terracon (D), Contessa (D), Montero, Xuv-500, Prado, Senta Fe (D)",
+  "render": "105D31",
+  "warranty_months": 30,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p4",
+  "render_is_family": false,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 4,
+  "image": ""
+}

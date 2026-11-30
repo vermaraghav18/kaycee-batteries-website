@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { SITE, products, RANGES } from '../data/site';
+interface Props { bare?: boolean; }
+const { bare = false } = Astro.props;
+---
+<section class={bare ? '' : 'section tight'}>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <div class="eyebrow">For dealers &amp; distributors</div>
+        <h2>Grow your business with Kaycee.</h2>
+        <p class="mb0">Join our network of {SITE.retailers} retailers and wholesalers across North India. Tell us about your shop and our sales team will call you.</p>
+        <div class="btns" style="margin-top:22px"><a class="btn btn-y" href="/become-a-dealer/">Apply as dealer <Icon name="arrow" /></a><a class="btn btn-ghost" href="/become-a-dealer/?type=distributor">Apply as distributor</a></div>
+      </div>
+      <div class="perks">
+        <div class="perk"><b>{SITE.retailers} retailers</b><span>Already selling Kaycee</span></div>
+        <div class="perk"><b>Own plant</b><span>Made in Jalandhar since {SITE.since}</span></div>
+        <div class="perk"><b>{products.length} models</b><span>{RANGES.length} ranges, cars to inverters</span></div>
+        <div class="perk"><b>Toll-free line</b><span>{SITE.tollFree}</span></div>
+      </div>
+    </div>
+  </div>
+</section>

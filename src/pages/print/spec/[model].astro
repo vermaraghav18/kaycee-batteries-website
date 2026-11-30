@@ -1,0 +1,9 @@
+---
+import Print from '../../../layouts/Print.astro';
+import SpecSheet from '../../../components/SpecSheet.astro';
+import { products, slugOf, type Product } from '../../../data/site';
+export const getStaticPaths = () => products.map((p) => ({ params: { model: slugOf(p) }, props: { p } }));
+const { p } = Astro.props as { p: Product };
+const made = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Print title={`Kaycee ${p.model} spec sheet`}><SpecSheet p={p} made={made} /></Print>

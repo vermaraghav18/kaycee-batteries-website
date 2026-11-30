@@ -1,0 +1,19 @@
+---
+import Print from '../../../layouts/Print.astro';
+import SpecSheet from '../../../components/SpecSheet.astro';
+import { products, RANGES, inRange, ahOf, SITE } from '../../../data/site';
+const made = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const ordered = RANGES.flatMap((r) => inRange(r).sort((a, b) => ahOf(a) - ahOf(b)));
+---
+<Print title="Kaycee spec sheets: all models">
+  <article class="sheet cover">
+    <img src="/img/brand/kaycee-logo.webp" alt="Kaycee Batteries" class="clogo" />
+    <h1>Specification sheets</h1>
+    <p class="csub">All {products.length} Kaycee battery models · {SITE.company}</p>
+    <table class="ctoc"><thead><tr><th>Range</th><th>Models</th></tr></thead><tbody>
+      {RANGES.map((r) => <tr><td><b>{r.name}</b></td><td>{inRange(r).sort((a, b) => ahOf(a) - ahOf(b)).map((p) => `${p.model} (${ahOf(p)} Ah)`).join(' · ')}</td></tr>)}
+    </tbody></table>
+    <div class="cfoot"><b>{SITE.company}</b> · {SITE.address}<br />Toll-free {SITE.tollFree} · WhatsApp {SITE.mobile} · {SITE.email}<br /><span class="fine">Made {made}. Specifications from the Kaycee catalogue (19 Aug 2026).</span></div>
+  </article>
+  {ordered.map((p) => <SpecSheet p={p} made={made} />)}
+</Print>

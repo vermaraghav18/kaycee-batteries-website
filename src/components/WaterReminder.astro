@@ -1,0 +1,71 @@
+---
+// Repeating "check the battery water" calendar reminder. Interval from the battery care guide:
+// "Check the level every month or two, and more often in summer." Nothing is sent anywhere:
+// the .ics is made in the browser, the Google link opens the visitor's own calendar.
+import Icon from './Icon.astro';
+interface Props { model?: string; compact?: boolean; }
+const { model = '', compact = false } = Astro.props;
+---
+<div class={`wrem${compact ? ' compact' : ''}`} data-wrem data-model={model}>
+  <span class="ic"><Icon name="drop" /></span>
+  <div class="tx">
+    <h3>Never forget to top up the water</h3>
+    <p>Add a repeating reminder to your phone's calendar. Check the level every month or two, and more often in summer.</p>
+    <div class="wrow">
+      <div class="mseg" role="group" aria-label="How often">
+        <button type="button" aria-pressed="true" data-every="1">Every month</button>
+        <button type="button" aria-pressed="false" data-every="2">Every 2 months</button>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn btn-y" data-ics><Icon name="download" />Add to my calendar</button>
+        <a class="btn btn-line" href="#" target="_blank" rel="noopener" data-gcal>Google Calendar</a>
+      </div>
+    </div>
+    <p class="fine">"Add to my calendar" saves a small .ics file that opens in iPhone, Android and Outlook calendars. Nothing is sent to us.</p>
+  </div>
+</div>
+<script>
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const ymd = (d: Date) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  document.querySelectorAll<HTMLElement>('[data-wrem]').forEach((box) => {
+    let every = 1;
+    const hi = () => { try { return localStorage.getItem('kc-lang') === 'hi'; } catch { return false; } };
+    const model = box.dataset.model ? ` (Kaycee ${box.dataset.model})` : '';
+    const text = () => hi()
+      ? { t: `बैटरी का पानी जाँचें${model}`, d: `सिर्फ़ डिस्टिल्ड या बैटरी वॉटर डालें, नल या RO का पानी कभी नहीं, और एसिड कभी नहीं। चार्ज करने के बाद मैक्सिमम निशान तक भरें, ऊपर तक नहीं। गर्मियों में ज़्यादा बार जाँचें। Kaycee बैटरी केयर गाइड: ${location.origin}/guides/battery-care/` }
+      : { t: `Check the battery water${model}`, d: `Use distilled or battery water only, never tap or RO water, and never acid. Fill to the maximum mark after charging, not to the brim. Check more often in summer. Kaycee battery care guide: ${location.origin}/guides/battery-care/` };
+    const start = () => { const d = new Date(); d.setDate(d.getDate() + 1); return d; };
+    const rrule = () => `FREQ=MONTHLY;INTERVAL=${every}`;
+    const gcal = box.querySelector<HTMLAnchorElement>('[data-gcal]')!;
+    const setG = () => {
+      const s = start(); const e = new Date(s); e.setDate(e.getDate() + 1); const x = text();
+      gcal.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.t)}&dates=${ymd(s)}/${ymd(e)}&details=${encodeURIComponent(x.d)}&recur=${encodeURIComponent('RRULE:' + rrule())}`;
+    };
+    box.querySelectorAll<HTMLButtonElement>('[data-every]').forEach((b) => b.addEventListener('click', () => {
+      every = +b.dataset.every!;
+      box.querySelectorAll('[data-every]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      setG();
+    }));
+    gcal.addEventListener('click', () => { setG(); (window as any).kcTrack?.('water_reminder', { kind: 'google', every }); });
+    box.querySelector('[data-ics]')!.addEventListener('click', () => {
+      const s = start(); const e = new Date(s); e.setDate(e.getDate() + 1); const x = text();
+      const esc = (v: string) => v.replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
+      const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kaycee Batteries//Water reminder//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VEVENT', `UID:kc-water-${Date.now()}@kayceebatteries`, `DTSTAMP:${now}`,
+        `DTSTART;VALUE=DATE:${ymd(s)}`, `DTEND;VALUE=DATE:${ymd(e)}`, `RRULE:${rrule()}`,
+        `SUMMARY:${esc(x.t)}`, `DESCRIPTION:${esc(x.d)}`,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT10H', `DESCRIPTION:${esc(x.t)}`, 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR',
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'kaycee-battery-water-reminder.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      (window as any).kcTrack?.('water_reminder', { kind: 'ics', every });
+    });
+    setG();
+  });
+</script>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { FAQ, md, wa } from '../data/site';
+// Answers use only client-document facts (CLAUDE.md §4) and general battery knowledge.
+const ALL = FAQ.cats.map((c: any) => ({ cat: c.cat, catHi: c.cat_hi, items: c.items.map((x: any) => [x.q, md(x.a, true), x.q_hi, x.a_hi ? md(x.a_hi, true) : ''] as [string, string, string?, string?]) }));
+const strip = (h: string) => h.replace(/<[^>]+>/g, '');
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ALL.flatMap((c) => c.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } }))) };
+---
+<Base title="Battery FAQs: Kaycee Batteries" description="Answers to common questions about Kaycee batteries: where to buy, prices, warranty, inverter backup, water topping and recycling." jsonld={[ld]}>
+  <PageHero title="Frequently asked questions" lead={FAQ.intro} crumbs={[['FAQs']]} eyebrow="Help" />
+  <section class="section tight">
+    <div class="wrap" style="max-width:860px">
+      <div class="toc">{ALL.map((c, i) => <><a class="chip" style="text-decoration:none" href={`#c${i}`} data-bi>{c.cat}</a>{c.catHi && <template data-hi>{c.catHi}</template>}</>)}</div>
+      {ALL.map((c, i) => (
+        <>
+          <h2 class="faqcat" id={`c${i}`} data-bi>{c.cat}</h2>{c.catHi && <template data-hi>{c.catHi}</template>}
+          <div class="faq">{c.items.map(([q, a, qh, ah]) => <details><summary data-bi>{q}</summary>{qh && <template data-hi>{qh}</template>}<div class="ans"><p set:html={a} data-bi />{ah && <template data-hi set:html={ah}></template>}</div></details>)}</div>
+        </>
+      ))}
+      <div class="result" style="margin-top:36px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div><h3 class="mb0">Didn't find your answer?</h3><span class="sub">Our team replies on WhatsApp.</span></div>
+        <a class="btn btn-wa" href={wa('Hi Kaycee, I have a question: ')} target="_blank" rel="noopener"><Icon name="whatsapp" />Ask on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

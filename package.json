@@ -1,0 +1,20 @@
+{
+  "name": "kaycee-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prep": "python3 scripts/prep_assets.py",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild-edits.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "astro": "^5.18.2",
+    "linkedom": "^0.18.12",
+    "marked": "^15.0.12",
+    "yaml": "^2.9.1"
+  }
+}

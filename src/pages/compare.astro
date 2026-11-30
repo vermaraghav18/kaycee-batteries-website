@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { RANGES, products, rangeOf, urlOf, ahOf, imgOf, vehiclesOf, layoutText, inRange } from '../data/site';
+// Everything in this table is from the catalogue / battery label (products.json). No prices, weights or invented ratings.
+const data = products.map((p) => ({
+  m: p.model, r: rangeOf(p).name, rs: rangeOf(p).slug, s: p.series === 'Golf Car' ? 'Golf cart' : p.series,
+  ah: ahOf(p), c5: p.capacity_ah_c5 ?? null, v: p.voltage, size: `${p.length_mm} × ${p.width_mm} × ${p.height_mm}`,
+  vol: p.length_mm * p.width_mm * p.height_mm, lay: layoutText(p.layout), bci: p.bci_group && p.bci_group !== 'N/A' ? p.bci_group : null,
+  sg: p.full_charge_sg, w: p.warranty_months, fits: /Car|Truck/.test(p.category) ? vehiclesOf(p) : [p.applications.replace(/\.$/, '')],
+  u: urlOf(p), img: imgOf(p, 1, true), fam: p.render_is_family,
+}));
+const ideas: [string, string[]][] = [
+  ['JIS vs DIN car batteries', ['80D26', 'DIN74']],
+  ['Tractor sizes', ['95E41', '115E41', 'N135']],
+  ['Truck & bus', ['N135', 'N160', 'N180']],
+  ['Inverter: small to big', ['TT16000', 'TT20000', 'TT26000']],
+  ['E-rickshaw', ['EV1900', 'EV2100']],
+  ['Golf cart 6 V / 8 V / 12 V', ['GC240', 'GC180', 'GC150']],
+];
+---
+<Base
+  title="Compare Kaycee Batteries Side by Side"
+  description="Compare up to three Kaycee batteries: capacity, voltage, size, terminal layout, warranty and the vehicles each one fits, from the Kaycee catalogue."
+  waText="Hi Kaycee, I am comparing batteries and need help choosing."
+>
+  <PageHero title="Compare batteries" lead="Pick up to three Kaycee models and see them side by side. Every number comes from the Kaycee catalogue or the battery label." crumbs={[['Batteries', '/batteries/'], ['Compare']]} eyebrow="Tool" />
+
+  <section class="section tight">
+    <div class="wrap" data-cmpapp>
+      <div class="head" style="margin-bottom:14px">
+        <div class="ideas" aria-label="Popular comparisons">
+          {ideas.map(([t, ms]) => <a href={`/compare/?m=${ms.join(',')}`} data-idea={ms.join(',')}>{t}</a>)}
+        </div>
+        <label class="check" style="display:flex;gap:8px;align-items:center;font-weight:500;margin:0"><input type="checkbox" data-diff style="width:18px;min-height:18px;height:18px" />Only show differences</label>
+      </div>
+      <div class="tscroll" style="border:0">
+        <table class="ctbl" data-table>
+          <thead><tr><th scope="col"><span class="sr">Spec</span></th>{[0, 1, 2].map((i) => (
+            <th scope="col" data-slot={i}>
+              <label class="sr" for={`slot${i}`}>Battery {i + 1}</label>
+              <select id={`slot${i}`} data-sel={i}>
+                <option value="">+ Add a battery</option>
+                {RANGES.map((r) => <optgroup label={r.name}>{inRange(r).sort((a, b) => ahOf(a) - ahOf(b)).map((p) => <option value={p.model}>{p.model} · {ahOf(p)} Ah</option>)}</optgroup>)}
+              </select>
+            </th>
+          ))}</tr></thead>
+          <tbody data-body></tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:14px;margin-top:12px">Sizes are approximate. Highlighted = the highest capacity. *Warranty conditions apply, as on the battery label; ask us for the warranty on other models. Need help? <a href="/battery-finder/">Try the Battery Finder</a>.</p>
+    </div>
+  </section>
+  <script type="application/json" id="cmp-data" set:html={JSON.stringify(data)} />
+</Base>
+<script>
+  const DATA = JSON.parse(document.getElementById('cmp-data')!.textContent!) as any[];
+  const by = Object.fromEntries(DATA.map((d) => [d.m, d]));
+  const root = document.querySelector<HTMLElement>('[data-cmpapp]')!;
+  const sels = [...root.querySelectorAll<HTMLSelectElement>('[data-sel]')];
+  const body = root.querySelector<HTMLElement>('[data-body]')!;
+  const diff = root.querySelector<HTMLInputElement>('[data-diff]')!;
+  const WA = (t: string) => `https://wa.me/919779160647?text=${encodeURIComponent(t)}`;
+  const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  let opened = '';
+  const fromUrl = (new URLSearchParams(location.search).get('m') || '').split(',').map((s) => s.trim().toUpperCase()).filter((m) => by[m]);
+  let stored: string[] = [];
+  try { stored = JSON.parse(localStorage.getItem('kc-compare') || '[]').filter((m: string) => by[m]); } catch {}
+  let picked: string[] = (fromUrl.length ? fromUrl : stored).slice(0, 3);
+  const isDefault = !picked.length;
+  if (isDefault) picked = ['95E41', '115E41', 'N135'];
+  const save = () => {
+    try { localStorage.setItem('kc-compare', JSON.stringify(picked)); } catch {}
+    history.replaceState(null, '', `?m=${picked.join(',')}`);
+  };
+  const rows: [string, (d: any) => string, ((d: any) => number)?][] = [
+    ['', (d) => `<div class="cimg"><img src="${d.img}" alt="Kaycee ${esc(d.m)}" width="480" height="360" loading="lazy"></div><a href="${d.u}"><b style="font-size:1.1rem">Kaycee ${esc(d.m)}</b></a>`],
+    ['Range', (d) => esc(d.r)],
+    ['Series', (d) => esc(d.s)],
+    ['Capacity (20-hour rate)', (d) => `<b>${d.ah} Ah</b>`, (d) => d.ah],
+    ['Capacity (5-hour rate)', (d) => (d.c5 ? `${d.c5} Ah` : '–'), (d) => d.c5 || 0],
+    ['Voltage', (d) => esc(d.v)],
+    ['L × W × H (mm)', (d) => esc(d.size)],
+    ['Terminal layout', (d) => esc(d.lay || '–')],
+    ['BCI group size', (d) => esc(d.bci || '–')],
+    ['Full-charge specific gravity', (d) => esc(d.sg)],
+    ['Warranty', (d) => (d.w ? `<b>${d.w} months*</b>` : `<a href="${WA(`Hi Kaycee, what is the warranty on the ${d.m} battery?`)}" target="_blank" rel="noopener">Ask us</a>`)],
+    ['Fits', (d) => `${d.fits.slice(0, 6).map(esc).join(', ')}${d.fits.length > 6 ? ` <a href="${d.u}">+${d.fits.length - 6} more</a>` : ''}`],
+    ['', (d) => `<a class="btn btn-wa" href="${WA(`Hi Kaycee, please share the price and details of the Kaycee ${d.m} battery.`)}" target="_blank" rel="noopener">Get price</a><a class="btn btn-line" style="margin-top:6px" href="${d.u}">Details</a>`],
+  ];
+  const render = () => {
+    sels.forEach((s, i) => { s.value = picked[i] || ''; });
+    const cols = [0, 1, 2].map((i) => (picked[i] ? by[picked[i]] : null));
+    const real = cols.filter(Boolean);
+    body.innerHTML = rows.map(([label, f, num], ri) => {
+      const vals = cols.map((d) => (d ? f(d) : ''));
+      const same = real.length > 1 && label !== '' && new Set(real.map((d) => f(d))).size === 1;
+      if (diff.checked && same) return '';
+      if (label && real.every((d) => f(d) === '–')) return '';
+      const best = num && real.length > 1 ? Math.max(...real.map(num)) : null;
+      const allBest = num && real.length > 1 && real.every((d) => num(d) === best);
+      return `<tr class="${same ? 'same' : ''}"><th scope="row">${label}</th>${cols.map((d, i) => `<td class="${d && num && !allBest && num(d) === best && best ? 'best' : ''}">${d ? vals[i] : ri === 0 && i === real.length ? '<span class="muted">Pick a battery above to add it</span>' : ''}${label === '' && d && f === rows[0][1] ? `<br><button type="button" class="rm" data-rm="${i}">Remove</button>` : ''}</td>`).join('')}</tr>`;
+    }).join('');
+    body.querySelectorAll<HTMLButtonElement>('[data-rm]').forEach((b) => b.addEventListener('click', () => { picked.splice(+b.dataset.rm!, 1); save(); render(); }));
+    const key = picked.join(',');
+    if (picked.length >= 2 && key !== opened) { (window as any).kcTrack?.('compare_open', { models: key }); opened = key; }
+  };
+  sels.forEach((s, i) => s.addEventListener('change', () => {
+    const v = s.value;
+    picked = picked.filter((m, j) => j !== i && m !== v);
+    if (v) picked.splice(Math.min(i, picked.length), 0, v);
+    picked = picked.slice(0, 3); save(); render();
+  }));
+  diff.addEventListener('change', render);
+  if (!isDefault) save();
+  render();
+</script>

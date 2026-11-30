@@ -1,0 +1,208 @@
+# Builds public/i18n/hi.json: exact English UI strings -> Hindi, plus a few patterns.
+# English stays the source of truth in the pages; this file only swaps visible text when a visitor picks हिं.
+# Model names, numbers, Ah, vehicle names, people and company names stay as they are.
+import json, os
+R = {  # range and short names, reused by patterns
+ 'Car & SUV': 'कार और SUV', 'Truck, Bus & Tractor': 'ट्रक, बस और ट्रैक्टर', 'Inverter & Tubular': 'इन्वर्टर और ट्यूबलर',
+ 'E-Rickshaw': 'ई-रिक्शा', 'Golf Cart': 'गोल्फ कार्ट', 'Truck & Tractor': 'ट्रक और ट्रैक्टर', 'Inverter': 'इन्वर्टर', 'Car': 'कार',
+ 'JIS': 'JIS', 'DIN': 'DIN', 'Tubular': 'ट्यूबलर', 'Commercial': 'कमर्शियल', 'E-Rickshaw Tubular': 'ई-रिक्शा ट्यूबलर', 'Golf Car': 'गोल्फ कार', 'Golf cart': 'गोल्फ कार्ट',
+}
+S = {
+ # header, drawer, search
+ 'Batteries': 'बैटरियाँ', 'All batteries': 'सभी बैटरियाँ', 'Help & Tools': 'मदद और टूल', 'Help & tools': 'मदद और टूल', 'About': 'हमारे बारे में',
+ 'Our Plant': 'हमारा प्लांट', 'Find a Dealer': 'डीलर खोजें', 'Contact': 'संपर्क', 'Become a Dealer': 'डीलर बनें', 'Become a dealer': 'डीलर बनें',
+ 'Battery Finder': 'बैटरी फ़ाइंडर', 'Answer 2 questions, get your model': '2 सवालों के जवाब दें, अपना मॉडल पाएँ',
+ 'Backup calculator': 'बैकअप कैलकुलेटर', 'Backup Calculator': 'बैकअप कैलकुलेटर', 'Inverter backup calculator': 'इन्वर्टर बैकअप कैलकुलेटर',
+ 'How long will the power last?': 'बिजली कितनी देर चलेगी?', 'Compare batteries': 'बैटरियों की तुलना', 'Up to 3 models side by side': '3 मॉडल तक आमने-सामने',
+ 'Every model with sizes': 'हर मॉडल, साइज़ के साथ', 'Battery guides': 'बैटरी गाइड', 'Choosing, care and backup explained': 'चुनना, देखभाल और बैकअप, आसान भाषा में',
+ 'FAQs': 'सवाल-जवाब', 'Quick answers': 'जल्दी जवाब', 'Videos': 'वीडियो', 'Our plant and batteries on YouTube': 'YouTube पर हमारा प्लांट और बैटरियाँ',
+ 'Warranty': 'वारंटी', 'Register or claim': 'रजिस्टर या क्लेम करें', 'Become a dealer or distributor': 'डीलर या डिस्ट्रीब्यूटर बनें',
+ 'Company': 'कंपनी', 'About us': 'हमारे बारे में', 'Our story': 'हमारी कहानी', 'Our plant & quality': 'हमारा प्लांट और क्वालिटी',
+ 'Certificates & awards': 'सर्टिफ़िकेट और अवॉर्ड', 'Talk to us': 'हमसे बात करें', 'Contact us': 'संपर्क करें', 'Toll-free': 'टोल-फ़्री',
+ 'Office': 'ऑफ़िस', 'YouTube channel': 'YouTube चैनल', 'Home': 'होम', 'Skip to content': 'सीधे मुख्य भाग पर जाएँ',
+ 'Ranges': 'रेंज', 'Help pages': 'मदद के पेज', 'No match': 'कुछ नहीं मिला',
+ # footer
+ 'Made by Action Batteries Pvt. Ltd., Jalandhar, since 1983.': 'Action Batteries Pvt. Ltd., जालंधर द्वारा 1983 से निर्मित।',
+ 'Website by Growvia': 'वेबसाइट: Growvia',
+ # bars, tray, cards
+ 'WhatsApp': 'व्हाट्सऐप', 'Call free': 'फ़्री कॉल करें', 'Dealer': 'डीलर', 'Compare': 'तुलना करें', 'Clear': 'हटाएँ',
+ 'Price': 'कीमत', 'Details': 'विवरण', 'Find a dealer': 'डीलर खोजें', 'Ask on WhatsApp': 'व्हाट्सऐप पर पूछें',
+ # dealer band
+ 'For dealers & distributors': 'डीलरों और डिस्ट्रीब्यूटरों के लिए', 'Grow your business with Kaycee.': 'Kaycee के साथ अपना कारोबार बढ़ाइए।',
+ 'Join our network of 1200+ retailers and wholesalers across North India. Tell us about your shop and our sales team will call you.': 'उत्तर भारत के 1200+ रिटेलरों और होलसेलरों के हमारे नेटवर्क से जुड़िए। अपनी दुकान के बारे में बताइए, हमारी सेल्स टीम आपको कॉल करेगी।',
+ 'Apply as dealer': 'डीलर के लिए अप्लाई करें', 'Apply as distributor': 'डिस्ट्रीब्यूटर के लिए अप्लाई करें', '1200+ retailers': '1200+ रिटेलर',
+ 'Already selling Kaycee': 'पहले से Kaycee बेच रहे हैं', 'Own plant': 'अपना प्लांट', 'Made in Jalandhar since 1983': '1983 से जालंधर में निर्मित',
+ '27 models': '27 मॉडल', '5 ranges, cars to inverters': '5 रेंज, कार से इन्वर्टर तक', 'Toll-free line': 'टोल-फ़्री लाइन',
+ # home
+ 'Ignite the': 'अपने अंदर की', 'power': 'ताक़त', 'within.': 'जगाइए।',
+ 'Batteries for cars, tractors, trucks, inverters, e-rickshaws and golf carts, made start to finish in our own ISO-certified plant.': 'कार, ट्रैक्टर, ट्रक, इन्वर्टर, ई-रिक्शा और गोल्फ कार्ट की बैटरियाँ, शुरू से आख़िर तक हमारे अपने ISO-सर्टिफ़ाइड प्लांट में बनी।',
+ 'What do you need a battery for?': 'आपको बैटरी किस काम के लिए चाहिए?', 'Help me choose': 'चुनने में मदद करें', 'Find nearest dealer': 'नज़दीकी डीलर खोजें',
+ '36 months': '36 महीने', 'warranty* on the 115E41': '115E41 पर वारंटी*', 'certified plant': 'सर्टिफ़ाइड प्लांट', 'ISO 9001 & 14001': 'ISO 9001 और 14001',
+ 'batteries made every month': 'बैटरियाँ हर महीने बनती हैं', 'Making batteries since': 'से बैटरियाँ बना रहे हैं', 'Battery ranges': 'बैटरी रेंज',
+ 'Models': 'मॉडल', 'Retailers & wholesalers': 'रिटेलर और होलसेलर',
+ 'Not sure which battery? Answer 2 quick questions.': 'कौन-सी बैटरी लें, पक्का नहीं? 2 छोटे सवालों के जवाब दें।',
+ 'Pick your vehicle or inverter and see the Kaycee models that fit, from the catalogue fitment lists.': 'अपनी गाड़ी या इन्वर्टर चुनें और कैटलॉग की फिटमेंट लिस्ट से फिट होने वाले Kaycee मॉडल देखें।',
+ 'Start now →': 'अभी शुरू करें →', 'How many hours of backup will you get?': 'आपको कितने घंटे का बैकअप मिलेगा?',
+ 'Add your fans, lights and TV. See how long each Kaycee inverter battery lasts.': 'अपने पंखे, लाइटें और TV जोड़ें। देखें हर Kaycee इन्वर्टर बैटरी कितनी देर चलती है।',
+ 'Calculate →': 'हिसाब लगाएँ →', 'Our range': 'हमारी रेंज', 'A battery for every need.': 'हर ज़रूरत के लिए एक बैटरी।',
+ 'Pick your vehicle or use. Every range has full specs, fitment lists and your nearest dealer one tap away.': 'अपनी गाड़ी या काम चुनें। हर रेंज में पूरी जानकारी, फिटमेंट लिस्ट और नज़दीकी डीलर, बस एक टैप दूर।',
+ 'Know your vehicle? Type its name': 'गाड़ी का नाम पता है? यहाँ लिखें', 'Our batteries': 'हमारी बैटरियाँ', 'One from each range': 'हर रेंज से एक',
+ 'Compare batteries →': 'बैटरियों की तुलना करें →', 'Factory': 'फ़ैक्टरी', 'Made in our own plant.': 'हमारे अपने प्लांट में बनी।',
+ 'From refining our own lead to charging and packing, every Kaycee battery is made and tested in our plant at Focal Point, Jalandhar.': 'लेड की रिफ़ाइनिंग से लेकर चार्जिंग और पैकिंग तक, हर Kaycee बैटरी फ़ोकल पॉइंट, जालंधर के हमारे प्लांट में बनती और टेस्ट होती है।',
+ 'Inside the plant →': 'प्लांट के अंदर →', 'making batteries since': 'से बैटरियाँ बना रहे हैं', 'steps, all under one roof': 'स्टेप, सब एक ही छत के नीचे',
+ 'capacity & life-cycle testers': 'कैपेसिटी और लाइफ़-साइकिल टेस्टर',
+ 'Kaycee is a brand of Action Batteries Pvt. Ltd., made in the same Jalandhar plant.': 'Kaycee, Action Batteries Pvt. Ltd. का ब्रांड है, जो इसी जालंधर प्लांट में बनता है।',
+ 'Refining & alloying': 'रिफ़ाइनिंग और एलॉयिंग', 'In-house lead refining on 3 port furnaces.': '3 पोर्ट फ़र्नेस पर अपनी लेड रिफ़ाइनिंग।',
+ 'Grid casting': 'ग्रिड कास्टिंग', 'Grids made on 11 grid-casting machines.': '11 ग्रिड-कास्टिंग मशीनों पर ग्रिड बनते हैं।',
+ 'Oxide making': 'ऑक्साइड बनाना', 'Ball mills and a Barton mill; red and grey oxide mixing.': 'बॉल मिल और बार्टन मिल; रेड और ग्रे ऑक्साइड मिक्सिंग।',
+ 'Pressure die casting': 'प्रेशर डाई कास्टिंग', 'Tubular plates for inverter and deep-cycle batteries.': 'इन्वर्टर और डीप-साइकिल बैटरियों के लिए ट्यूबलर प्लेटें।',
+ 'Plate pasting': 'प्लेट पेस्टिंग', 'Pasting machines with overhead paste mixers.': 'ओवरहेड पेस्ट मिक्सर वाली पेस्टिंग मशीनें।',
+ 'Plate drying': 'प्लेट ड्राइंग', 'Controlled drying in a dry-charge oven.': 'ड्राई-चार्ज ओवन में नियंत्रित सुखाई।',
+ 'Cutting & brushing': 'कटिंग और ब्रशिंग', 'Plate cutting and lug brushing.': 'प्लेट कटिंग और लग ब्रशिंग।',
+ 'Tool room': 'टूल रूम', 'Cast-on-strap (COS) machine for cell making.': 'सेल बनाने के लिए कास्ट-ऑन-स्ट्रैप (COS) मशीन।',
+ 'Assembly': 'असेंबली', 'Inter-cell welding and battery sealing.': 'इंटर-सेल वेल्डिंग और बैटरी सीलिंग।',
+ 'Fully automatic assembly': 'पूरी तरह ऑटोमैटिक असेंबली', 'Automated line for consistent build quality.': 'एक जैसी क्वालिटी के लिए ऑटोमैटिक लाइन।',
+ 'Charging': 'चार्जिंग', 'Formation and charging on 13 charging towers.': '13 चार्जिंग टावरों पर फ़ॉर्मेशन और चार्जिंग।',
+ 'Packing': 'पैकिंग', 'Shrink wrap, corrugated strapping and serial-number punching.': 'श्रिंक रैप, कोरुगेटेड स्ट्रैपिंग और सीरियल नंबर पंचिंग।',
+ 'Trusted across India': 'पूरे भारत का भरोसा', 'Supplier to Defence, Railways and State Transport.': 'डिफ़ेंस, रेलवे और स्टेट ट्रांसपोर्ट के सप्लायर।',
+ 'Action Batteries Pvt. Ltd., the company behind Kaycee, supplies the Ministry of Defence, railways, state roadways and many more institutions.': 'Kaycee बनाने वाली कंपनी Action Batteries Pvt. Ltd. रक्षा मंत्रालय, रेलवे, राज्य रोडवेज़ और कई दूसरी संस्थाओं को सप्लाई करती है।',
+ 'Certificates & awards →': 'सर्टिफ़िकेट और अवॉर्ड →', 'Certified': 'सर्टिफ़ाइड', 'Quality management system': 'क्वालिटी मैनेजमेंट सिस्टम',
+ 'Environmental management system': 'एनवायरनमेंटल मैनेजमेंट सिस्टम', 'Zero Defect Zero Effect, Ministry of MSME': 'ज़ीरो डिफ़ेक्ट ज़ीरो इफ़ेक्ट, MSME मंत्रालय',
+ 'Indian Air Force': 'भारतीय वायु सेना', 'Indian Army': 'भारतीय सेना', 'Indian Railways': 'भारतीय रेलवे', 'State Transport': 'स्टेट ट्रांसपोर्ट', 'Coal Mines': 'कोयला खदानें',
+ 'National Award for Outstanding Entrepreneurship': 'उत्कृष्ट उद्यमिता के लिए राष्ट्रीय पुरस्कार',
+ 'Presented by the President of India, Smt. Pratibha Devisingh Patil, at Vigyan Bhawan, New Delhi, 31 Aug 2010.': 'भारत की राष्ट्रपति श्रीमती प्रतिभा देवीसिंह पाटिल द्वारा, विज्ञान भवन, नई दिल्ली में, 31 अगस्त 2010।',
+ 'Jewels of Punjab': 'ज्वेल्स ऑफ़ पंजाब',
+ 'Received from Union Minister Shri Nitin Gadkari at Leela Palace, New Delhi, 27 Aug 2024.': 'केंद्रीय मंत्री श्री नितिन गडकरी से, लीला पैलेस, नई दिल्ली में, 27 अगस्त 2024।',
+ 'Watch': 'देखें', 'Kaycee on YouTube': 'YouTube पर Kaycee', 'Channel ↗': 'चैनल ↗',
+ 'Kaycee Car Battery': 'Kaycee कार बैटरी', 'Kaycee Tractor Batteries': 'Kaycee ट्रैक्टर बैटरियाँ', 'Kaycee Truck Battery': 'Kaycee ट्रक बैटरी', 'Kaycee E-Rickshaw Battery': 'Kaycee ई-रिक्शा बैटरी',
+ 'Inside our battery plant in Jalandhar': 'जालंधर में हमारे बैटरी प्लांट के अंदर',
+ 'Register or claim your warranty': 'वारंटी रजिस्टर या क्लेम करें',
+ 'Send the serial number punched on your battery and a photo of your bill. Our team gets back to you. You can also send it on WhatsApp.': 'बैटरी पर पंच किया सीरियल नंबर और बिल की फ़ोटो भेजें। हमारी टीम आपसे संपर्क करेगी। आप इसे व्हाट्सऐप पर भी भेज सकते हैं।',
+ 'Warranty form →': 'वारंटी फ़ॉर्म →', 'Help': 'मदद', 'Questions people ask': 'लोग क्या पूछते हैं', 'All FAQs': 'सभी सवाल-जवाब',
+ 'How much does a Kaycee battery cost?': 'Kaycee बैटरी की कीमत कितनी है?',
+ "Prices depend on the model and on your dealer, so we don't list them online. Message us on": 'कीमत मॉडल और आपके डीलर पर निर्भर करती है, इसलिए हम इसे ऑनलाइन नहीं दिखाते। जिस मॉडल की ज़रूरत है, उसका नाम हमें',
+ 'or call toll-free': 'पर भेजें या टोल-फ़्री', "with the model you need, and we'll share the price.": 'पर कॉल करें, हम कीमत बता देंगे।',
+ 'Which battery fits my car, tractor or inverter?': 'मेरी कार, ट्रैक्टर या इन्वर्टर में कौन-सी बैटरी लगेगी?',
+ 'Use the': 'सही मॉडल के लिए', ". It checks the fitment lists in the Kaycee catalogue. If your vehicle isn't listed, ask us on WhatsApp.": ' इस्तेमाल करें। यह Kaycee कैटलॉग की फिटमेंट लिस्ट देखता है। अगर आपकी गाड़ी लिस्ट में नहीं है, तो व्हाट्सऐप पर पूछें।',
+ 'How many hours will an inverter battery run?': 'इन्वर्टर बैटरी कितने घंटे चलेगी?',
+ "It depends on the battery's Ah and how many watts you run. Roughly: Ah × 12 V × 70% ÷ watts. A 200 Ah battery running 300 W lasts about 5½ hours. Try the": 'यह बैटरी के Ah और आपके चलाए गए वॉट पर निर्भर करता है। मोटा हिसाब: Ah × 12 V × 70% ÷ वॉट। 300 W चलाने पर 200 Ah की बैटरी लगभग 5½ घंटे चलती है। अपने उपकरणों के लिए',
+ 'backup calculator': 'बैकअप कैलकुलेटर', 'for your own appliances.': 'आज़माएँ।',
+ # range shorts
+ 'Hatchbacks, sedans, SUVs and MUVs': 'हैचबैक, सेडान, SUV और MUV', 'Tractors, trucks, buses, gensets and earth movers': 'ट्रैक्टर, ट्रक, बस, जेनसेट और अर्थ मूवर',
+ 'Home and office inverters, standby power': 'घर और ऑफ़िस के इन्वर्टर, स्टैंडबाय पावर', 'Battery-powered e-rickshaws': 'बैटरी से चलने वाले ई-रिक्शा',
+ '6 V, 8 V and 12 V deep-cycle batteries': '6 V, 8 V और 12 V डीप-साइकिल बैटरियाँ',
+ # range intros
+ 'Kaycee car batteries come in two families: JIS sizes for most Indian and Japanese cars, and DIN sizes for European cars and SUVs. Each model lists the cars it fits.': 'Kaycee कार बैटरियाँ दो तरह की हैं: ज़्यादातर भारतीय और जापानी कारों के लिए JIS साइज़, और यूरोपियन कारों व SUV के लिए DIN साइज़। हर मॉडल के साथ उसमें फिट होने वाली कारें दी गई हैं।',
+ 'Heavy-duty batteries for tractors, trucks, buses, harvesters, cranes, gensets and earth movers, from 95 Ah to 180 Ah.': 'ट्रैक्टर, ट्रक, बस, हार्वेस्टर, क्रेन, जेनसेट और अर्थ मूवर के लिए हेवी-ड्यूटी बैटरियाँ, 95 Ah से 180 Ah तक।',
+ 'Tubular batteries for home and office inverters and standby power, from 150 Ah to 250 Ah. The tubular plates are made on our own pressure die-casting line.': 'घर और ऑफ़िस के इन्वर्टर और स्टैंडबाय पावर के लिए ट्यूबलर बैटरियाँ, 150 Ah से 250 Ah तक। ट्यूबलर प्लेटें हमारी अपनी प्रेशर डाई-कास्टिंग लाइन पर बनती हैं।',
+ 'Deep-cycle tubular batteries made for the daily charge-and-run cycle of e-rickshaws.': 'ई-रिक्शा के रोज़ के चार्ज-और-चलाओ इस्तेमाल के लिए बनी डीप-साइकिल ट्यूबलर बैटरियाँ।',
+ 'Deep-cycle golf-car batteries in 6 V, 8 V and 12 V, rated at both the 5-hour and 20-hour rate. GC 240 and GC 180 follow BCI group sizes GC 2 and GC 8.': '6 V, 8 V और 12 V में डीप-साइकिल गोल्फ-कार बैटरियाँ, 5-घंटे और 20-घंटे दोनों रेट पर। GC 240 और GC 180, BCI ग्रुप साइज़ GC 2 और GC 8 के हिसाब से हैं।',
+ # range features
+ 'Special alloys to stand the worst conditions': 'मुश्किल हालात झेलने के लिए ख़ास एलॉय', 'Additives that reduce corrosion': 'जंग कम करने वाले एडिटिव',
+ 'Improved grid design': 'बेहतर ग्रिड डिज़ाइन', 'High-purity lead oxide for the active material': 'एक्टिव मटीरियल के लिए हाई-प्योरिटी लेड ऑक्साइड',
+ 'Long-life separators': 'लंबी उम्र वाले सेपरेटर', 'Balanced active material for longer life': 'लंबी उम्र के लिए संतुलित एक्टिव मटीरियल',
+ 'Picks up well after deep discharge': 'पूरी तरह डिस्चार्ज होने के बाद भी अच्छी तरह चार्ज होती है',
+ 'Pressure die-cast spines for the positive plates': 'पॉज़िटिव प्लेटों के लिए प्रेशर डाई-कास्ट स्पाइन',
+ 'Built to DIN and JIS standards': 'DIN और JIS मानकों के अनुसार बनी', 'Built for hard daily use': 'रोज़ के कड़े इस्तेमाल के लिए बनी',
+ 'Made in our own ISO 9001 and ISO 14001 certified plant in Jalandhar.': 'जालंधर में हमारे अपने ISO 9001 और ISO 14001 सर्टिफ़ाइड प्लांट में बनी।',
+ # product page
+ 'Get price on WhatsApp': 'व्हाट्सऐप पर कीमत पूछें', 'Add to compare': 'तुलना में जोड़ें', 'Added to compare': 'तुलना में जोड़ी गई',
+ 'Full specifications': 'पूरी जानकारी', 'Download the catalogue (PDF)': 'कैटलॉग डाउनलोड करें (PDF)', 'Catalogue PDF': 'कैटलॉग PDF',
+ 'at 20-hour rate': '20-घंटे रेट पर', 'at 5-hour rate': '5-घंटे रेट पर', 'voltage': 'वोल्टेज', 'length, mm': 'लंबाई, mm', 'warranty': 'वारंटी',
+ 'Specifications': 'स्पेसिफ़िकेशन', 'Uses': 'इस्तेमाल', 'Care tips': 'देखभाल के टिप्स', 'Model': 'मॉडल',
+ 'Capacity (20-hour rate)': 'कैपेसिटी (20-घंटे रेट)', 'Capacity (5-hour rate)': 'कैपेसिटी (5-घंटे रेट)', 'Voltage': 'वोल्टेज',
+ 'Length × width × height': 'लंबाई × चौड़ाई × ऊँचाई', 'Terminal layout': 'टर्मिनल लेआउट', 'BCI group size': 'BCI ग्रुप साइज़',
+ 'Full-charge specific gravity': 'फ़ुल-चार्ज स्पेसिफ़िक ग्रैविटी', 'Left': 'बायाँ', 'Right': 'दायाँ', 'Left or right': 'बायाँ या दायाँ',
+ 'Ask us on WhatsApp': 'व्हाट्सऐप पर पूछें', '(*conditions apply, as on the battery label)': '(*शर्तें लागू, जैसा बैटरी लेबल पर लिखा है)',
+ 'From the Kaycee catalogue. (P) = petrol, (D) = diesel. Not sure?': 'Kaycee कैटलॉग से। (P) = पेट्रोल, (D) = डीज़ल। पक्का नहीं?',
+ 'Ask us if it suits your use': 'पूछें, क्या यह आपके काम के लिए सही है',
+ ', as printed on the battery label. *Conditions apply.': ', जैसा बैटरी लेबल पर छपा है। *शर्तें लागू।',
+ 'Warranty depends on the model.': 'वारंटी मॉडल पर निर्भर करती है।', 'or ask your dealer before you buy.': 'या ख़रीदने से पहले अपने डीलर से पूछें।',
+ 'Keep your bill. The serial number is punched on the battery; you need both for a claim.': 'अपना बिल संभालकर रखें। सीरियल नंबर बैटरी पर पंच होता है; क्लेम के लिए दोनों चाहिए।',
+ 'Register your battery or make a claim online': 'बैटरी रजिस्टर करें या ऑनलाइन क्लेम करें', ', or send the bill photo on WhatsApp.': ', या बिल की फ़ोटो व्हाट्सऐप पर भेजें।',
+ 'Top up with': 'पानी भरने के लिए', 'distilled or battery water only': 'सिर्फ़ डिस्टिल्ड या बैटरी वॉटर',
+ ', never tap or RO water, and never acid. Check the level every month or two, more often in summer.': ' इस्तेमाल करें, नल या RO का पानी और एसिड कभी नहीं। हर एक-दो महीने में लेवल देखें, गर्मियों में और जल्दी।',
+ 'Recharge fully after use. Leaving it half-empty for days shortens its life.': 'इस्तेमाल के बाद पूरा चार्ज करें। कई दिन आधी ख़ाली छोड़ने से उम्र घटती है।',
+ 'Recharge fully after use and after every power cut. Leaving it half-empty for days shortens its life.': 'इस्तेमाल के बाद और हर पावर कट के बाद पूरा चार्ज करें। कई दिन आधी ख़ाली छोड़ने से उम्र घटती है।',
+ 'Keep the terminals clean and tight. White or green powder stops current; clean it off and dry the terminals.': 'टर्मिनल साफ़ और कसे हुए रखें। सफ़ेद या हरा पाउडर करंट रोकता है; उसे साफ़ करें और टर्मिनल सुखा लें।',
+ "Clamp the battery firmly so it can't shake. A car that stands for weeks should be started regularly or have the negative cable disconnected.": 'बैटरी को कसकर क्लैंप करें ताकि हिले नहीं। जो कार हफ़्तों खड़ी रहे, उसे बीच-बीच में स्टार्ट करें या नेगेटिव केबल निकाल दें।',
+ "Clamp the battery firmly so it can't shake. A vehicle that stands for weeks should be started regularly or have the negative cable disconnected.": 'बैटरी को कसकर क्लैंप करें ताकि हिले नहीं। जो गाड़ी हफ़्तों खड़ी रहे, उसे बीच-बीच में स्टार्ट करें या नेगेटिव केबल निकाल दें।',
+ 'Keep it in a cool, dry, airy place, away from direct sun and water, ideally on a stand.': 'ठंडी, सूखी और हवादार जगह पर रखें, सीधी धूप और पानी से दूर, हो सके तो स्टैंड पर।',
+ 'Read the full battery care guide': 'बैटरी की देखभाल की पूरी गाइड पढ़ें', 'Full range': 'पूरी रेंज',
+ 'Backup estimate:': 'बैकअप का अंदाज़ा:', 'Work it out for your home': 'अपने घर के लिए हिसाब लगाएँ',
+ '. Estimate only; real backup depends on the inverter, battery age and charge.': '। यह सिर्फ़ अंदाज़ा है; असली बैकअप इन्वर्टर, बैटरी की उम्र और चार्ज पर निर्भर करता है।',
+ '. Estimate only.': '। सिर्फ़ अंदाज़ा।',
+ 'JIS car battery': 'JIS कार बैटरी', 'DIN car battery': 'DIN कार बैटरी', 'Tall tubular inverter battery': 'टॉल ट्यूबलर इन्वर्टर बैटरी',
+ 'Truck, bus & tractor battery': 'ट्रक, बस और ट्रैक्टर बैटरी', 'E-rickshaw tubular battery': 'ई-रिक्शा ट्यूबलर बैटरी', 'Golf carts': 'गोल्फ कार्ट',
+ # range pages
+ 'Which battery fits my car?': 'मेरी कार में कौन-सी बैटरी लगेगी?', 'Which battery fits my vehicle?': 'मेरी गाड़ी में कौन-सी बैटरी लगेगी?',
+ 'Sort: capacity, low to high': 'क्रम: कैपेसिटी, कम से ज़्यादा', 'Capacity, high to low': 'कैपेसिटी, ज़्यादा से कम', 'Size, smallest first': 'साइज़, छोटी पहले',
+ 'All sizes': 'सभी साइज़', 'Series': 'सीरीज़', 'Layout': 'लेआउट', 'Capacity (20 hr)': 'कैपेसिटी (20 घंटे)', 'Capacity (5 hr)': 'कैपेसिटी (5 घंटे)',
+ 'BCI group': 'BCI ग्रुप', 'L × W × H (mm)': 'ल × चौ × ऊ (mm)', 'Other Kaycee ranges': 'Kaycee की दूसरी रेंज', 'How we make them': 'हम इन्हें कैसे बनाते हैं',
+ 'Sizes are approximate, from the Kaycee catalogue. Full-charge specific gravity 1.260 ± 0.005.': 'साइज़ लगभग हैं, Kaycee कैटलॉग से। फ़ुल-चार्ज स्पेसिफ़िक ग्रैविटी 1.260 ± 0.005।',
+ 'Sizes are approximate, from the Kaycee catalogue. Full-charge specific gravity 1.265 ± 0.005.': 'साइज़ लगभग हैं, Kaycee कैटलॉग से। फ़ुल-चार्ज स्पेसिफ़िक ग्रैविटी 1.265 ± 0.005।',
+ 'Sizes are approximate, from the Kaycee catalogue. Full-charge specific gravity 1.260 ± 0.005. *Conditions apply.': 'साइज़ लगभग हैं, Kaycee कैटलॉग से। फ़ुल-चार्ज स्पेसिफ़िक ग्रैविटी 1.260 ± 0.005। *शर्तें लागू।',
+ 'All Kaycee batteries': 'सभी Kaycee बैटरियाँ', '27 models in 5 ranges. Pick a range, or type your vehicle to see what fits.': '5 रेंज में 27 मॉडल। रेंज चुनें, या गाड़ी का नाम लिखकर देखें कौन-सी फिट होगी।',
+ 'Search by vehicle': 'गाड़ी से खोजें', 'Search by your vehicle': 'अपनी गाड़ी से खोजें',
+ # finder + calculator (main labels)
+ 'Step 1 of 2': 'स्टेप 1 / 2', 'Step 2 of 2': 'स्टेप 2 / 2', 'What is the battery for?': 'बैटरी किस काम के लिए है?',
+ 'Two quick questions and you\'ll see the Kaycee batteries that fit, straight from our catalogue. Then get the price from us on WhatsApp.': 'दो छोटे सवाल, और आपको हमारे कैटलॉग से फिट होने वाली Kaycee बैटरियाँ दिख जाएँगी। फिर व्हाट्सऐप पर हमसे कीमत पूछें।',
+ 'Car, SUV or MUV': 'कार, SUV या MUV', 'Tractor, truck, bus or genset': 'ट्रैक्टर, ट्रक, बस या जेनसेट', 'Home or office inverter': 'घर या ऑफ़िस का इन्वर्टर',
+ 'E-rickshaw': 'ई-रिक्शा', 'Golf cart': 'गोल्फ कार्ट', 'Something else?': 'कुछ और?',
+ "Tell us what it's for on WhatsApp and we'll suggest a battery.": 'व्हाट्सऐप पर बताइए किस काम के लिए चाहिए, हम बैटरी सुझाएँगे।',
+ 'Which vehicle is it?': 'कौन-सी गाड़ी है?', 'Type the model name. We search the fitment list printed in the Kaycee catalogue.': 'मॉडल का नाम लिखें। हम Kaycee कैटलॉग में छपी फिटमेंट लिस्ट में खोजते हैं।',
+ 'Vehicle name': 'गाड़ी का नाम', '(P) = petrol, (D) = diesel. Pick the battery listed for your engine.': '(P) = पेट्रोल, (D) = डीज़ल। अपने इंजन के लिए दी गई बैटरी चुनें।',
+ 'What do you run in a power cut?': 'पावर कट में आप क्या चलाते हैं?', 'Basics': 'ज़रूरी चीज़ें', 'Basics + TV': 'ज़रूरी + TV', 'Basics + TV + fridge': 'ज़रूरी + TV + फ़्रिज',
+ 'Whole house': 'पूरा घर', 'How many hours of backup do you want?': 'आपको कितने घंटे का बैकअप चाहिए?',
+ 'Have different appliances?': 'उपकरण अलग हैं?', 'Use the full backup calculator': 'पूरा बैकअप कैलकुलेटर इस्तेमाल करें',
+ 'Batteries that fit': 'फिट होने वाली बैटरियाँ', 'Get the price': 'कीमत पूछें', "Your vehicle isn't in our catalogue list yet.": 'आपकी गाड़ी अभी हमारी कैटलॉग लिस्ट में नहीं है।',
+ 'and our team will tell you the right model.': 'और हमारी टीम सही मॉडल बताएगी।', 'Start again': 'फिर से शुरू करें', 'Not sure?': 'पक्का नहीं?',
+ 'Tool': 'टूल', 'Step 1': 'स्टेप 1', 'Step 2': 'स्टेप 2', 'What will you run in a power cut?': 'पावर कट में आप क्या चलाएँगे?',
+ 'Typical watts are filled in. Check the label on your appliance and change them if you know better.': 'आम वॉट पहले से भरे हैं। अपने उपकरण का लेबल देखें और सही पता हो तो बदल दें।',
+ 'W each': 'W हर एक', 'LED bulb': 'LED बल्ब', 'LED tube light': 'LED ट्यूबलाइट', 'Ceiling fan': 'छत का पंखा', 'BLDC (energy-saving) fan': 'BLDC (बिजली बचाने वाला) पंखा',
+ 'Wi-Fi router': 'वाई-फ़ाई राउटर', 'Laptop': 'लैपटॉप', 'Desktop computer': 'डेस्कटॉप कंप्यूटर', 'Refrigerator (average)': 'फ़्रिज (औसत)', 'Air cooler': 'एयर कूलर',
+ 'Your load': 'आपका लोड', 'Backup with each Kaycee tubular battery': 'हर Kaycee ट्यूबलर बैटरी के साथ बैकअप', 'Send this to Kaycee for the price': 'कीमत के लिए Kaycee को भेजें',
+ 'Add what you run in a power cut. We\'ll show roughly how long each Kaycee tubular battery can keep it going, and the inverter size you need.': 'पावर कट में जो चलाते हैं, वह जोड़ें। हम दिखाएँगे कि हर Kaycee ट्यूबलर बैटरी लगभग कितनी देर चलाएगी, और कितने साइज़ का इन्वर्टर चाहिए।',
+ 'Kaycee tubular batteries': 'Kaycee ट्यूबलर बैटरियाँ', '150 Ah to 250 Ah, made in Jalandhar': '150 Ah से 250 Ah, जालंधर में बनी',
+ 'See all inverter batteries': 'सभी इन्वर्टर बैटरियाँ देखें', 'Read the backup guide': 'बैकअप गाइड पढ़ें',
+ # 404 + guides teaser
+ "This page isn't here": 'यह पेज यहाँ नहीं है', 'Go to home': 'होम पर जाएँ', 'Error 404': 'एरर 404',
+ 'It may have moved. Pick a range, search by your vehicle, or ask us on WhatsApp.': 'शायद यह हट गया है। रेंज चुनें, गाड़ी से खोजें, या व्हाट्सऐप पर पूछें।',
+ 'Guides': 'गाइड', 'Result': 'नतीजा', '4 min read': '4 मिनट', '5 min read': '5 मिनट',
+}
+PH = {  # placeholders
+ 'e.g. Swift, Scorpio, Swaraj, Eicher': 'जैसे Swift, Scorpio, Swaraj, Eicher', 'e.g. Swift, Scorpio, Swaraj': 'जैसे Swift, Scorpio, Swaraj',
+ 'Search a model, Ah or vehicle: Swift, Swaraj, 150 Ah…': 'मॉडल, Ah या गाड़ी खोजें: Swift, Swaraj, 150 Ah…',
+}
+# patterns: [regex, template]. {1},{2} = groups; a group is looked up in S/R first.
+P = [
+ [r'^Made in Jalandhar since (\d+) · (.+)$', '{1} से जालंधर में निर्मित · {2}'],
+ [r'^(\d+) models · (.+)$', '{1} मॉडल · {2}'], [r'^(\d+) models$', '{1} मॉडल'], [r'^(\d+) models in (\d+) ranges', '{2} रेंज में {1} मॉडल'],
+ [r'^([\d–]+ Ah) · (.+)$', '{1} · {2}'],
+ [r'^(.+) · (.+) series$', '{1} · {2} सीरीज़'], [r'^(.+) series \((\d+)\)$', '{1} सीरीज़ ({2})'], [r'^(.+) series$', '{1} सीरीज़'],
+ [r'^All \((\d+)\)$', 'सभी ({1})'], [r'^(\d+) shown$', '{1} दिख रहे हैं'],
+ [r'^Vehicles it fits \((\d+)\)$', 'किन गाड़ियों में फिट ({1})'], [r'^Fits (.+) and (\d+) more$', 'फिट: {1} और {2} अन्य'], [r'^Fits (.+)$', 'फिट: {1}'],
+ [r'^Layout (.+)$', 'लेआउट {1}'], [r'^(\d+) months warranty\*$', '{1} महीने वारंटी*'], [r'^(\d+) months\*$', '{1} महीने*'], [r'^(\d+) mo\*$', '{1} महीने*'],
+ [r'^Similar (.+) batteries$', 'मिलती-जुलती {1} बैटरियाँ'], [r'^Why Kaycee (.+)$', 'Kaycee {1} क्यों'], [r'^Open (.+) →$', '{1} खोलें →'],
+ [r'^(.+) batteries$', '{1} बैटरियाँ'], [r'^(.+) models side by side$', '{1} मॉडल आमने-सामने'],
+ [r'^A fully charged Kaycee battery reads specific gravity (.+) on a hydrometer\.$', 'पूरी चार्ज Kaycee बैटरी हाइड्रोमीटर पर {1} स्पेसिफ़िक ग्रैविटी दिखाती है।'],
+ [r'^(\d+)V deep-cycle golf cart battery$', '{1}V डीप-साइकिल गोल्फ कार्ट बैटरी'],
+ [r'^(·? ?)(\d+) W load ≈$', '{1}{2} W लोड ≈'], [r'^Backup at a few common loads: (\d+) W ≈$', 'कुछ आम लोड पर बैकअप: {1} W ≈'],
+ [r'^(\d+) hours$', '{1} घंटे'], [r'^(\d+) h (\d+) min$', '{1} घं {2} मि'], [r'^(\d+) h$', '{1} घं'],
+ [r'^(\d+) min read$', '{1} मिनट'],
+]
+import sys; sys.path.insert(0, os.path.dirname(__file__))
+import hi_pages
+for k, v in hi_pages.S.items(): S.setdefault(k, v)
+PH.update(hi_pages.PH)
+import hi_features
+for k, v in hi_features.S.items(): S.setdefault(k, v)
+PH.update(hi_features.PH)
+import hi_batch2
+for k, v in hi_batch2.S.items(): S.setdefault(k, v)
+PH.update(hi_batch2.PH)
+P = hi_batch2.P + hi_features.P + hi_pages.P + P  # page patterns first (more specific)
+for k, v in R.items(): S.setdefault(k, v)
+os.makedirs('public/i18n', exist_ok=True)
+json.dump({'s': S, 'ph': PH, 'p': P}, open('public/i18n/hi.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print(len(S), 'strings,', len(P), 'patterns,', os.path.getsize('public/i18n/hi.json'), 'bytes')

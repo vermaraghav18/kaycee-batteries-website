@@ -1,0 +1,63 @@
+---
+// Download centre: one-page spec sheet PDF per model (made by tools/make-spec-pdfs.mjs), catalogue, certificates.
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import DealerBand from '../components/DealerBand.astro';
+import { RANGES, inRange, ahOf, imgOf, urlOf, slugOf, CERTS, products } from '../data/site';
+const size = (u: string) => { try { const b = fs.statSync(new URL(`../../public${u}`, import.meta.url)).size; return b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`; } catch { return ''; } };
+const spec = (m: string) => `/docs/spec/kaycee-${m.toLowerCase()}-spec-sheet.pdf`;
+const ALL = '/docs/spec/kaycee-all-spec-sheets.pdf';
+---
+<Base title="Spec Sheets & Downloads: Kaycee Battery PDFs" description={`Download a one-page spec sheet PDF for each of the ${products.length} Kaycee battery models, the full catalogue and the ISO and MSME ZED certificates. For tenders, purchase files and dealers.`}>
+  <PageHero title="Spec sheets & downloads" lead="For purchase officers, tenders and dealers: a one-page spec sheet for every Kaycee model, the full catalogue and our quality certificates." crumbs={[['Downloads']]} eyebrow="PDF files" />
+  <section class="section tight">
+    <div class="wrap">
+      <div class="dlbig">
+        <a class="dlcard main" href={ALL} download>
+          <span class="ic"><Icon name="file" /></span>
+          <span><b>All {products.length} spec sheets in one PDF</b><small>Cover + one page per model · {size(ALL)}</small></span>
+          <span class="go"><Icon name="download" /></span>
+        </a>
+        <a class="dlcard" href="/docs/kaycee-catalogue.pdf" download>
+          <span class="ic"><Icon name="book" /></span>
+          <span><b>Kaycee catalogue</b><small>Full product catalogue · {size('/docs/kaycee-catalogue.pdf')}</small></span>
+          <span class="go"><Icon name="download" /></span>
+        </a>
+      </div>
+      <p class="dltender"><Icon name="file" /><span>Buying for an institution or a tender? <a href="/institutions/">Download the tender pack</a>: spec sheets, catalogue and certificates in one ZIP.</span></p>
+      <h2 class="dlh">Quality certificates</h2>
+      <div class="dlcerts">
+        {CERTS.map((c: any) => (
+          <a class="dlcard" href={c.pdf} download>
+            <span class="ic"><Icon name="shield" /></span>
+            <span><b>{c.t}</b><small>{c.sub} · {size(c.pdf)}</small></span>
+            <span class="go"><Icon name="download" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section tight white">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">One page each</div><h2>Spec sheet for each model</h2></div></div>
+      {RANGES.map((r) => (
+        <div class="dlrange">
+          <h3>{r.name}</h3>
+          <ul class="dllist">
+            {inRange(r).sort((a, b) => ahOf(a) - ahOf(b)).map((p) => (
+              <li>
+                <img src={imgOf(p, 1, true)} alt="" width="480" height="360" loading="lazy" />
+                <span class="t"><a href={urlOf(p)}><b>Kaycee {p.model}</b></a><small>{ahOf(p)} Ah · {p.length_mm}×{p.width_mm}×{p.height_mm} mm</small></span>
+                <a class="btn btn-line btn-sm" href={spec(p.model)} download aria-label={`Download Kaycee ${p.model} spec sheet PDF`}><Icon name="download" />PDF <span class="muted">{size(spec(p.model))}</span></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="muted mb0" style="margin-top:18px;max-width:760px">Spec sheets are made from the Kaycee catalogue (19 Aug 2026). Need a document that is not here, such as a test report for a tender? <a href="https://wa.me/919779160647?text=Hi%20Kaycee%2C%20I%20need%20a%20document%20for%20a%20tender%20or%20purchase%20file%3A%20" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+    </div>
+  </section>
+  <DealerBand />
+</Base>

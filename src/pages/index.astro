@@ -1,0 +1,176 @@
+---
+// Home page = the client-approved v2 layout (kaycee-website-demo-v2.html), filled with real Kaycee facts only.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Video from '../components/Video.astro';
+import VehicleSearch from '../components/VehicleSearch.astro';
+import ProductCard from '../components/ProductCard.astro';
+import DealerBand from '../components/DealerBand.astro';
+import { SITE, RANGES, RANGE_ICON, PROCESS, CERTS, AWARDS, CLIENTS, VIDEOS, FAQ, md, products, inRange, ahRange, wa } from '../data/site';
+const featured = ['38B20', '115E41', 'TT20000', 'EV2100'].map((m) => products.find((p) => p.model === m)!);
+const FAQ3 = FAQ.cats.flatMap((c) => c.items).filter((x) => x.home).slice(0, 4);
+import { VEHICLES, VTYPES, vUrl } from '../data/vehicles';
+const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-tractor', 'tata-ace', 'mahindra-scorpio'].map((x) => VEHICLES.find((v) => v.slug === x)!).filter(Boolean);
+---
+<Base
+  title="Kaycee Batteries | Car, Tractor, Inverter & E-Rickshaw Batteries, Jalandhar"
+  description={`Kaycee batteries for cars, trucks, tractors, inverters, e-rickshaws and golf carts. Made in our own ISO 9001 & ISO 14001 certified plant in Jalandhar since ${SITE.since}.`}
+>
+  <section class="vhero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="pill"><i></i>Made in Jalandhar since {SITE.since} · {SITE.slogan}</span>
+          <h1>{SITE.hero_before} <em>{SITE.hero_highlight}</em> {SITE.hero_after}</h1>
+          <p class="sub">{SITE.hero_sub}</p>
+          <div class="picker-q">What do you need a battery for?</div>
+          <div class="picker">
+            {RANGES.map((r) => <a href={`/batteries/${r.slug}/`}><Icon name={RANGE_ICON[r.slug]} />{r.name.replace(' & SUV', '').replace(', Bus & Tractor', ' & Tractor').replace(' & Tubular', '')}</a>)}
+          </div>
+          <div class="ctas">
+            <a class="btn btn-y" href="/battery-finder/"><Icon name="bolt" />Help me choose</a>
+            <a class="btn btn-ghost" href="/find-a-dealer/"><Icon name="pin" />Find nearest dealer</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="glow"></div>
+          <img class="big" src="/img/cut/115e41-2.webp" alt="Kaycee 115E41 tractor battery" width="1000" height="760" fetchpriority="high" />
+          <div class="float-chip a"><b>36 months</b>warranty* on the 115E41</div>
+          <div class="float-chip b"><b>ISO 9001 &amp; 14001</b>certified plant</div>
+          <div class="float-chip c"><b>{SITE.monthly}</b>batteries made every month</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div><div class="num">{SITE.since}</div><span>Making batteries since</span></div>
+        <div><div class="num">{RANGES.length}</div><span>Battery ranges</span></div>
+        <div><div class="num">{products.length}</div><span>Models</span></div>
+        <div><div class="num">{SITE.retailers.replace('+', '')}<b>+</b></div><span>Retailers &amp; wholesalers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:22px;padding-bottom:10px">
+    <div class="wrap">
+      <div class="vband">
+        <div class="vb-l">
+          <span class="eyebrow">{VEHICLES.length} vehicles · {new Set(VEHICLES.map((v) => v.brand)).size} brands</span>
+          <h2>Find the battery for your vehicle</h2>
+          <p>Type your car, tractor, truck or bus and see the Kaycee battery that fits, straight from our catalogue.</p>
+          <div class="dark vb-s"><VehicleSearch label="Your vehicle" /></div>
+          <div class="vb-pop"><span>Popular:</span>{POP.map((v) => <a href={vUrl(v)}>{v.name}</a>)}</div>
+        </div>
+        <div class="vb-r">
+          {VTYPES.map((t) => { const n = VEHICLES.filter((v) => v.type === t.key).length; return (
+            <a href={`/vehicles/?type=${t.key}`}><Icon name={t.icon} /><b>{t.name}</b><small>{n}</small></a>
+          ); })}
+          <a class="all" href="/vehicles/">See all {VEHICLES.length} vehicles <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap promo">
+      <a class="p1" href="/battery-finder/">
+        <span class="eyebrow">Battery Finder</span>
+        <h3>Not sure which battery? Answer 2 quick questions.</h3>
+        <p>Pick your vehicle or inverter and see the Kaycee models that fit, from the catalogue fitment lists.</p>
+        <span class="go">Start now →</span>
+        <img class="deco" src="/img/cut/38b20-2-sm.webp" alt="" width="480" height="500" loading="lazy" />
+      </a>
+      <a class="p2" href="/backup-calculator/">
+        <span class="eyebrow">Backup Calculator</span>
+        <h3>How many hours of backup will you get?</h3>
+        <p>Add your fans, lights and TV. See how long each Kaycee inverter battery lasts.</p>
+        <span class="go">Calculate →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Our range</div><h2>A battery for every need.</h2><p class="lead mb0">Pick your vehicle or use. Every range has full specs, fitment lists and your nearest dealer one tap away.</p></div></div>
+      <div class="cats">
+        {RANGES.map((r) => (
+          <a class="cat" href={`/batteries/${r.slug}/`}>
+            <span class="cnt">{inRange(r).length} models</span>
+            <div class="ar"><img src={`/img/cut/${r.render}-1-sm.webp`} alt={`Kaycee ${r.name} battery`} width="480" height="360" loading="lazy" /></div>
+            <div class="tx"><h3>{r.name}</h3><p>{ahRange(r)} · {r.short}</p></div>
+          </a>
+        ))}
+      </div>
+      <div style="margin-top:22px;max-width:640px"><VehicleSearch label="Know your vehicle? Type its name" /></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Our batteries</div><h2>One from each range</h2></div><a class="btn btn-line" href="/compare/">Compare batteries →</a></div>
+      <div class="hscroll">{featured.map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Factory</div><h2>Made in our own plant.</h2><p class="lead mb0">From refining our own lead to charging and packing, every Kaycee battery is made and tested in our plant at Focal Point, Jalandhar.</p></div><a class="btn btn-line" href="/about/manufacturing/">Inside the plant →</a></div>
+      <div class="factory">
+        <Video id={VIDEOS.plant.id} title={VIDEOS.plant.title} caption={false} />
+        <div class="fstats">
+          <div><b>{SITE.since}</b><span>making batteries since</span></div>
+          <div><b>{SITE.monthly.replace('+', '')}<em>+</em></b><span>batteries made every month</span></div>
+          <div><b>12</b><span>steps, all under one roof</span></div>
+          <div><b>7</b><span>capacity &amp; life-cycle testers</span></div>
+          <div class="dk"><span class="brands"><i>KAYCEE</i><i>ACTION</i></span><span>Kaycee is a brand of {SITE.company}, made in the same Jalandhar plant.</span></div>
+        </div>
+      </div>
+      <ol class="process">
+        {PROCESS.map((s) => <li><span class="n">{String(s.n).padStart(2, '0')}</span><b>{s.t}</b><span>{s.d}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Trusted across India</div><h2>Supplier to Defence, Railways and State Transport.</h2><p class="lead mb0">{SITE.company}, the company behind Kaycee, supplies the Ministry of Defence, railways, state roadways and many more institutions.</p></div><a class="btn btn-line" href="/about/certifications/">Certificates &amp; awards →</a></div>
+      <div class="logos">
+        {CLIENTS.map((c) => <div class="it"><figure><img src={c.img} alt={c.n} loading="lazy" /></figure><figcaption>{c.n}</figcaption></div>)}
+      </div>
+      <div class="grid g3 one-sm" style="margin-top:18px">
+        {CERTS.map((c) => (
+          <a class="tcard" href="/about/certifications/" style="text-decoration:none;flex-direction:row;align-items:center;gap:16px">
+            <img src={c.img} alt={`${c.t} certificate`} loading="lazy" width="90" height="127" style="width:64px;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.15)" />
+            <span><span class="eyebrow" style="display:block;margin-bottom:6px">Certified</span><h3 style="font-size:18px">{c.t}</h3><p>{c.sub}</p></span>
+          </a>
+        ))}
+      </div>
+      <div class="grid g2" style="margin-top:14px">
+        {AWARDS.map((a) => (
+          <div class="card award"><img src={a.img} alt={a.t} loading="lazy" /><div class="tx"><span class="y">{a.y}</span><h3>{a.t}</h3><p class="muted mb0">{a.d}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <DealerBand bare />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Watch</div><h2>Kaycee on YouTube</h2></div><a class="btn btn-line" href={SITE.youtube} target="_blank" rel="noopener">Channel ↗</a></div>
+      <div class="yt">{(['car', 'tractor', 'truck', 'erick'] as const).map((k) => <Video id={VIDEOS[k].id} title={VIDEOS[k].title} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap duo">
+      <div class="tcard">
+        <div class="eyebrow">Warranty</div>
+        <h3>Register or claim your warranty</h3>
+        <p>Send the serial number punched on your battery and a photo of your bill. Our team gets back to you. You can also send it on WhatsApp.</p>
+        <div class="btns" style="margin-top:auto"><a class="btn btn-ink" href="/warranty/">Warranty form →</a><a class="btn btn-wa" href={wa('Hi Kaycee, I want to register / claim warranty for my battery.')} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a></div>
+      </div>
+      <div class="tcard">
+        <div class="eyebrow">Help</div>
+        <h3>Questions people ask</h3>
+        <div class="faq">{FAQ3.map((f, i) => <details open={i === 0}><summary data-bi>{f.q}</summary>{(f as any).q_hi && <template data-hi>{(f as any).q_hi}</template>}<div class="ans"><p class="mb0" set:html={md(f.a, true)} data-bi />{(f as any).a_hi && <template data-hi set:html={md((f as any).a_hi, true)}></template>}</div></details>)}</div>
+        <a class="link" href="/faq/" style="align-self:flex-start;margin-top:6px">All FAQs <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

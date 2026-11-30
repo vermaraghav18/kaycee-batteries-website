@@ -1,0 +1,140 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import VehicleSearch from '../../../components/VehicleSearch.astro';
+import Video from '../../../components/Video.astro';
+import DealerBand from '../../../components/DealerBand.astro';
+import Icon from '../../../components/Icon.astro';
+import { RANGES, VIDEOS, INUSE, inRange, ahOf, ahRange, urlOf, wa, layoutText, inuseSrc, inuseSet, type Range } from '../../../data/site';
+
+export function getStaticPaths() {
+  return RANGES.map((r) => ({ params: { range: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Range };
+const list = inRange(r).sort((a, b) => ahOf(a) - ahOf(b));
+const series = [...new Set(list.map((p) => p.series))];
+const isGolf = r.slug === 'golf-cart';
+const isVehicle = r.slug === 'car' || r.slug === 'truck-tractor';
+const others = RANGES.filter((x) => x.slug !== r.slug);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `Kaycee ${r.name} batteries`,
+  itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(urlOf(p), Astro.site).toString(), name: `Kaycee ${p.model}` })),
+};
+---
+<Base
+  title={`${r.name} Batteries: ${list.length} Models, ${ahRange(r)}`}
+  description={`Kaycee ${r.name.toLowerCase()} batteries: ${list.length} models from ${ahRange(r)}, ${r.short.toLowerCase()}. Sizes, capacity and fitment for every model. Made in Jalandhar.`}
+  image={inuseSrc(r.inuse, 1200)}
+  waText={`Hi Kaycee, I need help choosing a ${r.name} battery.`}
+  jsonld={[ld]}
+>
+  <PageHero title={`${r.name} batteries`} lead={r.intro} crumbs={[['Batteries', '/batteries/'], [r.name]]} eyebrow={`${list.length} models · ${ahRange(r)}`} photo={r.inuse}>
+    <div class="btns" style="margin-top:22px">
+      <a class="btn btn-wa" href={wa(`Hi Kaycee, I need help choosing a ${r.name} battery.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />Help me choose</a>
+      <a class="btn btn-ghost" href="/battery-finder/">Battery Finder</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      {isVehicle && <div style="max-width:640px;margin-bottom:28px"><VehicleSearch only={[r.key]} label={`Which battery fits my ${r.vehicleWord}?`} /></div>}
+      <div class="filters" data-filters>
+        {series.length > 1 && <button type="button" aria-pressed="true" data-f="all">All ({list.length})</button>}
+        {series.length > 1 && series.map((s) => <button type="button" aria-pressed="false" data-f={s}>{s} series ({list.filter((p) => p.series === s).length})</button>)}
+        <span class="count" data-count>{list.length} models</span>
+        <select class="sortsel" aria-label="Sort batteries" data-sort>
+          <option value="ah">Sort: capacity, low to high</option>
+          <option value="ahd">Capacity, high to low</option>
+          <option value="len">Size, smallest first</option>
+        </select>
+      </div>
+      <div class="grid g4 plist" data-grid>
+        {list.map((p) => <ProductCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="table">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">All sizes</div><h2>{r.name} models side by side</h2></div><a class="link" href="/docs/kaycee-catalogue.pdf" download><Icon name="download" />Catalogue PDF</a></div>
+      <div class="tscroll">
+        <table class="tbl">
+          <thead><tr>
+            <th>Model</th>{!isGolf && series.length > 1 && <th>Series</th>}<th>Capacity (20 hr)</th>{isGolf && <th>Capacity (5 hr)</th>}<th>Voltage</th><th>L × W × H (mm)</th>{isVehicle && <th>Layout</th>}{isGolf && <th>BCI group</th>}
+          </tr></thead>
+          <tbody>
+            {list.map((p) => (
+              <tr>
+                <td><a href={urlOf(p)}><b>{p.model}</b></a>{p.warranty_months && <div class="muted" style="font-size:13px">{p.warranty_months} months warranty*</div>}</td>
+                {!isGolf && series.length > 1 && <td>{p.series}</td>}
+                <td>{ahOf(p)} Ah</td>
+                {isGolf && <td>{p.capacity_ah_c5} Ah</td>}
+                <td>{p.voltage}</td>
+                <td>{p.length_mm} × {p.width_mm} × {p.height_mm}</td>
+                {isVehicle && <td>{layoutText(p.layout)}</td>}
+                {isGolf && <td>{p.bci_group}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:14px;margin-top:12px">Sizes are approximate, from the Kaycee catalogue. Full-charge specific gravity {list[0].full_charge_sg}.{list.some((p) => p.warranty_months) && ' *Conditions apply.'}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Why Kaycee {r.name}</div>
+        <h2>Built for hard daily use</h2>
+        <ul class="ticks">{r.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul>
+        <a class="btn btn-y" href="/about/manufacturing/">How we make them</a>
+      </div>
+      {r.video ? <Video id={VIDEOS[r.video].id} title={VIDEOS[r.video].title} /> : <figure class="inuse-fig"><img src={inuseSrc(r.inuse, 1200)} srcset={inuseSet(r.inuse)} sizes="(max-width: 860px) 100vw, 560px" alt={INUSE[r.inuse].alt} loading="lazy" width="1200" height="670" /></figure>}
+    </div>
+    {r.video2 && (
+      <div class="wrap grid g2" style="margin-top:24px">
+        <figure class="inuse-fig"><img src={inuseSrc('truck', 1200)} srcset={inuseSet('truck')} sizes="(max-width: 760px) 100vw, 560px" alt={INUSE.truck.alt} loading="lazy" width="1200" height="670" /><figcaption>Kaycee N180, 180 Ah, for trucks, buses, gensets and earth movers.</figcaption></figure>
+        <Video id={VIDEOS[r.video2].id} title={VIDEOS[r.video2].title} />
+      </div>
+    )}
+  </section>
+
+  <section class="section tight white">
+    <div class="wrap">
+      <h2 style="font-size:1.4rem">Other Kaycee ranges</h2>
+      <div class="grid g4">
+        {others.map((o) => (
+          <a class="range" href={`/batteries/${o.slug}/`}>
+            <div class="pic"><img src={`/img/cut/${o.render}-1-sm.webp`} alt="" width="480" height="360" loading="lazy" /></div>
+            <div class="body"><h3>{o.name}</h3><div class="meta">{inRange(o).length} models · {ahRange(o)}</div></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <DealerBand />
+</Base>
+<script>
+  const f = document.querySelector('[data-filters]');
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  if (f && grid) {
+    const cards = [...grid.querySelectorAll<HTMLElement>('.pcard')];
+    const count = f.querySelector('[data-count]')!;
+    f.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
+      f.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let n = 0;
+      cards.forEach((c) => { const on = b.dataset.f === 'all' || c.dataset.series === b.dataset.f; c.hidden = !on; if (on) n++; });
+      count.textContent = `${n} shown`;
+    }));
+    f.querySelector<HTMLSelectElement>('[data-sort]')?.addEventListener('change', (e) => {
+      const v = (e.target as HTMLSelectElement).value;
+      const num = (c: HTMLElement, k: string) => Number(c.dataset[k]) || 0;
+      const by = v === 'ahd' ? (a: HTMLElement, b: HTMLElement) => num(b, 'ah') - num(a, 'ah')
+        : v === 'len' ? (a: HTMLElement, b: HTMLElement) => num(a, 'len') - num(b, 'len') || num(a, 'ah') - num(b, 'ah')
+        : (a: HTMLElement, b: HTMLElement) => num(a, 'ah') - num(b, 'ah');
+      cards.sort(by).forEach((c) => grid.appendChild(c));
+    });
+  }
+</script>

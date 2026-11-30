@@ -1,0 +1,2780 @@
+{
+ "vehicles": [
+  {
+   "slug": "ace-tractor",
+   "name": "ACE tractor",
+   "brand": "ACE",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Ace Tractor"
+    }
+   ]
+  },
+  {
+   "slug": "action-crane",
+   "name": "Action crane",
+   "brand": "Action Construction",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Action Cranes"
+    }
+   ]
+  },
+  {
+   "slug": "ashok-leyland-beaver",
+   "name": "Ashok Leyland Beaver",
+   "brand": "Ashok Leyland",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Ashok Leyland- Hippo/beaver/viking"
+    }
+   ]
+  },
+  {
+   "slug": "ashok-leyland-bison",
+   "name": "Ashok Leyland Bison",
+   "brand": "Ashok Leyland",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Haulage-bison"
+    }
+   ]
+  },
+  {
+   "slug": "ashok-leyland-comet",
+   "name": "Ashok Leyland Comet",
+   "brand": "Ashok Leyland",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Comet 1611"
+    }
+   ]
+  },
+  {
+   "slug": "ashok-leyland-hippo",
+   "name": "Ashok Leyland Hippo",
+   "brand": "Ashok Leyland",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Hippo Haulage Tractor"
+    },
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Ashok Leyland- Hippo/beaver/viking"
+    }
+   ]
+  },
+  {
+   "slug": "ashok-leyland-tusker",
+   "name": "Ashok Leyland Tusker",
+   "brand": "Ashok Leyland",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Tusker Super 1616"
+    }
+   ]
+  },
+  {
+   "slug": "ashok-leyland-viking-bus",
+   "name": "Ashok Leyland Viking bus",
+   "brand": "Ashok Leyland",
+   "type": "bus",
+   "fits": [
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Ashok Leyland- Hippo/beaver/viking"
+    }
+   ]
+  },
+  {
+   "slug": "ashok-leyland-bus",
+   "name": "Ashok Leyland bus",
+   "brand": "Ashok Leyland",
+   "type": "bus",
+   "fits": [
+    {
+     "model": "N160",
+     "fuel": "",
+     "as": "Ashok Leyland & Tata Passener Buses"
+    },
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Ashok Leyland Passanger 12 MT Retarder Bus"
+    }
+   ]
+  },
+  {
+   "slug": "ashok-leyland-trucks",
+   "name": "Ashok Leyland trucks",
+   "brand": "Ashok Leyland",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "JCB Ashok Leyland Haulage Cargo"
+    },
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Ashok Leyland Trucks"
+    }
+   ]
+  },
+  {
+   "slug": "atul-shakti-3-wheeler",
+   "name": "Atul Shakti 3-wheeler",
+   "brand": "Atul",
+   "type": "three-wheeler",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Atul Shakti 3 Wheeler (D)"
+    }
+   ]
+  },
+  {
+   "slug": "audi-a4",
+   "name": "Audi A4",
+   "brand": "Audi",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "Audi-A4"
+    }
+   ]
+  },
+  {
+   "slug": "audi-a6",
+   "name": "Audi A6",
+   "brand": "Audi",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Audi A6,Q7 (D)"
+    }
+   ]
+  },
+  {
+   "slug": "audi-a8",
+   "name": "Audi A8",
+   "brand": "Audi",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "A8"
+    }
+   ]
+  },
+  {
+   "slug": "audi-q7",
+   "name": "Audi Q7",
+   "brand": "Audi",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Audi A6,Q7 (D)"
+    }
+   ]
+  },
+  {
+   "slug": "bmw-3-series",
+   "name": "BMW 3 Series",
+   "brand": "BMW",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "BMW-300 Series"
+    }
+   ]
+  },
+  {
+   "slug": "bmw-m3",
+   "name": "BMW M3",
+   "brand": "BMW",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "M3"
+    }
+   ]
+  },
+  {
+   "slug": "bmw-m6",
+   "name": "BMW M6",
+   "brand": "BMW",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "M6"
+    }
+   ]
+  },
+  {
+   "slug": "bmw-x5",
+   "name": "BMW X5",
+   "brand": "BMW",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "X5"
+    }
+   ]
+  },
+  {
+   "slug": "bmw-z4",
+   "name": "BMW Z4",
+   "brand": "BMW",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "Z4"
+    }
+   ]
+  },
+  {
+   "slug": "bajaj-3-wheeler",
+   "name": "Bajaj 3-wheeler",
+   "brand": "Bajaj",
+   "type": "three-wheeler",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "",
+     "as": "Bajaj Auto 3 Wheeler"
+    }
+   ]
+  },
+  {
+   "slug": "claas-combine-harvester",
+   "name": "CLAAS combine harvester",
+   "brand": "CLAAS",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "Class India Harvaster Combine"
+    }
+   ]
+  },
+  {
+   "slug": "caterpillar-loader",
+   "name": "Caterpillar loader",
+   "brand": "Caterpillar",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "N160",
+     "fuel": "",
+     "as": "Catter Pillar India Loaders"
+    }
+   ]
+  },
+  {
+   "slug": "chevrolet-aveo",
+   "name": "Chevrolet Aveo",
+   "brand": "Chevrolet",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN74",
+     "fuel": "Petrol",
+     "as": "Aveo (P)"
+    }
+   ]
+  },
+  {
+   "slug": "chevrolet-beat",
+   "name": "Chevrolet Beat",
+   "brand": "Chevrolet",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "Petrol",
+     "as": "Beat (P)"
+    }
+   ]
+  },
+  {
+   "slug": "chevrolet-forester",
+   "name": "Chevrolet Forester",
+   "brand": "Chevrolet",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "",
+     "as": "Cheve- Forester"
+    }
+   ]
+  },
+  {
+   "slug": "chevrolet-optra",
+   "name": "Chevrolet Optra",
+   "brand": "Chevrolet",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "",
+     "as": "Cheve- Optra"
+    }
+   ]
+  },
+  {
+   "slug": "chevrolet-optra-magnum",
+   "name": "Chevrolet Optra Magnum",
+   "brand": "Chevrolet",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Magnum (D)"
+    }
+   ]
+  },
+  {
+   "slug": "chevrolet-spark",
+   "name": "Chevrolet Spark",
+   "brand": "Chevrolet",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Spark"
+    }
+   ]
+  },
+  {
+   "slug": "chevrolet-tavera",
+   "name": "Chevrolet Tavera",
+   "brand": "Chevrolet",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Chevrolet Tavera (D)"
+    }
+   ]
+  },
+  {
+   "slug": "chevrolet-u-va",
+   "name": "Chevrolet U-VA",
+   "brand": "Chevrolet",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "",
+     "as": "U-va"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "Petrol",
+     "as": "Aveo U-VA (P)"
+    }
+   ]
+  },
+  {
+   "slug": "crane",
+   "name": "Crane",
+   "brand": "Crane",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Cranes"
+    }
+   ]
+  },
+  {
+   "slug": "daewoo-cielo",
+   "name": "Daewoo Cielo",
+   "brand": "Daewoo",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Cielo-PS"
+    }
+   ]
+  },
+  {
+   "slug": "daewoo-matiz",
+   "name": "Daewoo Matiz",
+   "brand": "Daewoo",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Matiz"
+    }
+   ]
+  },
+  {
+   "slug": "daewoo-nexia",
+   "name": "Daewoo Nexia",
+   "brand": "Daewoo",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Nexia"
+    }
+   ]
+  },
+  {
+   "slug": "dumper",
+   "name": "Dumper",
+   "brand": "Dumper",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "N160",
+     "fuel": "",
+     "as": "Dumpers"
+    },
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Dumpers"
+    }
+   ]
+  },
+  {
+   "slug": "excavator-and-earth-mover",
+   "name": "Excavator & earth mover",
+   "brand": "Earth mover",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "N160",
+     "fuel": "",
+     "as": "Excavators"
+    },
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Earth Movers"
+    }
+   ]
+  },
+  {
+   "slug": "eicher-10-series-lcv-trucks",
+   "name": "Eicher 10-series LCV trucks",
+   "brand": "Eicher",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Eicher-10.50"
+    },
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "Eicher 10.50/10.70"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Eicher 10.50 Ford Tractors"
+    },
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Eicher-10.70/11.10"
+    }
+   ]
+  },
+  {
+   "slug": "eicher-20-16",
+   "name": "Eicher 20.16",
+   "brand": "Eicher",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Eicher-20.16"
+    }
+   ]
+  },
+  {
+   "slug": "eicher-tractor",
+   "name": "Eicher tractor",
+   "brand": "Eicher",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Eicher Tractor-312/364/368/380/485"
+    },
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "Eicher Tractor"
+    }
+   ]
+  },
+  {
+   "slug": "escorts-tractor",
+   "name": "Escorts tractor",
+   "brand": "Escorts",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Escort Tractor"
+    },
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "Escort Tractors"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Escort Tractor"
+    }
+   ]
+  },
+  {
+   "slug": "fiat-linea",
+   "name": "Fiat Linea",
+   "brand": "Fiat",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Fiat Petra/Linea (D)"
+    },
+    {
+     "model": "DIN45",
+     "fuel": "Petrol",
+     "as": "Linea (P)"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "Diesel",
+     "as": "LInea (D)"
+    }
+   ]
+  },
+  {
+   "slug": "fiat-palio",
+   "name": "Fiat Palio",
+   "brand": "Fiat",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Palio (D)"
+    },
+    {
+     "model": "80D26",
+     "fuel": "Petrol",
+     "as": "Palio SI 1.6/Adventure Sport 1.6 (P)"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "Petrol",
+     "as": "Palio (P), Palio (NV) (P)"
+    },
+    {
+     "model": "DIN60",
+     "fuel": "Petrol & diesel",
+     "as": "Palio (P/D)"
+    }
+   ]
+  },
+  {
+   "slug": "fiat-palio-adventure",
+   "name": "Fiat Palio Adventure",
+   "brand": "Fiat",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Adventure Sport (D)"
+    },
+    {
+     "model": "80D26",
+     "fuel": "Petrol",
+     "as": "Palio SI 1.6/Adventure Sport 1.6 (P)"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "Petrol",
+     "as": "Advanture-Sport (P)"
+    }
+   ]
+  },
+  {
+   "slug": "fiat-palio-stile",
+   "name": "Fiat Palio Stile",
+   "brand": "Fiat",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "",
+     "as": "Palio Stile"
+    }
+   ]
+  },
+  {
+   "slug": "fiat-petra",
+   "name": "Fiat Petra",
+   "brand": "Fiat",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Fiat Petra/Linea (D)"
+    },
+    {
+     "model": "DIN45",
+     "fuel": "",
+     "as": "Petra"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "Diesel",
+     "as": "Petra (D)"
+    },
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Petra (D)"
+    }
+   ]
+  },
+  {
+   "slug": "fiat-punto",
+   "name": "Fiat Punto",
+   "brand": "Fiat",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Punto (D)"
+    }
+   ]
+  },
+  {
+   "slug": "fiat-siena",
+   "name": "Fiat Siena",
+   "brand": "Fiat",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "",
+     "as": "Fiat Siena"
+    },
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Siena (D)"
+    }
+   ]
+  },
+  {
+   "slug": "fiat-uno",
+   "name": "Fiat Uno",
+   "brand": "Fiat",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Fiat-Uno (D)"
+    },
+    {
+     "model": "DIN45",
+     "fuel": "Petrol",
+     "as": "Fiat-Uno (P)"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "Diesel",
+     "as": "Fiat Uno (D)"
+    },
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Fiat- Uno (D)"
+    }
+   ]
+  },
+  {
+   "slug": "force-balwan-tractor",
+   "name": "Force Balwan tractor",
+   "brand": "Force Motors",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Force Tractor Balwan 300/dx25 (D)"
+    }
+   ]
+  },
+  {
+   "slug": "force-minidor-3-wheeler",
+   "name": "Force Minidor 3-wheeler",
+   "brand": "Force Motors",
+   "type": "three-wheeler",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Force Motors 3 Wheelers Minidoor Goods/ Passenger (D)"
+    }
+   ]
+  },
+  {
+   "slug": "force-traveller",
+   "name": "Force Traveller",
+   "brand": "Force Motors",
+   "type": "bus",
+   "fits": [
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "Traveller"
+    }
+   ]
+  },
+  {
+   "slug": "force-trax",
+   "name": "Force Trax",
+   "brand": "Force Motors",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Trax"
+    }
+   ]
+  },
+  {
+   "slug": "force-trekker",
+   "name": "Force Trekker",
+   "brand": "Force Motors",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Trekker"
+    }
+   ]
+  },
+  {
+   "slug": "force-tractor",
+   "name": "Force tractor",
+   "brand": "Force Motors",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Force Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "ford-ecosport",
+   "name": "Ford EcoSport",
+   "brand": "Ford",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Ecosport"
+    }
+   ]
+  },
+  {
+   "slug": "ford-endeavour",
+   "name": "Ford Endeavour",
+   "brand": "Ford",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "Diesel",
+     "as": "Ford Endeavour (D)"
+    },
+    {
+     "model": "DIN45",
+     "fuel": "Petrol",
+     "as": "Endeavour (P)"
+    }
+   ]
+  },
+  {
+   "slug": "ford-escort",
+   "name": "Ford Escort",
+   "brand": "Ford",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "Petrol",
+     "as": "Escort (P)"
+    },
+    {
+     "model": "DIN45",
+     "fuel": "Diesel",
+     "as": "Ford Escort (D)"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Ford Escort D1.8"
+    }
+   ]
+  },
+  {
+   "slug": "ford-fiesta",
+   "name": "Ford Fiesta",
+   "brand": "Ford",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "Petrol & diesel",
+     "as": "Ford Fiesta (P/D)"
+    }
+   ]
+  },
+  {
+   "slug": "ford-fusion",
+   "name": "Ford Fusion",
+   "brand": "Ford",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "",
+     "as": "Fusion"
+    }
+   ]
+  },
+  {
+   "slug": "ford-ikon",
+   "name": "Ford Ikon",
+   "brand": "Ford",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "Petrol & diesel",
+     "as": "Ikon(P/D)"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Icon 1.3/1.6/1.8 (D)"
+    }
+   ]
+  },
+  {
+   "slug": "ford-mondeo",
+   "name": "Ford Mondeo",
+   "brand": "Ford",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "Petrol",
+     "as": "Mondeo (P)"
+    }
+   ]
+  },
+  {
+   "slug": "ford-tractor",
+   "name": "Ford tractor",
+   "brand": "Ford",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Eicher 10.50 Ford Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "forklift",
+   "name": "Forklift",
+   "brand": "Forklift",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Fork Lifters"
+    }
+   ]
+  },
+  {
+   "slug": "generator-and-dg-set",
+   "name": "Generator & DG set",
+   "brand": "Generator",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Ruston Greaves Gensets"
+    },
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Generators"
+    },
+    {
+     "model": "N160",
+     "fuel": "",
+     "as": "Generators"
+    },
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Generators, DG Sets"
+    }
+   ]
+  },
+  {
+   "slug": "hm-ambassador",
+   "name": "HM Ambassador",
+   "brand": "Hindustan Motors",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Petrol",
+     "as": "Ambassador (P)"
+    },
+    {
+     "model": "80D26",
+     "fuel": "CNG",
+     "as": "HM Ambassador Isu, Zu/grand/av/gc Isuzu (CNG)"
+    },
+    {
+     "model": "105D31",
+     "fuel": "Diesel",
+     "as": "Ambassador (D)"
+    },
+    {
+     "model": "95E41",
+     "fuel": "CNG",
+     "as": "Ambassador (CNG)"
+    }
+   ]
+  },
+  {
+   "slug": "hm-contessa",
+   "name": "HM Contessa",
+   "brand": "Hindustan Motors",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Petrol",
+     "as": "Centessa (P)"
+    },
+    {
+     "model": "105D31",
+     "fuel": "Diesel",
+     "as": "Contessa (D)"
+    }
+   ]
+  },
+  {
+   "slug": "honda-accord",
+   "name": "Honda Accord",
+   "brand": "Honda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "",
+     "as": "Accord"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Honda Accord"
+    }
+   ]
+  },
+  {
+   "slug": "honda-cr-v",
+   "name": "Honda CR-V",
+   "brand": "Honda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "",
+     "as": "Honda CRV"
+    }
+   ]
+  },
+  {
+   "slug": "honda-city",
+   "name": "Honda City",
+   "brand": "Honda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Honda city"
+    }
+   ]
+  },
+  {
+   "slug": "honda-civic",
+   "name": "Honda Civic",
+   "brand": "Honda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "",
+     "as": "Civic"
+    }
+   ]
+  },
+  {
+   "slug": "honda-genset-shriram-honda",
+   "name": "Honda genset (Shriram Honda)",
+   "brand": "Honda",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Sriram Honda Genset"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-accent",
+   "name": "Hyundai Accent",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Accent"
+    },
+    {
+     "model": "55B24",
+     "fuel": "Petrol",
+     "as": "Accent (P)"
+    },
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Accent (D)"
+    },
+    {
+     "model": "DIN45",
+     "fuel": "Petrol",
+     "as": "Accent (P)"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Hyundai Accent"
+    },
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Accent (D)"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Accent (D)"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-accent-viva",
+   "name": "Hyundai Accent Viva",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "Petrol",
+     "as": "Viva (P)"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Viva"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-elantra",
+   "name": "Hyundai Elantra",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "",
+     "as": "Hyundai Elentra"
+    },
+    {
+     "model": "80D26",
+     "fuel": "Petrol",
+     "as": "Hyundai Elantra (P)"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Hyundai Elantra (D)"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-eon",
+   "name": "Hyundai Eon",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Hyundai i10 Eon (P)"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-getz",
+   "name": "Hyundai Getz",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "",
+     "as": "Getz"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-santa-fe",
+   "name": "Hyundai Santa Fe",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "Diesel",
+     "as": "Senta Fe (D)"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-santro",
+   "name": "Hyundai Santro",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Santro"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-terracan",
+   "name": "Hyundai Terracan",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "Diesel",
+     "as": "Hyundai Terracon (D)"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-verna",
+   "name": "Hyundai Verna",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Hyundai Verna"
+    },
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Verna (D)"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-xcent",
+   "name": "Hyundai Xcent",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "Petrol",
+     "as": "Xcent (P)"
+    }
+   ]
+  },
+  {
+   "slug": "hyundai-i10",
+   "name": "Hyundai i10",
+   "brand": "Hyundai",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Hyundai i10 Eon (P)"
+    }
+   ]
+  },
+  {
+   "slug": "itl-mustang-tractor",
+   "name": "ITL Mustang tractor",
+   "brand": "ITL (Sonalika)",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "ITL Tractor-Mustang 450/750 (D)"
+    }
+   ]
+  },
+  {
+   "slug": "indo-farm-tractor",
+   "name": "Indo Farm tractor",
+   "brand": "Indo Farm",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Indo FarmTractor"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Indo Farm Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "jcb-machines",
+   "name": "JCB machines",
+   "brand": "JCB",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "JCB Ashok Leyland Haulage Cargo"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "JCB P-99 Cranes"
+    },
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "JCB"
+    }
+   ]
+  },
+  {
+   "slug": "john-deere-tractor",
+   "name": "John Deere tractor",
+   "brand": "John Deere",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "John Deere Tractors"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "John Deere Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "landt-poclain-excavator",
+   "name": "L&T Poclain excavator",
+   "brand": "L&T",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "N160",
+     "fuel": "",
+     "as": "L&T Poclain"
+    }
+   ]
+  },
+  {
+   "slug": "landt-vibratory-compactor",
+   "name": "L&T vibratory compactor",
+   "brand": "L&T",
+   "type": "equipment",
+   "fits": [
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "L&T Vibratory Compactor"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-armada",
+   "name": "Mahindra Armada",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "M&M Armada"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-bolero",
+   "name": "Mahindra Bolero",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Bolero"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-bolero-camper",
+   "name": "Mahindra Bolero Camper",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Bolero Camper"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-champion-3-wheeler",
+   "name": "Mahindra Champion 3-wheeler",
+   "brand": "Mahindra",
+   "type": "three-wheeler",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "",
+     "as": "M&M 3 Wheeler Champion Passenger/Goods"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-commander",
+   "name": "Mahindra Commander",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Commander Max"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-jeep",
+   "name": "Mahindra Jeep",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "Mahindra Jeep"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Mahindra Jeep"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-marshal",
+   "name": "Mahindra Marshal",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Marshal"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-scorpio",
+   "name": "Mahindra Scorpio",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "",
+     "as": "Scorpio"
+    },
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Scorpio"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-thar",
+   "name": "Mahindra Thar",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Thar(D)"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-xuv500",
+   "name": "Mahindra XUV500",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Xuv-500"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-xylo",
+   "name": "Mahindra Xylo",
+   "brand": "Mahindra",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "",
+     "as": "Xylo"
+    }
+   ]
+  },
+  {
+   "slug": "mahindra-tractor",
+   "name": "Mahindra tractor",
+   "brand": "Mahindra",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "M&M Tractor"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-a-star",
+   "name": "Maruti A-Star",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "A-Star"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-alto",
+   "name": "Maruti Alto",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Alto"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-alto-800",
+   "name": "Maruti Alto 800",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Maruti Alto 800"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-alto-k10",
+   "name": "Maruti Alto K10",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Alto K10"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-baleno",
+   "name": "Maruti Baleno",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Sx4 Baleno"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-eeco",
+   "name": "Maruti Eeco",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Eeco (P)"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-ertiga",
+   "name": "Maruti Ertiga",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Ertiga (P)"
+    },
+    {
+     "model": "DIN65",
+     "fuel": "Diesel",
+     "as": "Ertiga (D)"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-esteem",
+   "name": "Maruti Esteem",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Esteem"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-grand-vitara",
+   "name": "Maruti Grand Vitara",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "",
+     "as": "Grand Vitara"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-gypsy",
+   "name": "Maruti Gypsy",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Gypsy"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-kizashi",
+   "name": "Maruti Kizashi",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "Petrol",
+     "as": "Kizashi (P)"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-omni",
+   "name": "Maruti Omni",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "AC model",
+     "as": "Omni (AC)"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-ritz",
+   "name": "Maruti Ritz",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN65",
+     "fuel": "Diesel",
+     "as": "Ritz (D)"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-sx4",
+   "name": "Maruti SX4",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Sx4 Baleno"
+    },
+    {
+     "model": "55B24",
+     "fuel": "Automatic",
+     "as": "Maruti SX4 (AT)"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-swift",
+   "name": "Maruti Swift",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Wagon-r Swift (P)"
+    },
+    {
+     "model": "DIN65",
+     "fuel": "",
+     "as": "Swift"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-swift-dzire",
+   "name": "Maruti Swift Dzire",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Swift Dezire (P)"
+    },
+    {
+     "model": "DIN65",
+     "fuel": "Diesel",
+     "as": "Swift Dezire (D)"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-versa",
+   "name": "Maruti Versa",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "55B24",
+     "fuel": "",
+     "as": "Suzuki Versa"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-wagon-r",
+   "name": "Maruti Wagon R",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Wagon-r Swift (P)"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-zen",
+   "name": "Maruti Zen",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Zen"
+    }
+   ]
+  },
+  {
+   "slug": "maruti-zen-estilo",
+   "name": "Maruti Zen Estilo",
+   "brand": "Maruti Suzuki",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Estillo (P)"
+    }
+   ]
+  },
+  {
+   "slug": "mercedes-benz-c-class",
+   "name": "Mercedes-Benz C-Class",
+   "brand": "Mercedes-Benz",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "C180, C 220, C280"
+    }
+   ]
+  },
+  {
+   "slug": "mercedes-benz-e-class",
+   "name": "Mercedes-Benz E-Class",
+   "brand": "Mercedes-Benz",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN74",
+     "fuel": "",
+     "as": "Marc-Benz E220"
+    },
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "Merc-Benz E-Class"
+    }
+   ]
+  },
+  {
+   "slug": "mercedes-benz-s-class",
+   "name": "Mercedes-Benz S-Class",
+   "brand": "Mercedes-Benz",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "S-Class"
+    }
+   ]
+  },
+  {
+   "slug": "mitsubishi-lancer",
+   "name": "Mitsubishi Lancer",
+   "brand": "Mitsubishi",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Lancer (P)"
+    },
+    {
+     "model": "105D31",
+     "fuel": "Diesel",
+     "as": "Lancer (D)"
+    }
+   ]
+  },
+  {
+   "slug": "mitsubishi-montero",
+   "name": "Mitsubishi Montero",
+   "brand": "Mitsubishi",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Montero"
+    }
+   ]
+  },
+  {
+   "slug": "mitsubishi-pajero",
+   "name": "Mitsubishi Pajero",
+   "brand": "Mitsubishi",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Pajero (D)"
+    }
+   ]
+  },
+  {
+   "slug": "new-holland-tractor",
+   "name": "New Holland tractor",
+   "brand": "New Holland",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "New Holland Tractor"
+    },
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "New Holland Tractors"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "New Holland Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "nissan-sunny",
+   "name": "Nissan Sunny",
+   "brand": "Nissan",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Nissan Sunny (P)"
+    },
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Nissan Sunny (D)"
+    }
+   ]
+  },
+  {
+   "slug": "nissan-terrano",
+   "name": "Nissan Terrano",
+   "brand": "Nissan",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Petrol",
+     "as": "Nissan Terrano (P)"
+    }
+   ]
+  },
+  {
+   "slug": "opel-astra",
+   "name": "Opel Astra",
+   "brand": "Opel",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "Petrol",
+     "as": "Opel Astra (P)"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Opel Astra (D)"
+    }
+   ]
+  },
+  {
+   "slug": "opel-corsa",
+   "name": "Opel Corsa",
+   "brand": "Opel",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Corsa, Corsa Sail, Swing"
+    }
+   ]
+  },
+  {
+   "slug": "opel-vectra",
+   "name": "Opel Vectra",
+   "brand": "Opel",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Opal Vectra"
+    },
+    {
+     "model": "DIN60",
+     "fuel": "Petrol",
+     "as": "Chevrolet Opel- Vectra (P)"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Vectra (D)"
+    }
+   ]
+  },
+  {
+   "slug": "peugeot-309",
+   "name": "Peugeot 309",
+   "brand": "Peugeot",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN45",
+     "fuel": "Petrol",
+     "as": "Peuget 309 (P)"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "Diesel",
+     "as": "Peugot 309 (D)"
+    }
+   ]
+  },
+  {
+   "slug": "piaggio-ape",
+   "name": "Piaggio Ape",
+   "brand": "Piaggio",
+   "type": "three-wheeler",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Piaggio Ape 601, 501"
+    },
+    {
+     "model": "DIN55",
+     "fuel": "Diesel",
+     "as": "Piaggio Apr 801 (D)"
+    }
+   ]
+  },
+  {
+   "slug": "preet-tractor",
+   "name": "Preet tractor",
+   "brand": "Preet",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Preet Tractors"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Preet Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "renault-duster",
+   "name": "Renault Duster",
+   "brand": "Renault",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Renault Duster (D)"
+    }
+   ]
+  },
+  {
+   "slug": "renault-pulse",
+   "name": "Renault Pulse",
+   "brand": "Renault",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Pulse (D)"
+    }
+   ]
+  },
+  {
+   "slug": "renault-scala",
+   "name": "Renault Scala",
+   "brand": "Renault",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Scala (D)"
+    }
+   ]
+  },
+  {
+   "slug": "vikram-3-wheeler-scooters-india",
+   "name": "Vikram 3-wheeler (Scooters India)",
+   "brand": "Scooters India",
+   "type": "three-wheeler",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel & LPG",
+     "as": "Scooter India Ltd 3 Wheeler Vikram 750/450/600 (D)/LPG"
+    },
+    {
+     "model": "80D26",
+     "fuel": "Petrol & LPG",
+     "as": "Vikram-1500/1000 (P)/LPG"
+    }
+   ]
+  },
+  {
+   "slug": "skoda-fabia",
+   "name": "Skoda Fabia",
+   "brand": "Skoda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Skoda Fabia"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Petrol & diesel",
+     "as": "Fabia(P/D)"
+    }
+   ]
+  },
+  {
+   "slug": "skoda-octavia",
+   "name": "Skoda Octavia",
+   "brand": "Skoda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN55",
+     "fuel": "",
+     "as": "Skoda Octavia"
+    },
+    {
+     "model": "DIN60",
+     "fuel": "Petrol",
+     "as": "Skoda-Octavia (P)"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Skoda-Octavia Elegance 1.9 TDI"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Petrol",
+     "as": "Elegance 2.0 (P)"
+    }
+   ]
+  },
+  {
+   "slug": "skoda-rapid",
+   "name": "Skoda Rapid",
+   "brand": "Skoda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Rapid (D)"
+    },
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "Scoda Rapid New (D)"
+    }
+   ]
+  },
+  {
+   "slug": "skoda-superb",
+   "name": "Skoda Superb",
+   "brand": "Skoda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN74",
+     "fuel": "Petrol & diesel",
+     "as": "Super B (P/D)"
+    }
+   ]
+  },
+  {
+   "slug": "skoda-yeti",
+   "name": "Skoda Yeti",
+   "brand": "Skoda",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN74",
+     "fuel": "Diesel",
+     "as": "New Yeti (D)"
+    }
+   ]
+  },
+  {
+   "slug": "sonalika-tractor",
+   "name": "Sonalika tractor",
+   "brand": "Sonalika",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Sonalika Tractor"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Sonalika Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "standard-tractor",
+   "name": "Standard tractor",
+   "brand": "Standard",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Standard Tractor"
+    },
+    {
+     "model": "95E41",
+     "fuel": "",
+     "as": "Standard Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "swaraj-tractor",
+   "name": "Swaraj tractor",
+   "brand": "Swaraj",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "Swaraj Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "swaraj-mazda-truck-and-bus",
+   "name": "Swaraj Mazda truck & bus",
+   "brand": "Swaraj Mazda",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Swaraj Mazda"
+    },
+    {
+     "model": "115E41",
+     "fuel": "",
+     "as": "Swaraz Mazda"
+    },
+    {
+     "model": "N160",
+     "fuel": "",
+     "as": "Swaraj Mazda Buses"
+    }
+   ]
+  },
+  {
+   "slug": "tafe-tractor",
+   "name": "TAFE tractor",
+   "brand": "TAFE",
+   "type": "tractor",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Tafe Tractors"
+    }
+   ]
+  },
+  {
+   "slug": "tata-1109",
+   "name": "Tata 1109",
+   "brand": "Tata",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Tata-608, 709, LPT 709E, 807, 1109"
+    }
+   ]
+  },
+  {
+   "slug": "tata-207-di",
+   "name": "Tata 207 DI",
+   "brand": "Tata",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "207DI"
+    }
+   ]
+  },
+  {
+   "slug": "tata-407",
+   "name": "Tata 407",
+   "brand": "Tata",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "407"
+    }
+   ]
+  },
+  {
+   "slug": "tata-608",
+   "name": "Tata 608",
+   "brand": "Tata",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Tata-608, 709, LPT 709E, 807, 1109"
+    }
+   ]
+  },
+  {
+   "slug": "tata-709",
+   "name": "Tata 709",
+   "brand": "Tata",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Tata-608, 709, LPT 709E, 807, 1109"
+    }
+   ]
+  },
+  {
+   "slug": "tata-807",
+   "name": "Tata 807",
+   "brand": "Tata",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "N135",
+     "fuel": "",
+     "as": "Tata-608, 709, LPT 709E, 807, 1109"
+    }
+   ]
+  },
+  {
+   "slug": "tata-ace",
+   "name": "Tata Ace",
+   "brand": "Tata",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Tata Ace"
+    }
+   ]
+  },
+  {
+   "slug": "tata-aria",
+   "name": "Tata Aria",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "Diesel",
+     "as": "Aria (D)"
+    }
+   ]
+  },
+  {
+   "slug": "tata-indica",
+   "name": "Tata Indica",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Indica (P)"
+    },
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Indica (D)"
+    }
+   ]
+  },
+  {
+   "slug": "tata-indigo",
+   "name": "Tata Indigo",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Indigo (P)"
+    }
+   ]
+  },
+  {
+   "slug": "tata-indigo-marina",
+   "name": "Tata Indigo Marina",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Indigo Marina (D)"
+    }
+   ]
+  },
+  {
+   "slug": "tata-lpt-trucks",
+   "name": "Tata LPT trucks",
+   "brand": "Tata",
+   "type": "truck",
+   "fits": [
+    {
+     "model": "N180",
+     "fuel": "",
+     "as": "Tata-LPT 1515/1312/1613/1615/2515"
+    }
+   ]
+  },
+  {
+   "slug": "tata-mobile",
+   "name": "Tata Mobile",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Tata Mobile"
+    }
+   ]
+  },
+  {
+   "slug": "tata-safari-dicor",
+   "name": "Tata Safari Dicor",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "Diesel",
+     "as": "Safari Dicore"
+    }
+   ]
+  },
+  {
+   "slug": "tata-sierra",
+   "name": "Tata Sierra",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Sierra"
+    }
+   ]
+  },
+  {
+   "slug": "tata-sumo",
+   "name": "Tata Sumo",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Sumo"
+    }
+   ]
+  },
+  {
+   "slug": "tata-winger",
+   "name": "Tata Winger",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Winger"
+    }
+   ]
+  },
+  {
+   "slug": "tata-xenon",
+   "name": "Tata Xenon",
+   "brand": "Tata",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Tata Xenon"
+    }
+   ]
+  },
+  {
+   "slug": "tata-bus",
+   "name": "Tata bus",
+   "brand": "Tata",
+   "type": "bus",
+   "fits": [
+    {
+     "model": "N160",
+     "fuel": "",
+     "as": "Ashok Leyland & Tata Passener Buses"
+    }
+   ]
+  },
+  {
+   "slug": "toyota-corolla",
+   "name": "Toyota Corolla",
+   "brand": "Toyota",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Corolla"
+    }
+   ]
+  },
+  {
+   "slug": "toyota-corolla-altis",
+   "name": "Toyota Corolla Altis",
+   "brand": "Toyota",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Altis (P)"
+    },
+    {
+     "model": "55B24",
+     "fuel": "Petrol",
+     "as": "Altis (P)"
+    }
+   ]
+  },
+  {
+   "slug": "toyota-etios-liva",
+   "name": "Toyota Etios Liva",
+   "brand": "Toyota",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "",
+     "as": "Toyota Etios liva"
+    }
+   ]
+  },
+  {
+   "slug": "toyota-innova",
+   "name": "Toyota Innova",
+   "brand": "Toyota",
+   "type": "car",
+   "fits": [
+    {
+     "model": "38B20",
+     "fuel": "Petrol",
+     "as": "Innova (P)"
+    },
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Innova (D)"
+    }
+   ]
+  },
+  {
+   "slug": "toyota-land-cruiser-prado",
+   "name": "Toyota Land Cruiser Prado",
+   "brand": "Toyota",
+   "type": "car",
+   "fits": [
+    {
+     "model": "105D31",
+     "fuel": "",
+     "as": "Prado"
+    }
+   ]
+  },
+  {
+   "slug": "toyota-qualis",
+   "name": "Toyota Qualis",
+   "brand": "Toyota",
+   "type": "car",
+   "fits": [
+    {
+     "model": "80D26",
+     "fuel": "Diesel",
+     "as": "Qualis (D)"
+    }
+   ]
+  },
+  {
+   "slug": "volkswagen-jetta",
+   "name": "Volkswagen Jetta",
+   "brand": "Volkswagen",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Hyundai Jetta (D)"
+    }
+   ]
+  },
+  {
+   "slug": "volkswagen-multivan",
+   "name": "Volkswagen Multivan",
+   "brand": "Volkswagen",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "Multivan"
+    }
+   ]
+  },
+  {
+   "slug": "volkswagen-passat",
+   "name": "Volkswagen Passat",
+   "brand": "Volkswagen",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN74",
+     "fuel": "Petrol & diesel",
+     "as": "Passat (P/D)"
+    }
+   ]
+  },
+  {
+   "slug": "volkswagen-phaeton",
+   "name": "Volkswagen Phaeton",
+   "brand": "Volkswagen",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "Phaeton"
+    }
+   ]
+  },
+  {
+   "slug": "volkswagen-polo",
+   "name": "Volkswagen Polo",
+   "brand": "Volkswagen",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Volks-wogen Polo Vento (D)"
+    }
+   ]
+  },
+  {
+   "slug": "volkswagen-touareg",
+   "name": "Volkswagen Touareg",
+   "brand": "Volkswagen",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN88",
+     "fuel": "",
+     "as": "Volkswagan- Touareg"
+    }
+   ]
+  },
+  {
+   "slug": "volkswagen-vento",
+   "name": "Volkswagen Vento",
+   "brand": "Volkswagen",
+   "type": "car",
+   "fits": [
+    {
+     "model": "DIN60",
+     "fuel": "Diesel",
+     "as": "Volks-wogen Polo Vento (D)"
+    }
+   ]
+  }
+ ]
+}

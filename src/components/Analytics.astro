@@ -1,0 +1,29 @@
+---
+// GA4 + event tracking (blueprint §17). Events are always pushed to dataLayer;
+// they reach Google Analytics only when PUBLIC_GA_ID is set at build time.
+const GA = import.meta.env.PUBLIC_GA_ID;
+---
+{GA && <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA}`}></script>}
+<script is:inline define:vars={{ GA }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  if (GA) { gtag('js', new Date()); gtag('config', GA); }
+  window.kcTrack = function (name, params) {
+    try { gtag('event', name, Object.assign({ page_path: location.pathname }, params || {})); } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a,button');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.textContent || '').trim().slice(0, 60);
+    if (href.indexOf('https://wa.me/') === 0) kcTrack('whatsapp_click', { label: label, model: document.body.dataset.model || '' });
+    else if (href.indexOf('tel:') === 0) kcTrack('call_click', { number: href.slice(4), label: label });
+    else if (href.indexOf('/docs/') === 0) kcTrack('file_download', { file: href });
+    else if (a.classList.contains('vid')) kcTrack('video_play', { video_title: a.dataset.title });
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var f = e.target, n = f.getAttribute('name');
+    var map = { dealer: 'dealer_lead', contact: 'contact_lead', warranty: 'warranty_register' };
+    if (map[n]) kcTrack(map[n], {});
+  }, true);
+</script>

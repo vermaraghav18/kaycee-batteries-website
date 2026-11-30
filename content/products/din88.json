@@ -1,0 +1,19 @@
+{
+  "category": "Car / SUV",
+  "series": "DIN",
+  "model": "DIN88",
+  "capacity_ah_c20": 88,
+  "length_mm": 355,
+  "width_mm": 175,
+  "height_mm": 190,
+  "layout": "L",
+  "applications": "Audi-A4, A8, BMW-300 Series, 800 Series, Z4, M3, M6, X5, Merc-Benz E-Class, S-Class, C180, C 220, C280, Renault Velsatis Espace, Volkswagan- Touareg, Phaeton, Multivan",
+  "render": "DIN75",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p4",
+  "render_is_family": true,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 10,
+  "image": ""
+}

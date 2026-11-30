@@ -1,0 +1,133 @@
+---
+// Bulk enquiry list: set quantities for any models, send the whole list in one WhatsApp message (or email).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { RANGES, inRange, ahOf, imgOf, urlOf, SITE } from '../data/site';
+const idx = Object.fromEntries(RANGES.flatMap((r) => inRange(r).map((p) => [p.model, { ah: ahOf(p), r: r.name }])));
+---
+<Base title="Bulk Enquiry List: Get a Quote for Many Batteries" description="Dealers, shops, institutions and fleets: pick the Kaycee batteries and quantities you need and send the whole list to Kaycee in one WhatsApp message.">
+  <PageHero title="Bulk enquiry list" lead="For dealers, shops, institutions and fleets. Set how many of each battery you need, then send the whole list to Kaycee in one WhatsApp message." crumbs={[['Bulk enquiry']]} eyebrow="Get a quote" />
+  <section class="section tight">
+    <div class="wrap enqgrid">
+      <div class="enqcat">
+        <div class="ftabs enqjump" aria-label="Jump to a range">{RANGES.map((r) => <a href={`#e-${r.slug}`}>{r.name}</a>)}</div>
+        {RANGES.map((r) => (
+          <div class="enqrange" id={`e-${r.slug}`}>
+            <h2>{r.name}</h2>
+            <ul>
+              {inRange(r).sort((a, b) => ahOf(a) - ahOf(b)).map((p) => (
+                <li class="enqrow" data-row={p.model}>
+                  <a class="ei" href={urlOf(p)} tabindex="-1" aria-hidden="true"><img src={imgOf(p, 1, true)} alt="" width="480" height="360" loading="lazy" /></a>
+                  <div class="et"><a href={urlOf(p)}><b>Kaycee {p.model}</b></a><span>{ahOf(p)} Ah · {p.length_mm}×{p.width_mm}×{p.height_mm} mm</span></div>
+                  <div class="qty" role="group" aria-label={`Quantity of Kaycee ${p.model}`}>
+                    <button type="button" data-q="-1" aria-label={`One less ${p.model}`}><Icon name="minus" /></button>
+                    <input type="number" inputmode="numeric" min="0" max="9999" value="0" aria-label={`Quantity of Kaycee ${p.model}`} data-qi />
+                    <button type="button" data-q="1" aria-label={`One more ${p.model}`}><Icon name="plus" /></button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <aside class="enqside" id="send">
+        <div class="enqbox">
+          <h2>Your list</h2>
+          <p class="enqinst"><a href="/institutions/">Buying for an institution or tender? Get the tender pack</a></p>
+          <p class="muted enqempty" data-empty>Nothing added yet. Use + next to a battery.</p>
+          <ul class="enqsum" data-sum></ul>
+          <p class="enqtot" hidden data-tot><span data-tl></span></p>
+          <form class="form enqform" data-enqform novalidate>
+            <div class="two">
+              <label>Your name<input name="name" autocomplete="name" /></label>
+              <label>City / town<input name="city" autocomplete="address-level2" /></label>
+            </div>
+            <label>Shop, company or office <span class="muted">(optional)</span><input name="org" autocomplete="organization" /></label>
+            <label>I am buying for
+              <select name="who">
+                <option value="">Choose one (optional)</option>
+                <option>My shop (dealer / retailer)</option>
+                <option>An institution or company</option>
+                <option>A transport fleet</option>
+                <option>My own use</option>
+              </select>
+            </label>
+            <label>Anything else? <span class="muted">(optional)</span><textarea name="note" rows="2"></textarea></label>
+            <button type="submit" class="btn btn-wa wide" data-send disabled><Icon name="whatsapp" />Send list on WhatsApp</button>
+            <div class="enqalt">
+              <a class="btn btn-line" href="#" data-mail aria-disabled="true"><Icon name="mail" />Email instead</a>
+              <button type="button" class="btn btn-line" data-copy disabled><Icon name="copy" /><span data-ct>Copy list</span></button>
+            </div>
+            <button type="button" class="clr" data-clear hidden>Clear the list</button>
+          </form>
+          <p class="muted enqpriv">Nothing is sent until you press Send. Your list stays on this phone or computer.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <div class="enqbar" hidden data-enqbar><span data-bl></span><a class="btn btn-wa btn-sm" href="#send">Review &amp; send</a></div>
+  <script type="application/json" id="enq-idx" set:html={JSON.stringify({ idx, wa: SITE.whatsapp, email: SITE.email })} />
+</Base>
+<script>
+  import { readEnq, writeEnq, totalQty } from '../lib/enquiry';
+  const { idx, wa, email } = JSON.parse(document.getElementById('enq-idx')!.textContent!);
+  const order = [...document.querySelectorAll<HTMLElement>('[data-row]')].map((r) => r.dataset.row!);
+  const form = document.querySelector<HTMLFormElement>('[data-enqform]')!;
+  const sum = document.querySelector<HTMLElement>('[data-sum]')!;
+  const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement).value || '').trim();
+  const lines = (e: Record<string, number>) => order.filter((m) => e[m]).map((m) => `• Kaycee ${m} (${idx[m].ah} Ah, ${idx[m].r}) × ${e[m]}`);
+  const message = () => {
+    const e = readEnq();
+    const extra = [['Name', val('name')], ['City', val('city')], ['Shop / company', val('org')], ['Buying for', val('who')], ['Note', val('note')]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+    return ['Hi Kaycee, please send me a quote for these batteries:', '', ...lines(e), '', `Total: ${totalQty(e)} batteries`, ...(extra.length ? ['', ...extra] : []), '', '(Sent from the Kaycee website enquiry list)'].join('\n');
+  };
+  const render = () => {
+    const e = readEnq();
+    const n = totalQty(e);
+    document.querySelectorAll<HTMLElement>('[data-row]').forEach((r) => {
+      const q = e[r.dataset.row!] || 0;
+      const i = r.querySelector<HTMLInputElement>('[data-qi]')!;
+      if (document.activeElement !== i) i.value = String(q);
+      r.classList.toggle('on', q > 0);
+    });
+    sum.innerHTML = order.filter((m) => e[m]).map((m) => `<li><span>Kaycee ${m}</span><b>× ${e[m]}</b></li>`).join('');
+    const models = order.filter((m) => e[m]).length;
+    (document.querySelector('[data-empty]') as HTMLElement).hidden = n > 0;
+    const tot = document.querySelector<HTMLElement>('[data-tot]')!;
+    tot.hidden = !n;
+    const bar = document.querySelector<HTMLElement>('[data-enqbar]')!; bar.hidden = !n;
+    bar.querySelector('[data-bl]')!.textContent = `${models} ${models === 1 ? 'model' : 'models'}, ${n} ${n === 1 ? 'battery' : 'batteries'}`;
+    tot.querySelector('[data-tl]')!.textContent = `${models} ${models === 1 ? 'model' : 'models'}, ${n} ${n === 1 ? 'battery' : 'batteries'}`;
+    form.querySelector<HTMLButtonElement>('[data-send]')!.disabled = !n;
+    form.querySelector<HTMLButtonElement>('[data-copy]')!.disabled = !n;
+    form.querySelector<HTMLElement>('[data-clear]')!.hidden = !n;
+    const mail = form.querySelector<HTMLAnchorElement>('[data-mail]')!;
+    mail.setAttribute('aria-disabled', String(!n));
+    mail.href = n ? `mailto:${email}?subject=${encodeURIComponent('Battery quote request (website)')}&body=${encodeURIComponent(message())}` : '#';
+  };
+  const set = (m: string, q: number) => { const e = readEnq(); e[m] = Math.max(0, Math.min(9999, Math.round(q) || 0)); writeEnq(e); };
+  document.querySelectorAll<HTMLElement>('[data-row]').forEach((r) => {
+    const m = r.dataset.row!;
+    const i = r.querySelector<HTMLInputElement>('[data-qi]')!;
+    r.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) => b.addEventListener('click', () => set(m, (readEnq()[m] || 0) + Number(b.dataset.q))));
+    i.addEventListener('input', () => set(m, Number(i.value)));
+    i.addEventListener('blur', render);
+  });
+  form.addEventListener('input', render);
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (!totalQty(readEnq())) return;
+    (window as any).kcTrack?.('enquiry_send', { via: 'whatsapp', items: totalQty(readEnq()) });
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
+  });
+  form.querySelector('[data-mail]')!.addEventListener('click', (ev) => { if (!totalQty(readEnq())) ev.preventDefault(); else (window as any).kcTrack?.('enquiry_send', { via: 'email' }); });
+  form.querySelector('[data-copy]')!.addEventListener('click', async () => {
+    const t = form.querySelector('[data-ct]')!;
+    try { await navigator.clipboard.writeText(message()); t.textContent = 'Copied'; } catch { t.textContent = 'Could not copy'; }
+    setTimeout(() => (t.textContent = 'Copy list'), 2000);
+  });
+  form.querySelector('[data-clear]')!.addEventListener('click', () => writeEnq({}));
+  window.addEventListener('kc-enq', render);
+  render();
+</script>

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { GUIDES, guideUrl } from '../../data/guides';
+import { inuseSrc } from '../../data/site';
+---
+<Base title="Battery Guides: Choosing, Backup and Care" description="Plain-language guides to choosing a car or tractor battery, working out inverter backup, and making a lead-acid battery last longer.">
+  <PageHero title="Battery guides" lead="Plain answers to the questions we hear most: which battery to buy, how long an inverter will run, and how to make a battery last." crumbs={[['Guides']]} eyebrow="Help" />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g2">
+        {GUIDES.map((g) => (
+          <a class="gcard" href={guideUrl(g)}>
+            <img src={inuseSrc(g.photo, 1200)} alt="" width="1200" height="670" loading="lazy" />
+            <div class="body"><div class="meta">{g.mins} min read</div><h3>{g.title}</h3><p>{g.short}</p></div>
+          </a>
+        ))}
+      </div>
+      <div class="band" style="margin-top:40px">
+        <div><h2 style="margin-bottom:8px">Rather just ask?</h2><p class="lead mb0">The <a href="/faq/">FAQ</a> has quick answers, and the Battery Finder shows the right model in two steps.</p></div>
+        <div class="btns"><a class="btn btn-ink" href="/battery-finder/"><Icon name="target" />Battery Finder</a><a class="btn btn-line" href="/faq/">Read the FAQ</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

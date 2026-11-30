@@ -1,0 +1,20 @@
+{
+  "category": "Car / SUV",
+  "series": "DIN",
+  "model": "DIN65",
+  "capacity_ah_c20": 74,
+  "length_mm": 280,
+  "width_mm": 178,
+  "height_mm": 190,
+  "layout": "L",
+  "applications": "Swift, Swift Dezire (D), Ertiga (D), Ritz (D)",
+  "render": "DIN65",
+  "warranty_months": 30,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p4",
+  "render_is_family": false,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 8,
+  "image": "",
+  "capacity_on_label": "65AH@C20"
+}

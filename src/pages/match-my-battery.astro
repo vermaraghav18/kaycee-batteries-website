@@ -1,0 +1,150 @@
+---
+// Match my old battery: by the size code printed on it (JIS like 80D26L, DIN, N, or a Kaycee model) or by measurements.
+// Only standard size codes and Kaycee's own catalogue sizes are used; no other brands' model names.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ToolTabs from '../components/ToolTabs.astro';
+import Icon from '../components/Icon.astro';
+import { products, rangeOf, ahOf, urlOf, imgOf, layoutText, wa, RANGES } from '../data/site';
+const idx = products.map((p) => ({ m: p.model, r: rangeOf(p).name, k: rangeOf(p).slug, l: p.length_mm, w: p.width_mm, h: p.height_mm, lay: layoutText(p.layout), a: ahOf(p), v: p.voltage, u: urlOf(p), i: imgOf(p, 1, true) }));
+---
+<Base title="Match My Old Battery: Find the Same Size Kaycee Battery" description="Type the size code on your old battery (like 80D26L, DIN65 or N150) or its length, width and height, and see the Kaycee battery of the same size." waText="Hi Kaycee, which battery matches my old one? I am sending a photo of its label.">
+  <PageHero title="Match my old battery" lead="Type the size code printed on your old battery, or measure it. We'll show the Kaycee battery of the same size." crumbs={[['Match my old battery']]} eyebrow="Help me choose">
+    <ToolTabs on="match" />
+  </PageHero>
+  <section class="section tight">
+    <div class="wrap mgrid">
+      <div class="mpanel">
+        <div class="seg mseg" role="tablist" aria-label="How to match">
+          <button type="button" role="tab" aria-selected="true" data-mode="code">By size code</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="size">By measurements</button>
+        </div>
+        <form class="mform" data-pane="code" novalidate>
+          <label for="mcode">Size code on your old battery</label>
+          <div class="mrow"><input id="mcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 80D26L, DIN65, N150" data-code /><button class="btn btn-y" type="submit"><Icon name="search" />Match</button></div>
+          <p class="hint">Codes like <button type="button" data-try="38B20L">38B20L</button> <button type="button" data-try="80D26R">80D26R</button> <button type="button" data-try="105D31R">105D31R</button> <button type="button" data-try="DIN65">DIN65</button> <button type="button" data-try="N150">N150</button></p>
+        </form>
+        <form class="mform" data-pane="size" hidden novalidate>
+          <label>What is it for?
+            <select data-use><option value="">Any use</option>{RANGES.map((r) => <option value={r.slug}>{r.name}</option>)}</select>
+          </label>
+          <div class="mdims">
+            <label>Length (mm)<input type="number" inputmode="numeric" min="50" max="800" data-d="l" placeholder="e.g. 258" /></label>
+            <label>Width (mm)<input type="number" inputmode="numeric" min="50" max="400" data-d="w" placeholder="e.g. 172" /></label>
+            <label>Height (mm)<input type="number" inputmode="numeric" min="50" max="500" data-d="h" placeholder="e.g. 225" /></label>
+          </div>
+          <p class="hint">Measure the box, not the terminals. A tape in centimetres? Multiply by 10 (25.8 cm = 258 mm).</p>
+          <button class="btn btn-y" type="submit"><Icon name="search" />Find the same size</button>
+        </form>
+        <div class="mres" aria-live="polite" data-res data-noi18n></div>
+      </div>
+      <aside class="mhelp">
+        <h2>Where is the size code?</h2>
+        <p>Most car and truck batteries carry a standard size code on the label or on top of the case.</p>
+        <dl>
+          <div><dt>80D26L</dt><dd data-bi><b>JIS code</b> (Japanese standard, common in Indian cars). The letter and number in the middle (<b>D26</b>) are the case size: group D, about 26 cm long. The last letter (<b>L</b> or <b>R</b>) tells which side the terminals are on.</dd><template data-hi><b>JIS कोड</b> (जापानी स्टैंडर्ड, भारतीय कारों में आम)। बीच का अक्षर और अंक (<b>D26</b>) केस का साइज़ बताते हैं: ग्रुप D, लगभग 26 सेमी लंबा। आख़िरी अक्षर (<b>L</b> या <b>R</b>) बताता है कि टर्मिनल किस तरफ़ हैं।</template></div>
+          <div><dt>DIN65</dt><dd data-bi><b>DIN size</b>, used by European cars.</dd><template data-hi><b>DIN साइज़</b>, यूरोपीय कारों में इस्तेमाल होता है।</template></div>
+          <div><dt>N150</dt><dd data-bi><b>N size</b>, used by trucks, buses and tractors.</dd><template data-hi><b>N साइज़</b>, ट्रक, बस और ट्रैक्टर में इस्तेमाल होता है।</template></div>
+        </dl>
+        <p class="mb0">No code, or not sure? <a href={wa('Hi Kaycee, which battery matches my old one? I am sending a photo of its label.')} target="_blank" rel="noopener">Send a photo of the label on WhatsApp</a>.</p>
+      </aside>
+    </div>
+  </section>
+  <script type="application/json" id="m-idx" set:html={JSON.stringify(idx)} />
+</Base>
+<script>
+  type P = { m: string; r: string; k: string; l: number; w: number; h: number; lay: string | null; a: number; v: string; u: string; i: string };
+  const ALL: P[] = JSON.parse(document.getElementById('m-idx')!.textContent!);
+  const res = document.querySelector<HTMLElement>('[data-res]')!;
+  // results are written straight in the visitor's language (EN | हिं), not swapped word by word
+  const HI = () => { try { return localStorage.getItem('kc-lang') === 'hi'; } catch { return false; } };
+  const t = (en: string, hi: string) => (HI() ? hi : en);
+  const RHI: Record<string, string> = { 'Car & SUV': 'कार और SUV', 'Truck, Bus & Tractor': 'ट्रक, बस और ट्रैक्टर', 'Inverter & Tubular': 'इन्वर्टर और ट्यूबलर', 'E-Rickshaw': 'ई-रिक्शा', 'Golf Cart': 'गोल्फ कार्ट' };
+  const LHI: Record<string, string> = { 'Left': 'बायाँ', 'Right': 'दायाँ', 'Left or right': 'बायाँ या दायाँ' };
+  const rn = (r: string) => t(r, RHI[r] ?? r);
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const JIS = /^(\d{2,3})([A-H])(\d{2})(L|R)?S?$/;
+  const card = (p: P, note = '', tag = '') => `<a class="mcard" href="${p.u}"><span class="pi"><img src="${p.i}" alt="" width="480" height="360" /></span><span class="tx">${tag ? `<em class="mtag">${tag}</em>` : ''}<b>Kaycee ${esc(p.m)}</b><small>${esc(rn(p.r))} · ${p.a} Ah · ${p.v}</small><small>${p.l} × ${p.w} × ${p.h} mm${p.lay ? ` · ${t('Terminals', 'टर्मिनल')}: ${esc(t(p.lay, LHI[p.lay] ?? p.lay))}` : ''}</small>${note ? `<span class="mnote">${note}</span>` : ''}</span><span class="go">${t('View', 'देखें')} →</span></a>`;
+  const waLink = (s: string) => `https://wa.me/919779160647?text=${encodeURIComponent(s)}`;
+  const tail = (q: string) => `<p class="mfoot">${t('Before you buy, check that the size and terminal side match your old battery. Not sure?', 'ख़रीदने से पहले देख लें कि साइज़ और टर्मिनल की दिशा पुरानी बैटरी से मेल खाती है। पक्का नहीं?')} <a href="${waLink(`Hi Kaycee, my old battery is ${q}. Which Kaycee battery matches?`)}" target="_blank" rel="noopener">${t('Ask us on WhatsApp', 'व्हाट्सऐप पर पूछें')}</a>.</p>`;
+  const track = (mode: string, q: string, n: number) => (window as any).kcTrack?.('battery_match', { mode, query: q, results: n });
+  const goSize = () => `<button type="button" data-goto="size">${t('By measurements', 'नाप से')}</button>`;
+
+  const byCode = (raw: string) => {
+    const q = raw.toUpperCase().replace(/[\s\-_.]/g, '');
+    if (!q) { res.innerHTML = ''; return; }
+    let html = ''; let n = 0;
+    const base = q.replace(/(L|R)S?$/, '');
+    const exact = ALL.find((p) => p.m === q || p.m === base);
+    const j = q.match(JIS);
+    if (j) {
+      const [, , grp, len, side] = j;
+      const sideTxt = side ? t(`, terminals on the <b>${side === 'L' ? 'left' : 'right'}</b>`, `, टर्मिनल <b>${side === 'L' ? 'बाईं' : 'दाईं'}</b> तरफ़`) : '';
+      const same = ALL.filter((p) => { const x = p.m.match(JIS); return x && x[2] === grp && x[3] === len; });
+      html += `<p class="mexp">${t(`<b>${esc(q)}</b> is a JIS size code: case group <b>${grp}</b>, about <b>${+len} cm</b> long${sideTxt}.`, `<b>${esc(q)}</b> एक JIS साइज़ कोड है: केस ग्रुप <b>${grp}</b>, लगभग <b>${+len} सेमी</b> लंबा${sideTxt}।`)}</p>`;
+      if (same.length) {
+        n = same.length;
+        html += `<h3>${t(`Kaycee batteries in the same ${grp}${len} size`, `उसी ${grp}${len} साइज़ की Kaycee बैटरियाँ`)}</h3>` + same.map((p) => {
+          let note = '';
+          if (side && p.lay && p.lay !== 'Left or right' && p.lay[0] !== side) note = t(`Your code ends in ${side}; this model's terminal layout is ${p.lay.toLowerCase()}. Check that your cables reach, or ask us.`, `आपका कोड ${side} पर ख़त्म होता है; इस मॉडल का टर्मिनल लेआउट ${LHI[p.lay] ?? p.lay} है। देख लें कि केबल पहुँचते हैं, या हमसे पूछें।`);
+          return card(p, note, p.m === base ? t('Exact match', 'बिल्कुल वही') : t('Same case size', 'वही केस साइज़'));
+        }).join('');
+      } else {
+        html += `<div class="mnone">${t(`Kaycee doesn't make the <b>${grp}${len}</b> case size. Measure your battery and use ${goSize()} to find the closest Kaycee size.`, `Kaycee <b>${grp}${len}</b> केस साइज़ नहीं बनाती। अपनी बैटरी नापें और सबसे क़रीबी Kaycee साइज़ के लिए ${goSize()} इस्तेमाल करें।`)}</div>`;
+      }
+    } else if (exact) {
+      n = 1; html += `<h3>${t('Exact match', 'बिल्कुल वही')}</h3>` + card(exact, '', t('Exact match', 'बिल्कुल वही'));
+    } else {
+      const d = q.match(/^DIN?(\d{2,3})/); const nn = q.match(/^N(\d{2,3})/);
+      const fam = d ? ALL.filter((p) => /^DIN/.test(p.m)) : nn ? ALL.filter((p) => /^N\d/.test(p.m)) : [];
+      if (fam.length) {
+        const num = +(d || nn)![1];
+        const near = fam.map((p) => ({ p, d: Math.abs(+p.m.replace(/\D/g, '') - num) })).sort((a, b) => a.d - b.d).slice(0, 3).map((x) => x.p);
+        n = near.length;
+        const fn = d ? 'DIN' : 'N';
+        html += `<p class="mexp">${t(`Kaycee doesn't make <b>${esc(q)}</b> under that name. These are the nearest ${fn} sizes we make. Compare the measurements with your old battery before you buy.`, `Kaycee <b>${esc(q)}</b> नाम से बैटरी नहीं बनाती। ये हमारे सबसे क़रीबी ${fn} साइज़ हैं। ख़रीदने से पहले पुरानी बैटरी से नाप मिला लें।`)}</p>` + near.map((p) => card(p, '', t('Nearest size', 'सबसे क़रीबी साइज़'))).join('');
+      } else {
+        html += `<div class="mnone">${t(`We couldn't read <b>${esc(q)}</b> as a size code. Try the code exactly as printed (like 80D26L), or use ${goSize()}.`, `<b>${esc(q)}</b> साइज़ कोड की तरह नहीं पढ़ा जा सका। कोड वैसे ही लिखें जैसे छपा है (जैसे 80D26L), या ${goSize()} इस्तेमाल करें।`)}</div>`;
+      }
+    }
+    res.innerHTML = html + tail(q);
+    track('code', q, n);
+  };
+
+  const bySize = (L: number, W: number, H: number, use: string) => {
+    const pool = ALL.filter((p) => !use || p.k === use);
+    const scored = pool.map((p) => { const dl = p.l - L, dw = p.w - W, dh = p.h - H; return { p, dl, dw, dh, m: Math.max(Math.abs(dl), Math.abs(dw), Math.abs(dh)), s: Math.abs(dl) + Math.abs(dw) + Math.abs(dh) }; }).sort((a, b) => a.s - b.s);
+    const W_ = { length: 'लंबाई', width: 'चौड़ाई', height: 'ऊँचाई' } as Record<string, string>;
+    const diff = (v: number, what: string) => (Math.abs(v) <= 2 ? '' : t(`${Math.abs(v)} mm ${v > 0 ? 'bigger' : 'smaller'} in ${what}`, `${W_[what]} में ${Math.abs(v)} mm ${v > 0 ? 'ज़्यादा' : 'कम'}`));
+    const note = (x: typeof scored[0]) => [diff(x.dl, 'length'), diff(x.dw, 'width'), diff(x.dh, 'height')].filter(Boolean).join(', ') || t('Same size', 'वही साइज़');
+    const close = scored.filter((x) => x.m <= 15);
+    let html = `<p class="mexp">${t('Your battery', 'आपकी बैटरी')}: <b>${L} × ${W} × ${H} mm</b>${use && pool[0] ? ` · ${esc(rn(pool[0].r))}` : ''}</p>`;
+    if (close.length) {
+      html += `<h3>${t('Kaycee batteries of the same size', 'उसी साइज़ की Kaycee बैटरियाँ')}</h3>` + close.slice(0, 6).map((x) => card(x.p, note(x), x.m <= 5 ? t('Same size', 'वही साइज़') : t('Close size', 'क़रीबी साइज़'))).join('');
+    } else {
+      html += `<div class="mnone">${t('No Kaycee battery is within 15 mm of this size. The nearest sizes are below; check they fit the battery tray before you buy.', 'कोई Kaycee बैटरी इस साइज़ से 15 mm के अंदर नहीं है। सबसे क़रीबी साइज़ नीचे हैं; ख़रीदने से पहले देख लें कि ये बैटरी की जगह में फ़िट होंगी।')}</div>` + scored.slice(0, 3).map((x) => card(x.p, note(x), t('Nearest size', 'सबसे क़रीबी साइज़'))).join('');
+    }
+    res.innerHTML = html + tail(`${L} x ${W} x ${H} mm`);
+    track('size', `${L}x${W}x${H}`, close.length);
+  };
+
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+  const setMode = (m: string) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+    document.querySelectorAll<HTMLElement>('[data-pane]').forEach((p) => (p.hidden = p.dataset.pane !== m));
+    res.innerHTML = '';
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode!)));
+  res.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('[data-goto]') as HTMLElement | null; if (b) { setMode(b.dataset.goto!); document.querySelector<HTMLInputElement>('[data-d="l"]')?.focus(); } });
+  const code = document.querySelector<HTMLInputElement>('[data-code]')!;
+  document.querySelector<HTMLFormElement>('[data-pane="code"]')!.addEventListener('submit', (e) => { e.preventDefault(); byCode(code.value); });
+  document.querySelectorAll<HTMLButtonElement>('[data-try]').forEach((b) => b.addEventListener('click', () => { code.value = b.dataset.try!; byCode(code.value); }));
+  document.querySelector<HTMLFormElement>('[data-pane="size"]')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (k: string) => Number(document.querySelector<HTMLInputElement>(`[data-d="${k}"]`)!.value);
+    const [L, W, H] = [v('l'), v('w'), v('h')];
+    if (!(L > 50 && W > 50 && H > 50)) { res.innerHTML = `<div class="mnone">${t('Please enter the length, width and height in millimetres.', 'कृपया लंबाई, चौड़ाई और ऊँचाई मिलीमीटर में लिखें।')}</div>`; return; }
+    bySize(L, W, H, document.querySelector<HTMLSelectElement>('[data-use]')!.value);
+  });
+  const sp = new URLSearchParams(location.search).get('code'); if (sp) { code.value = sp; byCode(sp); }
+</script>

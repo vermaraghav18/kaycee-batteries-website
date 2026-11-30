@@ -1,0 +1,19 @@
+{
+  "category": "Truck, Bus & Tractor",
+  "series": "Commercial",
+  "model": "N180",
+  "capacity_ah_c20": 180,
+  "length_mm": 520,
+  "width_mm": 275,
+  "height_mm": 242,
+  "layout": "R",
+  "applications": "Tata-LPT 1515/1312/1613/1615/2515, Ashok Leyland Trucks, Eicher-20.16, Generators, Fork Lifters, Earth Movers, Cranes, Swaraj Fire Tender Generators Earth Movers, Cranes, DG Sets, Dumpers Ashok Leyland Passanger 12 MT Retarder Bus",
+  "render": "N180",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p5",
+  "render_is_family": false,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 15,
+  "image": ""
+}

@@ -1,0 +1,21 @@
+{
+  "category": "Golf Cart",
+  "series": "Golf Car",
+  "model": "GC240",
+  "capacity_ah_c20": 240,
+  "length_mm": 261,
+  "width_mm": 180,
+  "height_mm": 276,
+  "layout": null,
+  "applications": "Golf carts",
+  "render": "GC6V",
+  "warranty_months": null,
+  "voltage": "6V",
+  "source": "Catalogue-KC-19-08-2026 p7",
+  "bci_group": "GC 2",
+  "capacity_ah_c5": 185,
+  "render_is_family": false,
+  "full_charge_sg": "1.265 ± 0.005",
+  "order": 25,
+  "image": ""
+}

@@ -1,0 +1,63 @@
+---
+// One A4 spec sheet for a model. Used by /print/spec/<model>/ and /print/spec/all/;
+// tools/make-spec-pdfs.mjs turns those pages into public/docs/spec/*.pdf. Facts only from content/*.json.
+import { type Product, rangeOf, ahOf, imgOf, vehiclesOf, layoutText, SITE, CERTS } from '../data/site';
+interface Props { p: Product; made: string; }
+const { p, made } = Astro.props;
+const r = rangeOf(p);
+const ah = ahOf(p);
+const isVehicle = r.slug === 'car' || r.slug === 'truck-tractor';
+const v = vehiclesOf(p);
+const kind = r.slug === 'golf-cart' ? `${p.voltage} deep-cycle golf cart battery` : r.slug === 'e-rickshaw' ? 'E-rickshaw tubular battery' : r.slug === 'inverter' ? (p.height_mm > p.width_mm * 1.5 ? 'Tall tubular inverter battery' : 'Tubular inverter battery') : r.slug === 'car' ? `${p.series} car & SUV battery` : 'Truck, bus & tractor battery';
+const rows: [string, string][] = [
+  ['Model', p.model],
+  ['Range', `${r.name} · ${p.series} series`],
+  ['Capacity (20-hour rate)', `${ah} Ah`],
+  ...(p.capacity_ah_c5 ? [['Capacity (5-hour rate)', `${p.capacity_ah_c5} Ah`] as [string, string]] : []),
+  ['Voltage', p.voltage],
+  ['Length × width × height', `${p.length_mm} × ${p.width_mm} × ${p.height_mm} mm (approx.)`],
+  ...(layoutText(p.layout) ? [['Terminal layout', layoutText(p.layout)!] as [string, string]] : []),
+  ...(p.bci_group && p.bci_group !== 'N/A' ? [['BCI group size', p.bci_group] as [string, string]] : []),
+  ['Full-charge specific gravity', p.full_charge_sg],
+  ['Warranty', p.warranty_months ? `${p.warranty_months} months* (conditions apply, as on the battery label)` : 'Ask Kaycee or your dealer'],
+];
+const pg = (p.source.match(/p(\d+)/) || [])[1];
+---
+<article class="sheet">
+  <header class="sh-top">
+    <img src="/img/brand/kaycee-logo.webp" alt="Kaycee Batteries" class="logo" />
+    <div class="sh-tt"><b>Product specification sheet</b><span>{SITE.company} · since {SITE.since}</span></div>
+  </header>
+  <div class="sh-title">
+    <div><div class="eb">{r.name}</div><h1>Kaycee {p.model}</h1><p>{kind}</p></div>
+    <div class="keys">
+      <div><b>{ah}<small> Ah</small></b><span>20-hour rate</span></div>
+      <div><b>{p.voltage}</b><span>voltage</span></div>
+      {p.warranty_months ? <div class="w"><b>{p.warranty_months}<small> mo*</small></b><span>warranty</span></div> : p.capacity_ah_c5 ? <div><b>{p.capacity_ah_c5}<small> Ah</small></b><span>5-hour rate</span></div> : null}
+    </div>
+  </div>
+  <div class="sh-main">
+    <figure class="pic"><img src={imgOf(p, 1, true)} alt={`Kaycee ${p.model}`} />{p.render_is_family && <figcaption>Picture shows the {p.render.toUpperCase()} from the same family; same look, size as listed.</figcaption>}</figure>
+    <table class="spec"><tbody>{rows.map(([k, val]) => <tr><th>{k}</th><td>{val}</td></tr>)}</tbody></table>
+  </div>
+  <div class="sh-cols">
+    <section>
+      <h2>Features</h2>
+      <ul class="tk">{r.features.map((f) => <li>{f}</li>)}</ul>
+    </section>
+    <section>
+      <h2>{isVehicle ? `Vehicles it fits (${v.length})` : 'Uses'}</h2>
+      {isVehicle ? <p class={`apps${v.length > 30 ? ' sm' : ''}`}>{v.join(' · ')}</p> : <p class="apps">{p.applications}.</p>}
+      {isVehicle && <p class="fine">From the Kaycee catalogue. (P) petrol, (D) diesel.</p>}
+    </section>
+  </div>
+  <section class="sh-q">
+    <h2>Made in our own certified plant, Jalandhar</h2>
+    <div class="certs">{CERTS.map((c: any) => <div><b>{c.t}</b><span>{c.sub}</span><span>{c.rows.slice(0, 2).map((x: any) => x.value).join(' · ')}</span></div>)}</div>
+  </section>
+  <footer class="sh-foot">
+    <div><b>{SITE.company}</b><br />{SITE.address}</div>
+    <div>Toll-free <b>{SITE.tollFree}</b><br />WhatsApp <b>{SITE.mobile}</b> · {SITE.email}</div>
+    <p class="fine">Specifications from the Kaycee catalogue (19 Aug 2026){pg ? `, page ${pg}` : ''}. Dimensions are approximate; please confirm with Kaycee before ordering. Sheet made {made}.</p>
+  </footer>
+</article>

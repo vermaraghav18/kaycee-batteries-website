@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Icon from './Icon.astro';
+import { GUIDES, guideUrl } from '../data/guides';
+import { SITE, wa, inuseSrc } from '../data/site';
+interface Props { slug: string; }
+const g = GUIDES.find((x) => x.slug === Astro.props.slug)!;
+const others = GUIDES.filter((x) => x.slug !== g.slug);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc,
+  image: new URL(inuseSrc(g.photo, 1200), Astro.site).toString(),
+  publisher: { '@type': 'Organization', name: 'Kaycee Batteries', logo: { '@type': 'ImageObject', url: new URL('/img/brand/kaycee-logo.webp', Astro.site).toString() } },
+  mainEntityOfPage: new URL(guideUrl(g), Astro.site).toString(),
+};
+---
+<Base title={g.title} description={g.desc} image={inuseSrc(g.photo, 1200)} jsonld={[ld]} waText={`Hi Kaycee, I read "${g.title}" and have a question.`}>
+  <PageHero title={g.title} lead={g.desc} crumbs={[['Guides', '/guides/'], [g.title]]} eyebrow={`Guide · ${g.mins} min read`} photo={g.photo} />
+  <section class="section tight">
+    <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start" data-gwrap>
+      <article class="prose"><slot /></article>
+      <aside class="sticky stack">
+        <div class="result">
+          <h3 style="font-size:1.05rem">Still not sure?</h3>
+          <p class="sub" style="font-size:14px">Send us your vehicle or inverter details and we'll tell you the right Kaycee battery.</p>
+          <a class="btn btn-wa" style="width:100%" href={wa(`Hi Kaycee, I read "${g.title}" and need help choosing a battery.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />Ask on WhatsApp</a>
+          <a class="btn btn-ghost" style="width:100%;margin-top:8px" href={SITE.tollFreeHref}><Icon name="phone" />Call {SITE.tollFree}</a>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:1rem">Tools</h3>
+          <p class="mb0" style="font-size:15px;display:grid;gap:8px">
+            <a href="/battery-finder/">Battery Finder</a>
+            <a href="/backup-calculator/">Inverter backup calculator</a>
+            <a href="/compare/">Compare batteries</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section tight white">
+    <div class="wrap">
+      <h2 style="font-size:1.4rem">More guides</h2>
+      <div class="grid g3">
+        {others.map((o) => (
+          <a class="gcard" href={guideUrl(o)}>
+            <img src={inuseSrc(o.photo, 640)} alt="" width="640" height="357" loading="lazy" />
+            <div class="body"><div class="meta">{o.mins} min read</div><h3>{o.title}</h3><p>{o.short}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  @media (max-width: 900px) { [data-gwrap] { grid-template-columns: 1fr !important; } [data-gwrap] aside { position: static; } }
+</style>

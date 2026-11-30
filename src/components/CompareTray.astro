@@ -1,0 +1,50 @@
+---
+// Floating "Compare (n)" tray. Product cards carry <input data-cmp="MODEL">, product pages a
+// <button data-cmp-btn="MODEL">. The pick (max 3) is a per-visitor convenience in localStorage.
+import Icon from './Icon.astro';
+---
+<div class="tray" hidden data-tray role="region" aria-label="Batteries picked to compare">
+  <span class="lbl" data-lbl></span>
+  <a class="btn btn-y btn-sm" href="/compare/" data-go><Icon name="compare" />Compare</a>
+  <button type="button" class="clr" data-clr>Clear</button>
+</div>
+<script>
+  const KEY = 'kc-compare';
+  const MAX = 3;
+  const read = (): string[] => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.slice(0, MAX) : []; } catch { return []; } };
+  const write = (v: string[]) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
+  let picked = read();
+  const tray = document.querySelector<HTMLElement>('[data-tray]')!;
+  const onComparePage = location.pathname.startsWith('/compare');
+  const render = () => {
+    document.querySelectorAll<HTMLInputElement>('input[data-cmp]').forEach((i) => {
+      i.checked = picked.includes(i.dataset.cmp!);
+      i.disabled = !i.checked && picked.length >= MAX;
+      i.closest('label')?.setAttribute('title', i.disabled ? 'You can compare up to 3 batteries' : '');
+    });
+    document.querySelectorAll<HTMLButtonElement>('button[data-cmp-btn]').forEach((b) => {
+      const on = picked.includes(b.dataset.cmpBtn!);
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('[data-t]')!.textContent = on ? 'Added to compare' : picked.length >= MAX ? 'Compare is full (3)' : 'Add to compare';
+      b.disabled = !on && picked.length >= MAX;
+    });
+    tray.hidden = onComparePage || picked.length === 0;
+    tray.querySelector('[data-lbl]')!.textContent = picked.length === 1 ? `${picked[0]} picked. Add 1 or 2 more` : `Compare ${picked.join(', ')}`;
+    tray.querySelector<HTMLAnchorElement>('[data-go]')!.href = `/compare/?m=${encodeURIComponent(picked.join(','))}`;
+  };
+  const toggle = (m: string, on: boolean) => {
+    picked = picked.filter((x) => x !== m);
+    if (on && picked.length < MAX) picked.push(m);
+    write(picked); render();
+  };
+  document.addEventListener('change', (e) => {
+    const i = e.target as HTMLInputElement;
+    if (i.matches?.('input[data-cmp]')) toggle(i.dataset.cmp!, i.checked);
+  });
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest?.('button[data-cmp-btn]') as HTMLButtonElement | null;
+    if (b) toggle(b.dataset.cmpBtn!, b.getAttribute('aria-pressed') !== 'true');
+  });
+  tray.querySelector('[data-clr]')!.addEventListener('click', () => { picked = []; write(picked); render(); });
+  render();
+</script>

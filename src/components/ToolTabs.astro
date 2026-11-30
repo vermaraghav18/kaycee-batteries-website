@@ -1,0 +1,15 @@
+---
+// v2: the "help me choose" tools share one tab row under the page head.
+import Icon from './Icon.astro';
+interface Props { on: 'finder' | 'calc' | 'match' | 'health'; }
+const { on } = Astro.props;
+const T: [string, string, string, string][] = [
+  ['finder', '/battery-finder/', 'bolt', 'Battery Finder'],
+  ['match', '/match-my-battery/', 'search', 'Match my old battery'],
+  ['calc', '/backup-calculator/', 'calc', 'Backup Calculator'],
+  ['health', '/battery-health-check/', 'pulse', 'Battery health check'],
+];
+---
+<nav class="ftabs" aria-label="Help me choose tools">
+  {T.map(([k, u, ic, t]) => <a href={u} aria-current={on === k ? 'page' : undefined}><Icon name={ic} />{t}</a>)}
+</nav>

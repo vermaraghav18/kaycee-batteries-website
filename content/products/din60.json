@@ -1,0 +1,19 @@
+{
+  "category": "Car / SUV",
+  "series": "DIN",
+  "model": "DIN60",
+  "capacity_ah_c20": 60,
+  "length_mm": 245,
+  "width_mm": 175,
+  "height_mm": 190,
+  "layout": "L",
+  "applications": "Fiat- Uno (D), Palio (P/D), Siena (D), Petra (D), Chevrolet Opel- Vectra (P), Hyundai Jetta (D), Accent (D), Skoda-Octavia (P), Rapid (D), Volks-wogen Polo Vento (D), Nissan Sunny (D), Renault Duster (D), Pulse (D), Scala (D)",
+  "render": "DIN75",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p4",
+  "render_is_family": true,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 7,
+  "image": ""
+}

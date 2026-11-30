@@ -1,0 +1,56 @@
+---
+// Website editor login. After login the owner edits the real pages (public/admin/editor.js).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Base title="Website editor" description="Log in to change the Kaycee website.">
+  <section class="section adm">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="eyebrow">For the Kaycee team</div>
+        <h1>Change your website yourself</h1>
+        <p class="lead">No forms, no code. You edit the real website: click the text, type, publish.</p>
+        <ol class="admsteps">
+          <li><b>1</b><div><strong>Open any page</strong>Go to the page you want to change, the same way a customer would.</div></li>
+          <li><b>2</b><div><strong>Click and type</strong>Click any text and type the new words. Click a photo to change it. Battery facts and phone numbers open a simple form.</div></li>
+          <li><b>3</b><div><strong>Press Publish</strong>Only you see your changes until you publish. The website updates in about 2 minutes.</div></li>
+        </ol>
+      </div>
+      <div class="formcard" data-noi18n>
+        <div data-in hidden>
+          <h2 style="font-size:1.5rem">You are logged in</h2>
+          <p class="muted">Open the website and start editing.</p>
+          <div class="btns"><a class="btn btn-y" href="/" data-start><Icon name="arrow" />Start editing</a><button type="button" class="btn btn-line" data-out>Log out</button></div>
+        </div>
+        <form class="form" data-login>
+          <h2 style="font-size:1.5rem;margin:0">Log in</h2>
+          <label><span>Password</span><input type="password" name="password" autocomplete="current-password" required /></label>
+          <p class="hint" data-err role="alert" style="color:var(--red);margin:0" hidden></p>
+          <button class="btn btn-y" type="submit"><Icon name="arrow" />Log in and start editing</button>
+          <p class="hint mb0">Forgot the password? Ask Growvia.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var API = '/.netlify/functions/admin';
+      var back = new URLSearchParams(location.search).get('back');
+      var go = back && back.charAt(0) === '/' && back.charAt(1) !== '/' ? back : '/';
+      var f = document.querySelector('[data-login]'), inBox = document.querySelector('[data-in]'), err = document.querySelector('[data-err]');
+      document.querySelector('[data-start]').href = go;
+      var start = function () { try { localStorage.setItem('kc-admin', '1'); localStorage.setItem('kc-lang', 'en'); } catch (e) {} };
+      fetch(API + '?action=me', { cache: 'no-store' }).then(function (r) { if (r.ok) { f.hidden = true; inBox.hidden = false; start(); } }).catch(function () {});
+      document.querySelector('[data-start]').addEventListener('click', start);
+      document.querySelector('[data-out]').addEventListener('click', function () { fetch(API + '?action=logout', { method: 'POST' }).then(function () { try { localStorage.removeItem('kc-admin'); } catch (e) {} location.reload(); }); });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); err.hidden = true;
+        var b = f.querySelector('button'); b.disabled = true;
+        fetch(API + '?action=login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: f.password.value }) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) { if (x.ok) { start(); location.href = go; } else { err.textContent = x.j.error || 'Could not log in'; err.hidden = false; b.disabled = false; } })
+          .catch(function () { err.textContent = 'No internet connection?'; err.hidden = false; b.disabled = false; });
+      });
+    })();
+  </script>
+</Base>

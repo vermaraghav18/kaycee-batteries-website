@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Preview build. At launch: "Allow: /" and add Sitemap: https://<domain>/sitemap-index.xml

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import VehicleSearch from '../../components/VehicleSearch.astro';
+import DealerBand from '../../components/DealerBand.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { RANGES, inRange, ahOf, ahRange, products } from '../../data/site';
+---
+<Base title="All Kaycee Batteries: Car, Tractor, Inverter, E-Rickshaw, Golf Cart" description={`All ${products.length} Kaycee battery models in one place: car & SUV, truck, bus & tractor, inverter tubular, e-rickshaw and golf cart, with capacity and size.`}>
+  <PageHero title="All Kaycee batteries" lead={`${products.length} models in ${RANGES.length} ranges. Pick a range, or type your vehicle to see what fits.`} crumbs={[['Batteries']]} eyebrow="Our range">
+    <div style="max-width:560px;margin-top:22px" class="dark"><VehicleSearch label="Search by vehicle" /></div>
+  </PageHero>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="cats">
+        {RANGES.map((r) => (
+          <a class="cat" href={`#r-${r.slug}`}>
+            <span class="cnt">{inRange(r).length} models</span>
+            <div class="ar"><img src={`/img/cut/${r.render}-1-sm.webp`} alt={`Kaycee ${r.name} battery`} width="480" height="360" loading="lazy" /></div>
+            <div class="tx"><h3>{r.name}</h3><p>{ahRange(r)} · {r.short}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  {RANGES.map((r, i) => (
+    <section class={`section tight${i % 2 ? '' : ' white'}`} id={`r-${r.slug}`} style="scroll-margin-top:70px">
+      <div class="wrap">
+        <div class="head">
+          <div><div class="eyebrow">{inRange(r).length} models · {ahRange(r)}</div><h2>{r.name}</h2><p class="muted mb0">{r.short}</p></div>
+          <a class="btn btn-line" href={`/batteries/${r.slug}/`}>Open {r.name} →</a>
+        </div>
+        <div class="hscroll">{inRange(r).sort((a, b) => ahOf(a) - ahOf(b)).map((p) => <ProductCard p={p} />)}</div>
+      </div>
+    </section>
+  ))}
+  <DealerBand />
+</Base>

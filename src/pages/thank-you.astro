@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, wa } from '../data/site';
+---
+<Base title="Thank you" description="Your message has reached Kaycee Batteries.">
+  <section class="section">
+    <div class="wrap center" style="max-width:640px">
+      <div style="width:72px;height:72px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;margin:0 auto 20px"><span style="width:36px;height:36px;display:grid"><Icon name="check" /></span></div>
+      <h1 style="font-size:2.2rem">Thank you, we've got it</h1>
+      <p class="lead" style="margin:0 auto 24px">Our team will call or WhatsApp you soon. For anything urgent, call us free on {SITE.tollFree}.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn btn-wa" href={wa('Hi Kaycee, I just sent a form on your website.')} target="_blank" rel="noopener"><Icon name="whatsapp" />Chat with us now</a>
+        <a class="btn btn-line" href="/">Back to home</a>
+      </div>
+    </div>
+  </section>
+</Base>

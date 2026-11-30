@@ -1,0 +1,235 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ToolTabs from '../components/ToolTabs.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import { RANGES, products, inRange, ahOf, urlOf, vehiclesOf, wa, inuseSrc, ahRange } from '../data/site';
+
+// Every answer comes from the catalogue: application lists for vehicles, Ah for inverters, voltage for golf carts.
+const vehicle = products.filter((p) => /Car|Truck/.test(p.category)).map((p) => ({ m: p.model, c: p.category, v: vehiclesOf(p) }));
+const tubular = inRange(RANGES[2]).map((p) => ({ m: p.model, ah: ahOf(p), u: urlOf(p) })).sort((a, b) => a.ah - b.ah);
+const allText = (cat: string) => vehicle.filter((x) => x.c === cat).flatMap((x) => x.v).join(' | ').toLowerCase();
+// Example chips: only names that really appear in the catalogue lists.
+const chipsFor = (cat: string, names: string[]) => names.filter((n) => allText(cat).includes(n.toLowerCase()));
+const carChips = chipsFor('Car / SUV', ['Alto', 'Swift', 'Wagon-r', 'Ertiga', 'i10', 'Verna', 'Honda city', 'Innova', 'Scorpio', 'Bolero', 'Xylo', 'Duster', 'Polo', 'Ecosport', 'Fortuner']);
+const truckChips = chipsFor('Truck, Bus & Tractor', ['Swaraj', 'Mahindra', 'Sonalika', 'John Deere', 'New Holland', 'Escort', 'Eicher', 'Tata', 'Ashok Leyland', 'JCB', 'Generators']);
+const uses = [
+  { k: 'car', range: RANGES[0], label: 'Car, SUV or MUV', photo: 'car' as const },
+  { k: 'truck-tractor', range: RANGES[1], label: 'Tractor, truck, bus or genset', photo: 'tractor' as const },
+  { k: 'inverter', range: RANGES[2], label: 'Home or office inverter', photo: 'inverter' as const },
+  { k: 'e-rickshaw', range: RANGES[3], label: 'E-rickshaw', photo: 'erick' as const },
+  { k: 'golf-cart', range: RANGES[4], label: 'Golf cart', photo: 'golf' as const },
+];
+const presets = [
+  { k: 'basic', t: 'Basics', d: '4 LED bulbs, 2 fans, Wi-Fi', w: 4 * 10 + 2 * 75 + 10 },
+  { k: 'tv', t: 'Basics + TV', d: '6 LED bulbs, 3 fans, TV, Wi-Fi', w: 6 * 10 + 3 * 75 + 60 + 10 },
+  { k: 'fridge', t: 'Basics + TV + fridge', d: '6 LED bulbs, 3 fans, TV, Wi-Fi, fridge', w: 6 * 10 + 3 * 75 + 60 + 10 + 150 },
+  { k: 'big', t: 'Whole house', d: '8 LED bulbs, 4 fans, TV, Wi-Fi, fridge, cooler', w: 8 * 10 + 4 * 75 + 60 + 10 + 150 + 200 },
+];
+const sorted = [...products].sort((a, b) => a.category.localeCompare(b.category) || ahOf(a) - ahOf(b));
+---
+<Base
+  title="Battery Finder: Which Kaycee Battery Do I Need?"
+  description="Find the right Kaycee battery in two steps: pick your vehicle or inverter, and see the models that fit, straight from the Kaycee catalogue."
+  image={inuseSrc('tractor', 1200)}
+  waText="Hi Kaycee, please help me choose the right battery."
+>
+  <PageHero title="Battery Finder" lead="Two quick questions and you'll see the Kaycee batteries that fit, straight from our catalogue. Then get the price from us on WhatsApp." crumbs={[['Battery Finder']]} eyebrow="Help me choose">
+    <ToolTabs on="finder" />
+  </PageHero>
+
+  <section class="section tight">
+    <div class="wrap" data-finder>
+      <div class="fstep" data-step="1">
+        <div class="stepno">Step 1 of 2</div>
+        <h2>What is the battery for?</h2>
+        <div class="uses-grid" role="group" aria-label="What is the battery for?">
+          {uses.map((u) => (
+            <button type="button" class="use" data-use={u.k} aria-pressed="false">
+              <img src={inuseSrc(u.photo, 640)} alt="" width="640" height="357" loading="lazy" />
+              <span><b>{u.label}</b><small>{inRange(u.range).length} models · {ahRange(u.range)}</small></span>
+            </button>
+          ))}
+          <a class="use ask" href={wa('Hi Kaycee, I need a battery for: ')} target="_blank" rel="noopener">
+            <span><Icon name="whatsapp" /><b>Something else?</b><small>Tell us what it's for on WhatsApp and we'll suggest a battery.</small></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Step 2: vehicles -->
+      <div class="fstep panel" data-step="vehicle" hidden>
+        <div class="stepno">Step 2 of 2</div>
+        <h2 data-vtitle>Which vehicle is it?</h2>
+        <p class="why">Type the model name. We search the fitment list printed in the Kaycee catalogue.</p>
+        <label for="fq" class="sr">Vehicle name</label>
+        <input id="fq" type="search" autocomplete="off" enterkeyhint="search" placeholder="e.g. Swift, Scorpio, Swaraj" data-q />
+        <div class="chipset" style="margin-top:12px" data-chips="car">{carChips.map((c) => <button type="button" data-chip={c}>{c}</button>)}</div>
+        <div class="chipset" style="margin-top:12px" data-chips="truck-tractor" hidden>{truckChips.map((c) => <button type="button" data-chip={c}>{c}</button>)}</div>
+        <p class="why" style="margin-top:12px">(P) = petrol, (D) = diesel. Pick the battery listed for your engine.</p>
+      </div>
+
+      <!-- Step 2: inverter -->
+      <div class="fstep panel" data-step="inverter" hidden>
+        <div class="stepno">Step 2 of 2</div>
+        <h2>What do you run in a power cut?</h2>
+        <div class="chipset" data-load role="group" aria-label="Load">
+          {presets.map((p, i) => <button type="button" data-w={p.w} aria-pressed={i === 1 ? 'true' : 'false'} title={p.d}>{p.t} <span class="muted" style="font-weight:500">≈{p.w} W</span></button>)}
+        </div>
+        <p class="why" data-loaddesc>{presets[1].d}.</p>
+        <h3 style="font-size:1.05rem;margin-top:18px">How many hours of backup do you want?</h3>
+        <div class="chipset" data-hours role="group" aria-label="Hours of backup">
+          {[2, 3, 4, 5, 6, 8].map((h) => <button type="button" data-h={h} aria-pressed={h === 4 ? 'true' : 'false'}>{h} hours</button>)}
+        </div>
+        <div class="result" style="margin-top:18px" data-invres></div>
+        <p class="why" style="margin-top:10px">Have different appliances? <a href="/backup-calculator/">Use the full backup calculator</a>.</p>
+      </div>
+
+      <!-- Step 2: e-rickshaw -->
+      <div class="fstep panel" data-step="e-rickshaw" hidden>
+        <div class="stepno">Step 2 of 2</div>
+        <h2>Two e-rickshaw models</h2>
+        <p class="why mb0">Both are deep-cycle tubular batteries made for daily charge-and-run use. Most e-rickshaws run on a set of four 12 V batteries (48 V); check your vehicle's manual for the set it needs.</p>
+      </div>
+
+      <!-- Step 2: golf -->
+      <div class="fstep panel" data-step="golf-cart" hidden>
+        <div class="stepno">Step 2 of 2</div>
+        <h2>What voltage are the batteries in your cart?</h2>
+        <div class="chipset" data-volt role="group" aria-label="Battery voltage">
+          {['6V', '8V', '12V'].map((v) => <button type="button" data-v={v} aria-pressed="false">{v.replace('V', ' V')}</button>)}
+        </div>
+        <p class="why" style="margin-top:12px"><b>Not sure?</b> Count the filler caps on top of your old battery: 3 caps = 6 V, 4 caps = 8 V, 6 caps = 12 V. Each lead-acid cell is 2 V.</p>
+      </div>
+
+      <!-- Results -->
+      <div class="fstep" data-step="results" hidden>
+        <div class="head" style="margin-bottom:16px"><div><h2 class="mb0" data-rtitle>Batteries that fit</h2><p class="why mb0" data-rsub></p></div>
+          <a class="btn btn-wa" data-rwa href={wa('Hi Kaycee, please help me choose a battery.')} target="_blank" rel="noopener"><Icon name="whatsapp" />Get the price</a></div>
+        <div class="grid g4 plist flist" data-flist>
+          {sorted.map((p) => <ProductCard p={p} />)}
+        </div>
+        <div class="note-box" style="margin-top:16px" data-none hidden>
+          Your vehicle isn't in our catalogue list yet. <a data-nowa href={wa('Hi Kaycee, which battery fits my vehicle?')} target="_blank" rel="noopener">Ask us on WhatsApp</a> and our team will tell you the right model.
+        </div>
+      </div>
+      <p style="margin-top:24px"><button type="button" class="btn btn-line" data-restart hidden>Start again</button></p>
+    </div>
+  </section>
+
+  <script type="application/json" id="finder-data" set:html={JSON.stringify({ vehicle, tubular })} />
+</Base>
+<script>
+  import { backupHours, fmtHours, inverterVA } from '../lib/backup';
+  const data = JSON.parse(document.getElementById('finder-data')!.textContent!);
+  const root = document.querySelector<HTMLElement>('[data-finder]')!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const steps = [...root.querySelectorAll<HTMLElement>('.fstep')];
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-flist] .pcard')];
+  const WA = (t: string) => `https://wa.me/919779160647?text=${encodeURIComponent(t)}`;
+  const track = (n: string, p: object) => (window as any).kcTrack?.(n, p);
+  let use = '';
+  const show = (k: string[]) => steps.forEach((s) => (s.hidden = !(s.dataset.step === '1' || k.includes(s.dataset.step!))));
+  const showModels = (models: string[], title: string, sub: string, waText: string) => {
+    cards.forEach((c) => { c.hidden = !models.includes(c.dataset.model!); c.querySelector('.hitline')?.remove(); });
+    // keep the order of `models`
+    const list = $('[data-flist]');
+    models.forEach((m) => { const c = cards.find((x) => x.dataset.model === m); if (c) list.appendChild(c); });
+    $('[data-rtitle]').textContent = title;
+    $('[data-rsub]').textContent = sub;
+    $<HTMLAnchorElement>('[data-rwa]').href = WA(waText);
+    $('[data-none]').hidden = models.length > 0;
+    const res = root.querySelector<HTMLElement>('[data-step="results"]')!;
+    res.hidden = false;
+    $('[data-restart]').hidden = false;
+    if (models.length) track('finder_complete', { use, models: models.join(',') });
+  };
+  const pickUse = (k: string, scroll = true) => {
+    use = k;
+    root.querySelectorAll<HTMLButtonElement>('[data-use]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.use === k)));
+    const isV = k === 'car' || k === 'truck-tractor';
+    show([isV ? 'vehicle' : k]);
+    root.querySelector<HTMLElement>('[data-step="results"]')!.hidden = true;
+    history.replaceState(null, '', `?use=${k}`);
+    if (isV) {
+      $('[data-vtitle]').textContent = k === 'car' ? 'Which car is it?' : 'Which tractor, truck or machine is it?';
+      $<HTMLInputElement>('[data-q]').placeholder = k === 'car' ? 'e.g. Swift, Scorpio, Innova' : 'e.g. Swaraj, Mahindra, Eicher, JCB';
+      root.querySelectorAll<HTMLElement>('[data-chips]').forEach((c) => (c.hidden = c.dataset.chips !== k));
+      $<HTMLInputElement>('[data-q]').value = '';
+    }
+    if (k === 'inverter') inv();
+    if (k === 'e-rickshaw') showModels(['EV2100', 'EV1900'], 'Kaycee e-rickshaw batteries', 'Deep-cycle tubular, 12 V each.', 'Hi Kaycee, please share the price of your e-rickshaw battery (EV2100 / EV1900).');
+    if (k === 'golf-cart') root.querySelectorAll('[data-volt] button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const next = root.querySelector<HTMLElement>('.fstep:not([hidden]):not([data-step="1"])');
+    if (scroll && next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  root.querySelectorAll<HTMLButtonElement>('[data-use]').forEach((b) => b.addEventListener('click', () => pickUse(b.dataset.use!)));
+
+  // vehicles: words that are only a maker's name are ignored when a model name is also typed
+  const MAKERS = ['maruti', 'suzuki', 'hyundai', 'tata', 'mahindra', 'm&m', 'honda', 'toyota', 'ford', 'fiat', 'chevrolet', 'skoda', 'volkswagen', 'nissan', 'renault', 'ashok', 'leyland', 'car', 'tractor', 'truck', 'bus'];
+  const vsearch = () => {
+    const raw = $<HTMLInputElement>('[data-q]').value.trim().toLowerCase();
+    if (raw.length < 2) { root.querySelector<HTMLElement>('[data-step="results"]')!.hidden = true; return; }
+    const words = raw.split(/\s+/).filter(Boolean);
+    const specific = words.filter((w) => !MAKERS.includes(w));
+    const need = specific.length ? specific : words;
+    const cat = use === 'car' ? 'Car / SUV' : 'Truck, Bus & Tractor';
+    const hits = data.vehicle.filter((x: any) => x.c === cat).map((x: any) => ({ m: x.m, h: x.v.filter((v: string) => need.every((w) => v.toLowerCase().includes(w))) })).filter((x: any) => x.h.length);
+    const models = hits.map((x: any) => x.m);
+    const q = $<HTMLInputElement>('[data-q]').value.trim();
+    showModels(models, models.length ? `Kaycee batteries for “${q}”` : `No match for “${q}”`, models.length ? 'Matched against the fitment list in the Kaycee catalogue.' : '', `Hi Kaycee, I need a battery for my ${q}. ${models.length ? 'The website suggests ' + models.join(' / ') + '. ' : ''}Please share the price.`);
+    $<HTMLAnchorElement>('[data-nowa]').href = WA(`Hi Kaycee, which battery fits my ${q}?`);
+    hits.forEach((x: any) => {
+      const c = cards.find((k) => k.dataset.model === x.m)!;
+      const p = document.createElement('p'); p.className = 'hitline mb0'; p.style.cssText = 'font-size:13px;color:var(--teal)';
+      p.textContent = 'Listed for: ' + x.h.slice(0, 3).join(', ');
+      c.querySelector('.acts')!.before(p);
+    });
+  };
+  let t: number;
+  $<HTMLInputElement>('[data-q]').addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(vsearch, 200); });
+  root.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((b) => b.addEventListener('click', () => { $<HTMLInputElement>('[data-q]').value = b.dataset.chip!; vsearch(); }));
+
+  // inverter
+  const inv = () => {
+    const wb = root.querySelector<HTMLButtonElement>('[data-load] [aria-pressed="true"]')!;
+    const hb = root.querySelector<HTMLButtonElement>('[data-hours] [aria-pressed="true"]')!;
+    const W = +wb.dataset.w!, H = +hb.dataset.h!;
+    $('[data-loaddesc]').textContent = wb.title + '.';
+    const va = inverterVA(W);
+    const n = va > 1100 ? 2 : 1;
+    const list = data.tubular as { m: string; ah: number; u: string }[];
+    const fit = list.find((x) => backupHours(x.ah, W, n) >= H);
+    const rows = [...new Set(list.map((x) => x.ah))].map((ah) => {
+      const ms = list.filter((x) => x.ah === ah);
+      return `<div class="row"><span>${ms.map((x) => `<a href="${x.u}">${x.m}</a>`).join(' · ')} <span class="muted">${ah} Ah</span></span><b>${fmtHours(backupHours(ah, W, n))}</b></div>`;
+    }).join('');
+    $('[data-invres]').innerHTML = `
+      <div class="sub">Load about ${W} W · ${n === 2 ? '24 V inverter with 2 batteries' : 'one 12 V battery'} · inverter about ${va} VA</div>
+      ${fit ? `<div class="pick">Pick <b><a href="${fit.u}">Kaycee ${fit.m}</a></b> (${fit.ah} Ah)${n === 2 ? ' × 2' : ''} for about <b>${fmtHours(backupHours(fit.ah, W, n))}</b> of backup.</div>`
+            : `<div class="pick">Even our biggest tubular battery gives about <b>${fmtHours(backupHours(250, W, n))}</b> at this load. Run fewer appliances in a power cut, or <a href="${WA(`Hi Kaycee, I need about ${H} hours of inverter backup for about ${W} W. Please suggest a battery setup.`)}" target="_blank" rel="noopener">ask us for a bigger setup</a>.</div>`}
+      ${rows}
+      <p class="muted" style="font-size:13px;margin:10px 0 0">Estimate: Ah × ${n * 12} V × 70% ÷ load. Real backup depends on the inverter, battery age and charge.</p>`;
+    const models = fit ? list.filter((x) => x.ah === fit.ah).map((x) => x.m) : ['TT26000'];
+    showModels(models, fit ? `Kaycee ${fit.ah} Ah tubular batteries` : 'Our biggest tubular battery', `For about ${W} W and ${H} hours of backup.`, `Hi Kaycee, I need an inverter battery for about ${W} W and ${H} hours of backup. The website suggests ${models.join(' / ')}. Please share the price.`);
+  };
+  ['[data-load]', '[data-hours]'].forEach((g) => root.querySelectorAll<HTMLButtonElement>(`${g} button`).forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll(`${g} button`).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); inv();
+  })));
+
+  // golf
+  const GOLF: Record<string, string> = { '6V': 'GC240', '8V': 'GC180', '12V': 'GC150' };
+  root.querySelectorAll<HTMLButtonElement>('[data-volt] button').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll('[data-volt] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const m = GOLF[b.dataset.v!];
+    showModels([m], `Kaycee ${m}: your ${b.textContent} golf cart battery`, 'Deep-cycle, rated at the 5-hour and 20-hour rate.', `Hi Kaycee, please share the price of the ${m} golf cart battery.`);
+  }));
+
+  $('[data-restart]').addEventListener('click', () => {
+    use = ''; show([]); $('[data-restart]').hidden = true; history.replaceState(null, '', location.pathname);
+    root.querySelectorAll('[data-use]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    root.scrollIntoView({ behavior: 'smooth' });
+  });
+  const start = new URLSearchParams(location.search).get('use');
+  if (start && root.querySelector(`[data-use="${start}"]`)) pickUse(start, false);
+</script>

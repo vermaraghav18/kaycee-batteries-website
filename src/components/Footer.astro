@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import { RANGES, SITE, mapsLink } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="/"><img src="/img/brand/kaycee-logo.webp" alt="Kaycee Batteries" width="640" height="359" loading="lazy" /></a>
+        <p>{SITE.slogan}.<br />Made by {SITE.company}, Jalandhar, since {SITE.since}.</p>
+        <p><a href={mapsLink} target="_blank" rel="noopener">{SITE.address}</a></p>
+        <div class="social"><a href={SITE.youtube} target="_blank" rel="noopener" aria-label="Kaycee Batteries on YouTube"><Icon name="video" /></a><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a><a href={SITE.tollFreeHref} aria-label="Call toll-free"><Icon name="phone" /></a></div>
+      </div>
+      <div>
+        <h4>Batteries</h4>
+        <ul>{RANGES.map((r) => <li><a href={`/batteries/${r.slug}/`}>{r.name}</a></li>)}<li><a href="/batteries/">All batteries</a></li><li><a href="/vehicles/">Find by vehicle</a></li><li><a href="/enquiry/">Bulk enquiry list</a></li><li><a href="/downloads/">Spec sheets (PDF)</a></li><li><a href="/institutions/">Institutions & tenders</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/about/our-story/">Our story</a></li>
+          <li><a href="/about/manufacturing/">Our plant & quality</a></li>
+          <li><a href="/about/certifications/">Certificates & awards</a></li>
+          <li><a href="/become-a-dealer/">Become a dealer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help &amp; tools</h4>
+        <ul>
+          <li><a href="/battery-finder/">Battery Finder</a></li>
+          <li><a href="/compare/">Compare batteries</a></li>
+          <li><a href="/match-my-battery/">Match my old battery</a></li>
+          <li><a href="/backup-calculator/">Backup calculator</a></li>
+          <li><a href="/battery-health-check/">Battery health check</a></li>
+          <li><a href="/guides/">Battery guides</a></li>
+          <li><a href="/faq/">FAQs</a> · <a href="/videos/">Videos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li>Toll-free <a href={SITE.tollFreeHref}>{SITE.tollFree}</a></li>
+          <li>WhatsApp <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">{SITE.mobile}</a></li>
+          <li>Office <a href={SITE.phoneHref}>{SITE.phone}</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={SITE.youtube} target="_blank" rel="noopener">YouTube channel</a></li>
+          <li><a href="/warranty/">Warranty</a> · <a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>© {year} {SITE.company}. Kaycee™ is a brand of {SITE.company}</span>
+      <span>ISO 9001:2015 · ISO 14001:2015 · MSME ZED Silver</span>
+      <span>Website by Growvia</span>
+    </div>
+  </div>
+</footer>

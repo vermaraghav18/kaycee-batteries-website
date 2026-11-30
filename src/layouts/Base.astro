@@ -1,0 +1,191 @@
+---
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/poppins/800.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/poppins/devanagari-400.css';
+import '@fontsource/poppins/devanagari-500.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import Analytics from '../components/Analytics.astro';
+import CompareTray from '../components/CompareTray.astro';
+import EnquiryTray from '../components/EnquiryTray.astro';
+import { SITE, wa } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  waText?: string;
+  dealerBar?: boolean;
+  jsonld?: object[];
+  model?: string;
+}
+const { title, description, image = '/img/brand/robot-1200.webp', waText = 'Hi Kaycee, I have a question about your batteries.', dealerBar = false, jsonld = [], model } = Astro.props;
+const fullTitle = title.includes('Kaycee') ? title : `${title} | Kaycee Batteries`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const noindex = import.meta.env.PUBLIC_NOINDEX !== 'false'; // preview builds stay out of Google until launch
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Kaycee Batteries',
+  legalName: SITE.company,
+  url: Astro.site?.toString(),
+  logo: new URL('/img/brand/kaycee-logo.webp', Astro.site).toString(),
+  foundingDate: String(SITE.since),
+  email: SITE.email,
+  telephone: '+91-181-2602263',
+  address: { '@type': 'PostalAddress', streetAddress: 'C-105, Focal Point Extn.', addressLocality: 'Jalandhar', postalCode: '144004', addressRegion: 'Punjab', addressCountry: 'IN' },
+  sameAs: [SITE.youtube],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <script is:inline>try{if(localStorage.getItem('kc-admin')){var l=document.createElement('link');l.rel='stylesheet';l.href='/admin/editor.css';document.head.appendChild(l);addEventListener('DOMContentLoaded',function(){var s=document.createElement('script');s.type='module';s.src='/admin/editor.js';document.body.appendChild(s)})}}catch(e){}</script>
+  <script is:inline>try{if(localStorage.getItem('kc-lang')==='hi'){document.documentElement.classList.add('hi-wait');setTimeout(function(){document.documentElement.classList.remove('hi-wait')},1500)}}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#111317" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kaycee Batteries" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  <slot name="head" />
+  <Analytics />
+</head>
+<body data-model={model}>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main"><slot /></main>
+  <Footer />
+  <CompareTray />
+  <EnquiryTray />
+  <nav class={`pbar${dealerBar ? ' three' : ''}`} aria-label="Quick contact">
+    {dealerBar && <a class="btn btn-y" href="/find-a-dealer/"><Icon name="shop" />Dealer</a>}
+    <a class="btn btn-wa" href={wa(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
+    <a class="btn btn-ghost" href={SITE.tollFreeHref}><Icon name="phone" />Call free</a>
+  </nav>
+  <div class="fabd" aria-label="Quick contact">
+    <a class="wa" href={wa(waText)} target="_blank" rel="noopener" aria-label="WhatsApp Kaycee"><Icon name="whatsapp" /><span>WhatsApp</span></a>
+    <a class="call" href={SITE.tollFreeHref} aria-label={`Call free ${SITE.tollFree}`}><Icon name="phone" /><span>Call free</span></a>
+  </div>
+  <script>
+    // header dropdown + phone drawer + lite YouTube players
+    const dds = [...document.querySelectorAll<HTMLElement>('.nav .dd')];
+    const setDd = (dd: HTMLElement, o: boolean) => { dd.classList.toggle('open', o); dd.querySelector('button')?.setAttribute('aria-expanded', String(o)); };
+    dds.forEach((dd) => {
+      dd.querySelector('button')?.addEventListener('click', (e) => { e.stopPropagation(); const o = !dd.classList.contains('open'); dds.forEach((x) => setDd(x, false)); setDd(dd, o); });
+      // small delay before closing, so a slightly off mouse path to the menu doesn't close it
+      let shut: number | undefined;
+      dd.addEventListener('mouseenter', () => { clearTimeout(shut); if (matchMedia('(hover:hover)').matches) { dds.forEach((x) => x !== dd && setDd(x, false)); setDd(dd, true); } });
+      dd.addEventListener('mouseleave', () => { shut = window.setTimeout(() => setDd(dd, false), 350); });
+    });
+    document.addEventListener('click', () => dds.forEach((x) => setDd(x, false)));
+    const drawer = document.querySelector<HTMLElement>('.drawer');
+    const burger = document.querySelector<HTMLElement>('.burger');
+    const setDrawer = (o: boolean) => { drawer?.classList.toggle('open', o); burger?.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+    burger?.addEventListener('click', () => setDrawer(true));
+    drawer?.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => setDrawer(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setDrawer(false); dds.forEach((x) => setDd(x, false)); } });
+    document.querySelectorAll<HTMLButtonElement>('button.vid').forEach((b) => b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+      f.title = b.dataset.title || 'Video';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      b.replaceChildren(f);
+    }, { once: true }));
+
+    // EN | हिं switch (v2 header): swaps visible UI text using /i18n/hi.json; English stays in the HTML.
+    type Dict = { s: Record<string, string>; ph: Record<string, string>; p: [string, string][] };
+    let dict: Dict | null = null;
+    const SKIP = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'TEXTAREA', 'NOSCRIPT']);
+    const tr = (raw: string): string | null => {
+      const k = raw.replace(/\s+/g, ' ').trim();
+      if (!k || !dict) return null;
+      if (dict.s[k] != null) return dict.s[k];
+      for (const [re, t] of dict.p) {
+        const m = k.match(new RegExp(re));
+        if (m) return t.replace(/\{(\d)\}/g, (_, i) => { const g = m[+i] ?? ''; return dict!.s[g] ?? g; });
+      }
+      return null;
+    };
+    const translate = (root: Node) => {
+      if (!dict) return;
+      if (root.nodeType === Node.TEXT_NODE) { // text set by scripts after load (finder, calculator, compare)
+        const p = root.parentElement; const v = root.nodeValue || '';
+        if (p && !SKIP.has(p.tagName) && !p.closest('[data-lang],[data-noi18n],[data-bi]') && /[A-Za-z]/.test(v)) { const t = tr(v); if (t != null) root.nodeValue = (v.match(/^\s*/)![0]) + t + (v.match(/\s*$/)![0]); }
+        return;
+      }
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
+        const p = n.parentElement; if (!p || SKIP.has(p.tagName) || p.closest('[data-lang],[data-noi18n],[data-bi]')) return NodeFilter.FILTER_REJECT;
+        return /[A-Za-z]/.test(n.nodeValue || '') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      } });
+      const nodes: Text[] = []; while (w.nextNode()) nodes.push(w.currentNode as Text);
+      nodes.forEach((n) => { const v = n.nodeValue!; const t = tr(v); if (t != null) n.nodeValue = (v.match(/^\s*/)![0]) + t + (v.match(/\s*$/)![0]); });
+      (root instanceof Element || root instanceof Document ? root : document).querySelectorAll<HTMLInputElement>('[placeholder]').forEach((el) => { const t = dict!.ph[el.placeholder]; if (t) el.placeholder = t; });
+    };
+    const setPressed = (l: string) => document.querySelectorAll('[data-lang] button').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.l === l)));
+    const goHindi = async () => {
+      try {
+        dict = dict || await (await fetch('/i18n/hi.json')).json();
+        document.documentElement.lang = 'hi';
+        // long text (FAQ answers, guides) ships a full Hindi version in a <template data-hi> right after the English block
+        document.querySelectorAll<HTMLElement>('[data-bi]').forEach((el) => { const t = el.nextElementSibling; if (t instanceof HTMLTemplateElement && t.hasAttribute('data-hi')) el.innerHTML = t.innerHTML; });
+        translate(document.body); setPressed('hi');
+        new MutationObserver((ms) => ms.forEach((m) => {
+          if (m.type === 'attributes') { const el = m.target as HTMLInputElement; const t = dict!.ph[el.placeholder]; if (t) el.placeholder = t; }
+          else m.addedNodes.forEach((n) => translate(n));
+        })).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder'] });
+      } catch (e) { /* stay in English */ }
+      document.documentElement.classList.remove('hi-wait');
+    };
+    let saved = 'en'; try { saved = localStorage.getItem('kc-lang') || 'en'; } catch (e) {}
+    if (saved === 'hi') goHindi();
+    document.querySelectorAll<HTMLButtonElement>('[data-lang] button').forEach((b) => b.addEventListener('click', () => {
+      const l = b.dataset.l!; try { localStorage.setItem('kc-lang', l); } catch (e) {}
+      if (l === 'hi' && document.documentElement.lang !== 'hi') { goHindi(); (window as any).kcTrack?.('language', { lang: 'hi' }); }
+      if (l === 'en' && document.documentElement.lang === 'hi') location.reload();
+    }));
+
+    // v2 scroll reveal: below-the-fold blocks fade up once as they come into view (skipped for reduced motion)
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const SEL = 'main .section .head, main .cats > *, main .hscroll > *, main .grid > *, main .promo > *, main .factory, main .process, main .logos, main .yt > *, main .duo > *, main .band .wrap > *, main .formcard, main .ptabs, main .tabpane.on';
+      const els = [...document.querySelectorAll<HTMLElement>(SEL)].filter((e) => e.getBoundingClientRect().top > innerHeight);
+      const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+      els.forEach((e) => {
+        const i = [...(e.parentElement?.children ?? [])].indexOf(e);
+        e.style.transitionDelay = `${Math.min(Math.max(i, 0), 4) * 70}ms`;
+        e.classList.add('rv'); io.observe(e);
+      });
+      // v2 count-up on the stats strip (years are left alone)
+      const nums = [...document.querySelectorAll<HTMLElement>('.stats .num, .fstats b')].filter((n) => { const t = n.firstChild?.textContent?.trim() ?? ''; return /^[\d,]+\+?$/.test(t) && !/^(19|20)\d\d$/.test(t); });
+      const cio = new IntersectionObserver((es) => es.forEach((en) => {
+        if (!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        const node = en.target.firstChild!; const raw = node.textContent!.trim(); const plus = raw.endsWith('+') ? '+' : '';
+        const end = Number(raw.replace(/[^\d]/g, '')); const t0 = performance.now();
+        const step = (t: number) => { const k = Math.min((t - t0) / 1100, 1); const n = Math.round(end * (1 - Math.pow(1 - k, 3))); node.textContent = (raw.includes(',') ? n.toLocaleString('en-IN') : String(n)) + plus; if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }), { threshold: 0.5 });
+      nums.forEach((n) => cio.observe(n));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "category": "Truck, Bus & Tractor",
+  "series": "Commercial",
+  "model": "N135",
+  "capacity_ah_c20": 135,
+  "length_mm": 500,
+  "width_mm": 185,
+  "height_mm": 255,
+  "layout": "R",
+  "applications": "Ashok Leyland- Hippo/beaver/viking, Eicher-10.70/11.10, Generators Tata-608, 709, LPT 709E, 807, 1109, JCB",
+  "render": "N180",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p5",
+  "render_is_family": true,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 13,
+  "image": ""
+}

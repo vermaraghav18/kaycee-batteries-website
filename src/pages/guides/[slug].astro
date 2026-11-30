@@ -1,0 +1,21 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import GuideTable from '../../components/GuideTable.astro';
+import WaterReminder from '../../components/WaterReminder.astro';
+import { GUIDES } from '../../data/guides';
+import { md } from '../../data/site';
+import { backupHours, fmtHours, FACTOR } from '../../lib/backup';
+export const getStaticPaths = () => GUIDES.map((g) => ({ params: { slug: g.slug } }));
+const g = GUIDES.find((x) => x.slug === Astro.params.slug)!;
+const extra = { pct: String(Math.round(FACTOR * 100)), example: fmtHours(backupHours(200, 300)) };
+const extraHi = { ...extra, example: extra.example.replace(/ h\b/, ' घं').replace(/ min\b/, ' मि') };
+// split the body at [[table-name]] shortcodes so live tables sit between markdown parts
+const split = (b: string) => b.replace(/\\\[\\\[([\w-]+)\\\]\\\]/g, '[[$1]]').replace(/\\_/g, '_').split(/^\s*\[\[([\w-]+)\]\]\s*$/m);
+const parts = split(g.body);
+const partsHi = g.bodyHi ? split(g.bodyHi) : null;
+---
+<GuideLayout slug={g.slug}>
+  <div data-bi>{parts.map((p, i) => (i % 2 ? <GuideTable name={p} /> : <Fragment set:html={md(p, false, extra)} />))}</div>
+  {partsHi && <template data-hi>{partsHi.map((p, i) => (i % 2 ? <GuideTable name={p} hi /> : <Fragment set:html={md(p, false, extraHi)} />))}</template>}
+  {g.slug === 'battery-care' && <div style="margin:28px 0"><WaterReminder compact /></div>}
+</GuideLayout>

@@ -1,0 +1,41 @@
+---
+// Live tables for guides, placed in guide markdown as [[car-table]], [[heavy-table]] or [[backup-table]].
+import { RANGES, inRange, ahOf, urlOf, layoutText, vehiclesOf } from '../data/site';
+import { backupHours, fmtHours } from '../lib/backup';
+interface Props { name: string; hi?: boolean; }
+const { name, hi = false } = Astro.props;
+const T = hi
+  ? { model: 'मॉडल', cap: 'कैपेसिटी', size: 'ल × चौ × ऊ (mm)', layout: 'लेआउट', listed: 'किनके लिए (कुछ नाम)', models: 'मॉडल' }
+  : { model: 'Model', cap: 'Capacity', size: 'L × W × H (mm)', layout: 'Layout', listed: 'Listed for (first few)', models: 'Models' };
+const LAY: Record<string, string> = { 'Left': 'बायाँ', 'Right': 'दायाँ', 'Left or right': 'बायाँ या दायाँ' };
+const lay = (x: string) => { const t = layoutText(x) || ''; return hi ? LAY[t] ?? t : t; };
+const hrs = (h: number) => { const t = fmtHours(h); return hi ? t.replace(/ h\b/, ' घं').replace(/ min\b/, ' मि') : t; };
+const byAh = (k: number) => inRange(RANGES[k]).sort((a, b) => ahOf(a) - ahOf(b));
+const tub = byAh(2);
+const caps = [...new Set(tub.map(ahOf))];
+const loads = [200, 300, 500, 800];
+---
+{name === 'car-table' && (
+  <table class="tbl" style="border:1px solid var(--line)">
+    <thead><tr><th>{T.model}</th><th>{T.cap}</th><th>{T.size}</th><th>{T.layout}</th></tr></thead>
+    <tbody>{byAh(0).map((p) => <tr><td><a href={urlOf(p)}><b>{p.model}</b></a></td><td>{ahOf(p)} Ah</td><td>{p.length_mm} × {p.width_mm} × {p.height_mm}</td><td>{lay(p.layout)}</td></tr>)}</tbody>
+  </table>
+)}
+{name === 'heavy-table' && (
+  <div class="tscroll" style="border:1px solid var(--line)">
+    <table class="tbl">
+      <thead><tr><th>{T.model}</th><th>{T.cap}</th><th>{T.size}</th><th>{T.layout}</th><th>{T.listed}</th></tr></thead>
+      <tbody>{byAh(1).map((p) => <tr><td><a href={urlOf(p)}><b>{p.model}</b></a></td><td>{ahOf(p)} Ah</td><td>{p.length_mm} × {p.width_mm} × {p.height_mm}</td><td>{lay(p.layout)}</td><td>{vehiclesOf(p).slice(0, 4).join(', ')}</td></tr>)}</tbody>
+    </table>
+  </div>
+)}
+{name === 'backup-table' && (
+  <div class="tscroll" style="border:1px solid var(--line)">
+    <table class="tbl">
+      <thead><tr><th>{T.cap}</th><th>{T.models}</th>{loads.map((w) => <th>{w} W</th>)}</tr></thead>
+      <tbody>{caps.map((ah) => (
+        <tr><td><b>{ah} Ah</b></td><td>{tub.filter((p) => ahOf(p) === ah).map((p, i) => <>{i ? ', ' : ''}<a href={urlOf(p)}>{p.model}</a></>)}</td>{loads.map((w) => <td>{hrs(backupHours(ah, w))}</td>)}</tr>
+      ))}</tbody>
+    </table>
+  </div>
+)}

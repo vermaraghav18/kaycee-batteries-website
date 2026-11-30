@@ -1,0 +1,19 @@
+{
+  "category": "Car / SUV",
+  "series": "JIS",
+  "model": "38B20",
+  "capacity_ah_c20": 35,
+  "length_mm": 196,
+  "width_mm": 128,
+  "height_mm": 225,
+  "layout": "L/R",
+  "applications": "Maruti Alto 800, Alto K10, Eeco (P), Zen, Estillo (P), Esteem, Omni (AC), Alto, Wagon-r Swift (P), Swift Dezire (P), Sx4 Baleno, A-Star, Lancer (P), Honda city, Indica (P), Indigo (P), Corolla, Innova (P), Gypsy, Tata Ace, Marine (P), HM Cadia, HM Sports, Hyundai i10 Eon (P), Hyundai Verna, Santro, Accent, Piaggio Ape 601, 501, Toyota Etios liva, Sriram Honda Genset, Altis (P), Ertiga (P), Nissan Sunny (P), Matiz, Spark",
+  "render": "38B20",
+  "warranty_months": 30,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p4",
+  "render_is_family": false,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 1,
+  "image": ""
+}

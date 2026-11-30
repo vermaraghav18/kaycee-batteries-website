@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import DealerBand from '../../components/DealerBand.astro';
+import { SITE } from '../../data/site';
+// Only dated events that appear in the client's documents.
+const T = [
+  { y: '1983', t: 'Battery manufacturing begins', d: 'Action Batteries starts making batteries in Jalandhar.' },
+  { y: '1995', t: 'Building the sales network', d: 'Mohd. N. Afzal joins; today he is our Country Head.' },
+  { y: '2000–2008', t: 'The management team takes shape', d: 'H.S. Sahota (2000), Rajesh Handa (2003), G.S. Malhotra (2004) and S. Kumar (2008) join and still lead sales, the plant and technical work.' },
+  { y: '2009', t: 'MSME Award for Outstanding Entrepreneurship', d: 'National recognition from the Ministry of Micro, Small & Medium Enterprises.' },
+  { y: '2010', t: 'National Award from the President of India', d: 'Shri Kewal Chaudhary receives the National Award for outstanding entrepreneurship from President Smt. Pratibha Devisingh Patil, 31 August 2010.' },
+  { y: '2021', t: 'ISO 9001 and ISO 14001', d: 'Quality (Feb 2021) and environmental (Jul 2021) management systems certified by InterCert.' },
+  { y: '2024', t: 'MSME ZED Silver and Jewels of Punjab', d: 'ZED Silver certificate (March 2024), and the Jewels of Punjab award from Shri Nitin Gadkari (August 2024).' },
+  { y: 'Today', t: '50 years of excellence', d: `${SITE.monthly} batteries a month, ${SITE.retailers} retailers and wholesalers, and ${SITE.customers} happy customers.` },
+];
+const VALUES = [
+  ['Ethics and trust', 'Every business decision is guided by fairness, responsibility and long-term relationships.'],
+  ['Reliable performance', 'Dependable power, continuous innovation and customer satisfaction.'],
+  ['Made in India', 'Building an Indian brand that customers trust and feel proud to choose.'],
+  ['Solving problems', 'Using the latest technology to solve our customers’ problems.'],
+];
+---
+<Base title="Our Story: 50 Years of Kaycee Batteries" description={`How Action Batteries grew from ${SITE.since} into the maker of Kaycee, with a National Award, ISO 9001, ISO 14001 and MSME ZED Silver.`}>
+  <PageHero title="Our story" lead={`Making batteries in Jalandhar since ${SITE.since}, and recognised by the President of India along the way.`} crumbs={[['About us', '/about/'], ['Our story']]} eyebrow="50 years of excellence">
+    <img src="/img/brand/50-years.webp" alt="50 Years of Excellence" width="320" height="339" style="width:90px;margin-top:20px" />
+  </PageHero>
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2>Milestones</h2>
+        <ol class="tl" style="margin-top:24px">{T.map((e) => <li><b>{e.y}</b><h3 style="margin:2px 0 0">{e.t}</h3><p>{e.d}</p></li>)}</ol>
+      </div>
+      <div class="stack">
+        <img src="/img/awards/national-award-president-2010.webp" alt="National Award presented by the President of India, 2010" loading="lazy" style="border-radius:var(--radius)" />
+        <img src="/img/awards/jewels-of-punjab-gadkari-2024.webp" alt="Jewels of Punjab award, 2024" loading="lazy" style="border-radius:var(--radius)" />
+        <img src="/img/plant/13-factory-street-exterior.webp" alt="Our plant at Focal Point, Jalandhar" loading="lazy" style="border-radius:var(--radius)" />
+      </div>
+    </div>
+  </section>
+  <section class="section white">
+    <div class="wrap">
+      <div class="eyebrow">What we stand for</div>
+      <h2>Our values</h2>
+      <div class="grid g4" style="margin-top:20px">{VALUES.map(([t, d]) => <div class="card"><h3>{t}</h3><p class="muted mb0">{d}</p></div>)}</div>
+      <p style="margin-top:24px">As our slogan says: <b>{SITE.slogan}.</b></p>
+      <div class="btns"><a class="btn btn-y" href="/about/manufacturing/">See our plant <Icon name="arrow" /></a><a class="btn btn-line" href="/about/certifications/">Certificates & awards</a></div>
+    </div>
+  </section>
+  <DealerBand />
+</Base>

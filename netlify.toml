@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Preview stays out of search engines until launch (remove at go-live with PUBLIC_NOINDEX=false)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Website editor (/admin/): login + publish function. Env: ADMIN_PASSWORD_HASH, SESSION_SECRET, GITHUB_TOKEN, GITHUB_REPO, GITHUB_BRANCH, SITE_URL
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-store"

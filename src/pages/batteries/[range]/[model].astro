@@ -1,0 +1,192 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Video from '../../../components/Video.astro';
+import Icon from '../../../components/Icon.astro';
+import WaterReminder from '../../../components/WaterReminder.astro';
+import { backupHours, fmtHours } from '../../../lib/backup';
+import { vehiclesFor, vUrl } from '../../../data/vehicles';
+import { products, rangeOf, slugOf, urlOf, ahOf, imgOf, vehiclesOf, layoutText, wa, SITE, VIDEOS, inRange, type Product } from '../../../data/site';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { range: rangeOf(p).slug, model: slugOf(p) }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const r = rangeOf(p);
+const ah = ahOf(p);
+const v = vehiclesOf(p);
+const isVehicle = r.slug === 'car' || r.slug === 'truck-tractor';
+const vpages = vehiclesFor(p.model);
+const angles = [1, 2, 3];
+const familyModel = p.render.toUpperCase();
+const similar = inRange(r).filter((x) => x.model !== p.model).sort((a, b) => Math.abs(ahOf(a) - ah) - Math.abs(ahOf(b) - ah)).slice(0, 4);
+const waText = `Hi Kaycee, please share the price and details of the Kaycee ${p.model} battery.`;
+const short = r.slug === 'golf-cart' ? `${p.voltage} deep-cycle golf cart battery` : r.slug === 'e-rickshaw' ? 'e-rickshaw tubular battery' : r.slug === 'inverter' ? (p.height_mm > p.width_mm * 1.5 ? 'tall tubular inverter battery' : 'tubular inverter battery') : r.slug === 'car' ? `${p.series} car battery` : 'truck, bus & tractor battery';
+const title = `Kaycee ${p.model} ${ah}Ah ${short.replace(/^\w/, (c) => c.toUpperCase())}${p.warranty_months ? ` | ${p.warranty_months} Months Warranty` : ''}`;
+const desc = `Kaycee ${p.model}: ${ah} Ah ${p.voltage} ${short}, ${p.length_mm}×${p.width_mm}×${p.height_mm} mm.${isVehicle ? ` Fits ${v.slice(0, 5).join(', ')} and more.` : ''} Made in Jalandhar by Action Batteries.`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Product',
+  name: `Kaycee ${p.model}`, brand: { '@type': 'Brand', name: 'Kaycee' }, sku: p.model,
+  manufacturer: { '@type': 'Organization', name: SITE.company },
+  image: angles.map((a) => new URL(imgOf(p, a), Astro.site).toString()),
+  description: desc, category: `${r.name} battery`,
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Capacity (20 hr)', value: ah, unitCode: 'AMH' },
+    { '@type': 'PropertyValue', name: 'Voltage', value: p.voltage },
+    { '@type': 'PropertyValue', name: 'Dimensions (L × W × H)', value: `${p.length_mm} × ${p.width_mm} × ${p.height_mm} mm` },
+  ],
+};
+---
+<Base title={title} description={desc} image={imgOf(p, 1)} waText={waText} dealerBar jsonld={[ld]} model={p.model}>
+  <section class="section tight">
+    <div class="wrap">
+      <ol class="crumbs" style="color:var(--muted)"><li><a href="/" style="color:var(--muted)">Home</a></li><li><a href="/batteries/" style="color:var(--muted)">Batteries</a></li><li><a href={`/batteries/${r.slug}/`} style="color:var(--muted)">{r.name}</a></li><li aria-current="page">{p.model}</li></ol>
+      <div class="pp">
+        <div class="gal" data-gal>
+          <div class="main"><img src={imgOf(p, 1)} alt={`Kaycee ${p.model} battery`} width="1000" height="750" fetchpriority="high" data-main /></div>
+          <div class="thumbs">
+            {angles.map((a, i) => <button type="button" aria-label={`View ${a}`} aria-current={i === 0 ? 'true' : 'false'} data-src={imgOf(p, a)}><img src={imgOf(p, a, true)} alt="" width="480" height="360" loading="lazy" /></button>)}
+          </div>
+          {p.render_is_family && <p class="note">The picture shows the Kaycee {familyModel} from the same {p.series.toLowerCase()} family. The {p.model} has the same look; its size is listed on the right.</p>}
+        </div>
+        <div class="pinfo">
+          <div class="eyebrow">{r.name} · {p.series} series</div>
+          <h1>Kaycee {p.model}</h1>
+          <p class="muted mb0">{short.replace(/^\w/, (c) => c.toUpperCase())}</p>
+          <div class="keys">
+            <div><b>{ah} Ah</b><span>at 20-hour rate</span></div>
+            <div><b>{p.voltage}</b><span>voltage</span></div>
+            {p.warranty_months
+              ? <div class="w"><b>{p.warranty_months} mo*</b><span>warranty</span></div>
+              : p.capacity_ah_c5 ? <div><b>{p.capacity_ah_c5} Ah</b><span>at 5-hour rate</span></div>
+              : <div><b>{p.length_mm}</b><span>length, mm</span></div>}
+          </div>
+          <div class="buy">
+            <a class="btn btn-wa wide" href={wa(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" />Get price on WhatsApp</a>
+            <a class="btn btn-y" href="/find-a-dealer/"><Icon name="shop" />Find a dealer</a>
+            <a class="btn btn-line" href={SITE.tollFreeHref}><Icon name="phone" />Call free</a>
+            <button type="button" class="btn btn-line" data-cmp-btn={p.model} aria-pressed="false"><Icon name="compare" /><span data-t>Add to compare</span></button>
+            <button type="button" class="btn btn-line enqb" data-enq={p.model} aria-pressed="false"><Icon name="plus" /><span data-t>Add to list</span></button>
+          </div>
+          {r.slug === 'inverter' && (
+            <div class="note-box" style="margin-top:14px">
+              <b>Backup estimate:</b> {[200, 400, 600].map((w, i) => <>{i ? ' · ' : ''}{w} W load ≈ <b>{fmtHours(backupHours(ah, w))}</b></>)}.
+              <a href="/backup-calculator/">Work it out for your home</a>. Estimate only; real backup depends on the inverter, battery age and charge.
+            </div>
+          )}
+          <p class="jumps"><a href="#specs" data-tab-go="t1">Full specifications</a>{isVehicle && <a href="#specs" data-tab-go="t2">Vehicles it fits ({v.length})</a>}<a href="#specs" data-tab-go="t3">Warranty</a></p>
+          <p class="dlrow"><a class="link" href={`/docs/spec/kaycee-${slugOf(p)}-spec-sheet.pdf`} download><Icon name="download" />Spec sheet (PDF)</a><a class="link" href="/docs/kaycee-catalogue.pdf" download><Icon name="download" />Catalogue (PDF)</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight white" id="specs">
+    <div class="wrap">
+      <div class="ptabs" role="tablist" aria-label={`Kaycee ${p.model} details`} data-tabs>
+        <button type="button" role="tab" id="tab-t1" aria-controls="t1" aria-selected="true">Specifications</button>
+        <button type="button" role="tab" id="tab-t2" aria-controls="t2" aria-selected="false" tabindex="-1">{isVehicle ? `Vehicles it fits (${v.length})` : 'Uses'}</button>
+        <button type="button" role="tab" id="tab-t3" aria-controls="t3" aria-selected="false" tabindex="-1">Warranty</button>
+        <button type="button" role="tab" id="tab-t4" aria-controls="t4" aria-selected="false" tabindex="-1">Care tips</button>
+      </div>
+      <div class="tabpane on" role="tabpanel" id="t1" aria-labelledby="tab-t1">
+        <div style="max-width:760px">
+          <table class="tbl kv">
+              <tbody>
+                <tr><th>Model</th><td><b>{p.model}</b></td></tr>
+                <tr><th>Capacity (20-hour rate)</th><td>{ah} Ah</td></tr>
+                {p.capacity_ah_c5 && <tr><th>Capacity (5-hour rate)</th><td>{p.capacity_ah_c5} Ah</td></tr>}
+                <tr><th>Voltage</th><td>{p.voltage}</td></tr>
+                <tr><th>Length × width × height</th><td>{p.length_mm} × {p.width_mm} × {p.height_mm} mm (approx.)</td></tr>
+                {layoutText(p.layout) && <tr><th>Terminal layout</th><td>{layoutText(p.layout)}</td></tr>}
+                {p.bci_group && p.bci_group !== 'N/A' && <tr><th>BCI group size</th><td>{p.bci_group}</td></tr>}
+                <tr><th>Full-charge specific gravity</th><td>{p.full_charge_sg}</td></tr>
+                <tr><th>Warranty</th><td>{p.warranty_months ? <>{p.warranty_months} months* <span class="muted">(*conditions apply, as on the battery label)</span></> : <a href={wa(`Hi Kaycee, what is the warranty on the ${p.model} battery?`)} target="_blank" rel="noopener">Ask us on WhatsApp</a>}</td></tr>
+              </tbody>
+            </table>
+        </div>
+      </div>
+      <div class="tabpane" role="tabpanel" id="t2" aria-labelledby="tab-t2">
+        {isVehicle ? (
+          <>
+            <p class="muted">From the Kaycee catalogue. (P) = petrol, (D) = diesel. Not sure? <a href={wa(`Hi Kaycee, will the ${p.model} fit my vehicle? My vehicle is: `)} target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+            {vpages.length > 0 && <><h3 class="vph">Battery pages for these vehicles</h3><div class="vchips">{vpages.map((x) => <a href={vUrl(x)}>{x.name}</a>)}</div><h3 class="vph">Full catalogue list</h3></>}
+            <ul class="vlist">{v.map((x) => <li>{x}</li>)}</ul>
+          </>
+        ) : (
+          <div style="max-width:760px">
+            <p>{r.intro}</p>
+            {r.slug === 'inverter' && <p>Backup at a few common loads: {[200, 400, 600].map((w, i) => <>{i ? ' · ' : ''}{w} W ≈ <b>{fmtHours(backupHours(ah, w))}</b></>)}. <a href="/backup-calculator/">Work it out for your home</a>. Estimate only.</p>}
+            <p class="mb0"><a class="link" href={wa(`Hi Kaycee, is the ${p.model} right for my use? I need it for: `)} target="_blank" rel="noopener">Ask us if it suits your use <Icon name="arrow" /></a></p>
+          </div>
+        )}
+      </div>
+      <div class="tabpane" role="tabpanel" id="t3" aria-labelledby="tab-t3">
+        <ul class="ticks" style="max-width:760px">
+          {p.warranty_months
+            ? <li><Icon name="check" /><span><b>{p.warranty_months} months warranty*</b>, as printed on the battery label. *Conditions apply.</span></li>
+            : <li><Icon name="check" /><span>Warranty depends on the model. <a href={wa(`Hi Kaycee, what is the warranty on the ${p.model} battery?`)} target="_blank" rel="noopener">Ask us on WhatsApp</a> or ask your dealer before you buy.</span></li>}
+          <li><Icon name="check" /><span>Keep your bill. The serial number is punched on the battery; you need both for a claim.</span></li>
+          <li><Icon name="check" /><span><a href="/warranty/">Register your battery or make a claim online</a>, or send the bill photo on WhatsApp.</span></li>
+        </ul>
+      </div>
+      <div class="tabpane" role="tabpanel" id="t4" aria-labelledby="tab-t4">
+        <ul class="ticks" style="max-width:760px">
+          {!isVehicle && <li><Icon name="check" /><span>Top up with <b>distilled or battery water only</b>, never tap or RO water, and never acid. Check the level every month or two, more often in summer.</span></li>}
+          <li><Icon name="check" /><span>Recharge fully after use{r.slug === 'inverter' ? ' and after every power cut' : ''}. Leaving it half-empty for days shortens its life.</span></li>
+          <li><Icon name="check" /><span>Keep the terminals clean and tight. White or green powder stops current; clean it off and dry the terminals.</span></li>
+          {isVehicle
+            ? <li><Icon name="check" /><span>Clamp the battery firmly so it can't shake. A {r.vehicleWord} that stands for weeks should be started regularly or have the negative cable disconnected.</span></li>
+            : <li><Icon name="check" /><span>Keep it in a cool, dry, airy place, away from direct sun and water, ideally on a stand.</span></li>}
+          <li><Icon name="check" /><span>A fully charged Kaycee battery reads specific gravity {p.full_charge_sg} on a hydrometer.</span></li>
+        </ul>
+        <p class="mb0"><a class="link" href="/guides/battery-care/">Read the full battery care guide <Icon name="arrow" /></a> <a class="link" href="/battery-health-check/" style="margin-left:18px">Is my battery dying? Health check <Icon name="arrow" /></a></p>
+        {!isVehicle && <div style="margin-top:22px"><WaterReminder model={p.model} compact /></div>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap split">
+      <div>
+        <h2 style="font-size:1.5rem">Why Kaycee {r.name}</h2>
+        <ul class="ticks">{r.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul>
+        <p class="muted" style="font-size:14px">Made in our own ISO 9001 and ISO 14001 certified plant in Jalandhar.</p>
+      </div>
+      {r.video && <Video id={VIDEOS[r.video].id} title={VIDEOS[r.video].title} />}
+    </div>
+  </section>
+
+  {similar.length > 0 && (
+    <section class="section tight white">
+      <div class="wrap">
+        <div class="head"><h2 style="font-size:1.5rem">Similar {r.name} batteries</h2><a class="link" href={`/batteries/${r.slug}/`}>Full range <Icon name="arrow" /></a></div>
+        <div class="grid g4 plist">{similar.map((x) => <ProductCard p={x} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+<script>
+  const g = document.querySelector('[data-gal]');
+  const main = g?.querySelector<HTMLImageElement>('[data-main]');
+  g?.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((b) => b.addEventListener('click', () => {
+    if (main) main.src = b.dataset.src!;
+    g.querySelectorAll('.thumbs button').forEach((x) => x.setAttribute('aria-current', String(x === b)));
+  }));
+  const tl = document.querySelector<HTMLElement>('[data-tabs]');
+  const tabs = [...(tl?.querySelectorAll<HTMLButtonElement>('[role=tab]') ?? [])];
+  const show = (id: string, focus = false) => tabs.forEach((t) => {
+    const on = t.getAttribute('aria-controls') === id;
+    t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')!)?.classList.toggle('on', on);
+    if (on && focus) t.focus();
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.getAttribute('aria-controls')!));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) show(tabs[(i + d + tabs.length) % tabs.length].getAttribute('aria-controls')!, true);
+    });
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-tab-go]').forEach((a) => a.addEventListener('click', () => show(a.dataset.tabGo!)));
+</script>

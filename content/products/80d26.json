@@ -1,0 +1,19 @@
+{
+  "category": "Car / SUV",
+  "series": "JIS",
+  "model": "80D26",
+  "capacity_ah_c20": 70,
+  "length_mm": 258,
+  "width_mm": 172,
+  "height_mm": 225,
+  "layout": "L/R",
+  "applications": "Ambassador (P), Indica (D), Indigo Marina (D), Opel A-Star (D), Accent (D), Qualis (D), Thar(D), Xylo, Scorpio, Fiat-Uno (D), Palio (D), Cheve- Optra, Magnum (D), Atul Shakti 3 Wheeler (D), Bajaj Auto 3 Wheeler, Chevrolet Tavera (D), Fiat Petra/Linea (D), Adventure Sport (D), Palio SI 1.6/Adventure Sport 1.6 (P), Punto (D), Force Motors 3 Wheelers Minidoor Goods/ Passenger (D), Force Tractor Balwan 300/dx25 (D), HM Ambassador Isu, Zu/grand/av/gc Isuzu (CNG), ITL Muv-Rhino Dlx, ITL Tractor-Mustang 450/750 (D), Lotia Motors 3 Wheelers, M&M 3 Wheeler Champion Passenger/Goods, M&M Navi Star Load King SX (D), Scooter India Ltd 3 Wheeler Vikram 750/450/600 (D)/LPG, Vikram-1500/1000 (P)/LPG, Innova (D), Hyundai Elantra (P), Verna (D), Centessa (P), Pushpak, Nissan Terrano (P), Pajero (D)",
+  "render": "80D26",
+  "warranty_months": 30,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p4",
+  "render_is_family": false,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 3,
+  "image": ""
+}

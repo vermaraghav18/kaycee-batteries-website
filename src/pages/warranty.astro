@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, products, wa, urlOf, ahOf } from '../data/site';
+const models = products.map((p) => p.model);
+// warranty as printed on each battery's label (client sticker artworks 30-11-2026)
+const withW = products.filter((p) => p.warranty_months).sort((a, b) => (b.warranty_months ?? 0) - (a.warranty_months ?? 0) || ahOf(b) - ahOf(a));
+---
+<Base title="Warranty Registration & Claims" description="Register your Kaycee battery or raise a warranty claim online. Upload your bill and our customer care team will contact you." waText="Hi Kaycee, I have a warranty question.">
+  <PageHero title="Warranty registration and claims" lead="Register a new battery or tell us about a problem. Keep your bill: we need it for every claim." crumbs={[['Warranty']]} eyebrow="After-sales support" />
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="formcard">
+        <form class="form" name="warranty" method="POST" action="/thank-you/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_site">
+          <input type="hidden" name="form-name" value="warranty" />
+          <p class="hp"><label>Leave this empty <input name="company_site" /></label></p>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="request" value="Register battery" checked /><span>Register battery</span></label>
+            <label><input type="radio" name="request" value="Warranty claim" /><span>Warranty claim</span></label>
+          </div>
+          <div class="two">
+            <div><label for="w-name">Your name</label><input id="w-name" name="name" required autocomplete="name" /></div>
+            <div><label for="w-mob">Mobile number</label><input id="w-mob" name="mobile" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" /></div>
+          </div>
+          <div class="two">
+            <div><label for="w-model">Battery model</label><select id="w-model" name="model" required><option value="">Choose</option>{models.map((m) => <option>{m}</option>)}<option>Other / not sure</option></select></div>
+            <div><label for="w-serial">Serial number</label><input id="w-serial" name="serial" required /><div class="hint">Punched on the battery</div></div>
+          </div>
+          <div class="two">
+            <div><label for="w-date">Purchase date</label><input id="w-date" name="purchase_date" type="date" required /></div>
+            <div><label for="w-dealer">Shop you bought from</label><input id="w-dealer" name="dealer" /></div>
+          </div>
+          <div class="two">
+            <div><label for="w-city">City</label><input id="w-city" name="city" autocomplete="address-level2" /></div>
+            <div><label for="w-bill">Photo of the bill</label><input id="w-bill" name="bill" type="file" accept="image/*,application/pdf" /><div class="hint">JPG, PNG or PDF</div></div>
+          </div>
+          <div><label for="w-msg">Problem (for claims)</label><textarea id="w-msg" name="problem" style="min-height:80px"></textarea></div>
+          <button class="btn btn-y" type="submit">Send <Icon name="arrow" /></button>
+        </form>
+      </div>
+      <div class="stack">
+        <h2 style="font-size:1.5rem">Warranty at a glance</h2>
+        <div class="card wtable">
+          <h3>Warranty printed on the battery label</h3>
+          <table>
+            <tbody>
+              {withW.map((p) => <tr><th><a href={urlOf(p)}>{p.model}</a><span class="muted">{/^Car/.test(p.category) ? 'Car' : /Tractor/.test(p.category) ? 'Tractor' : 'Inverter'} · {ahOf(p)}Ah</span></th><td><b>{p.warranty_months}</b> months*</td></tr>)}
+            </tbody>
+          </table>
+          <p class="muted mb0" style="font-size:13px;margin-top:10px">*Conditions apply.</p>
+        </div>
+        <div class="card">
+          <h3>All other models</h3>
+          <p class="muted">Warranty depends on the model. Ask us for the terms of your battery before you buy.</p>
+          <a class="btn btn-wa btn-sm" href={wa('Hi Kaycee, what is the warranty on this battery model: ')} target="_blank" rel="noopener"><Icon name="whatsapp" />Ask about warranty</a>
+        </div>
+        <div class="note-box">Faster on WhatsApp: send a photo of the battery label and your bill to <b>{SITE.mobile}</b>.</div>
+      </div>
+    </div>
+  </section>
+</Base>

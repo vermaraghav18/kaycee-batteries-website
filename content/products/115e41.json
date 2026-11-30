@@ -1,0 +1,21 @@
+{
+  "category": "Truck, Bus & Tractor",
+  "series": "Commercial",
+  "model": "115E41",
+  "capacity_ah_c20": 110,
+  "length_mm": 410,
+  "width_mm": 175,
+  "height_mm": 232,
+  "layout": "L",
+  "applications": "Mahindra Jeep, Escort Tractors, Eicher 10.50/10.70, Traveller, HM-RTV, Swaraz Mazda, JCB Ashok Leyland Haulage Cargo, Class India Harvaster Combine, Eicher Tractor, John Deere Tractors, L&T Vibratory Compactor, Man Force Clumper, Swaraj Tractors, New Holland Tractors, Standard 9T.",
+  "render": "115E41",
+  "warranty_months": 36,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p5",
+  "capacity_on_label": "105AH@C20",
+  "note": "Catalogue says 110 Ah; the 115E41 sticker says 105AH@C20 and 36* months warranty (*conditions apply). Site uses the label value 105 Ah.",
+  "render_is_family": false,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 12,
+  "image": ""
+}

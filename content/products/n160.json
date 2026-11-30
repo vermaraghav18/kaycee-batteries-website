@@ -1,0 +1,19 @@
+{
+  "category": "Truck, Bus & Tractor",
+  "series": "Commercial",
+  "model": "N160",
+  "capacity_ah_c20": 160,
+  "length_mm": 500,
+  "width_mm": 222,
+  "height_mm": 258,
+  "layout": "R",
+  "applications": "Ashok Leyland & Tata Passener Buses Dumpers, Generators, Excavators, L&T Poclain Catter Pillar India Loaders, Escort Construction Special Vehicle, Swaraj Mazda Buses",
+  "render": "N180",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p5",
+  "render_is_family": true,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 14,
+  "image": ""
+}

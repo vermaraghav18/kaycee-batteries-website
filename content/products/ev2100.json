@@ -1,0 +1,19 @@
+{
+  "category": "E-Rickshaw",
+  "series": "E-Rickshaw Tubular",
+  "model": "EV2100",
+  "capacity_ah_c20": 135,
+  "length_mm": 415,
+  "width_mm": 176,
+  "height_mm": 282,
+  "layout": null,
+  "applications": "E-rickshaws",
+  "render": "EV2100",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p7",
+  "render_is_family": false,
+  "full_charge_sg": "1.265 ± 0.005",
+  "order": 23,
+  "image": ""
+}

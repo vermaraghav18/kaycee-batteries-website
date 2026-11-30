@@ -1,0 +1,27 @@
+---
+import { INUSE, inuseSrc } from '../data/site';
+interface Props { title: string; lead?: string; crumbs?: [string, string?][]; eyebrow?: string; photo?: keyof typeof INUSE; }
+const { title, lead, crumbs = [], eyebrow, photo } = Astro.props;
+const all: [string, string?][] = [['Home', '/'], ...crumbs];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: all.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, ...(u ? { item: new URL(u, Astro.site).toString() } : {}) })),
+};
+---
+<section class={`phero${photo ? ' photo' : ''}`}>
+  {photo && (
+    <picture class={`bgpic${(INUSE[photo] as any).narrow ? ' narrow' : ''}`} style={`--py:${INUSE[photo].py}%`}>
+      <source media="(max-width: 760px)" srcset={inuseSrc(photo, 640)} />
+      <source media="(max-width: 1300px)" srcset={inuseSrc(photo, 1200)} />
+      <img src={inuseSrc(photo, 2000)} alt={INUSE[photo].alt} width="2000" height="1116" fetchpriority="high" />
+    </picture>
+  )}
+  <div class="wrap">
+    <ol class="crumbs">{all.map(([n, u]) => <li>{u ? <a href={u}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol>
+    {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+    <h1>{title}</h1>
+    {lead && <p class="lead mb0">{lead}</p>}
+    <slot />
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>

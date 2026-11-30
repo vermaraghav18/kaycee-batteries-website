@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Video from '../components/Video.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, VIDEOS } from '../data/site';
+// All five are on the KayCee Batteries YouTube channel (oEmbed check 22-11-2026).
+const list = [
+  { k: 'plant' as const, d: 'A walk through our Jalandhar plant, from lead to the finished battery.', link: '/about/manufacturing/', lt: 'Our plant & quality' },
+  { k: 'tractor' as const, d: 'Kaycee batteries for tractors.', link: '/batteries/truck-tractor/', lt: 'Truck, bus & tractor range' },
+  { k: 'truck' as const, d: 'Kaycee batteries for trucks.', link: '/batteries/truck-tractor/', lt: 'Truck, bus & tractor range' },
+  { k: 'car' as const, d: 'Kaycee car batteries.', link: '/batteries/car/', lt: 'Car & SUV range' },
+  { k: 'erick' as const, d: 'Kaycee e-rickshaw batteries.', link: '/batteries/e-rickshaw/', lt: 'E-rickshaw range' },
+];
+const ld = list.map((v) => ({
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: VIDEOS[v.k].title, description: v.d,
+  thumbnailUrl: `https://i.ytimg.com/vi/${VIDEOS[v.k].id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEOS[v.k].id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${VIDEOS[v.k].id}`,
+}));
+---
+<Base title="Videos: Inside the Kaycee Plant and Our Batteries" description="Watch Kaycee videos: our battery plant in Jalandhar and our car, truck, tractor and e-rickshaw batteries." jsonld={ld}>
+  <PageHero title="Videos" lead="See where Kaycee batteries are made and the batteries at work. From our YouTube channel." crumbs={[['Videos']]} eyebrow="Watch" />
+  <section class="section tight">
+    <div class="wrap">
+      <div class="grid g2">
+        {list.map((v, i) => (
+          <div style={i === 0 ? 'grid-column:1 / -1' : ''}>
+            <Video id={VIDEOS[v.k].id} title={VIDEOS[v.k].title} />
+            <p class="muted" style="margin:6px 0 0;font-size:15px">{v.d} <a href={v.link}>{v.lt}</a></p>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:28px"><a class="btn btn-line" href={SITE.youtube} target="_blank" rel="noopener"><Icon name="video" />More on our YouTube channel</a></p>
+    </div>
+  </section>
+</Base>

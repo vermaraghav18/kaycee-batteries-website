@@ -1,0 +1,19 @@
+{
+  "category": "Car / SUV",
+  "series": "JIS",
+  "model": "55B24",
+  "capacity_ah_c20": 45,
+  "length_mm": 238,
+  "width_mm": 128,
+  "height_mm": 225,
+  "layout": "L",
+  "applications": "Hyundai Elentra, Accent (P), Viva (P), Xcent (P), Getz, Suzuki Versa, Grand Vitara, Cheve- Forester, Honda CRV, Civic, Accord, Altis (P), Maruti SX4 (AT), Kizashi (P)",
+  "render": "38B20",
+  "warranty_months": null,
+  "voltage": "12V",
+  "source": "Catalogue-KC-19-08-2026 p4",
+  "render_is_family": true,
+  "full_charge_sg": "1.260 ± 0.005",
+  "order": 2,
+  "image": ""
+}

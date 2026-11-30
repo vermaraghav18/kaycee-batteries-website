@@ -1,0 +1,136 @@
+---
+// One page per vehicle named in the Kaycee catalogue fitment lists (content/vehicles.json).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import DealerBand from '../../components/DealerBand.astro';
+import { VEHICLES, vUrl, typeOf, productsFor, vehiclesFor, type Vehicle } from '../../data/vehicles';
+import { ahOf, imgOf, urlOf, layoutText, wa, rangeOf, type Product } from '../../data/site';
+
+export const getStaticPaths = () => VEHICLES.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+const { v } = Astro.props as { v: Vehicle };
+const t = typeOf(v);
+const ps = productsFor(v);
+const multi = ps.length > 1;
+const fuelsOf = (p: Product) => v.fits.filter((f) => f.model === p.model).map((f) => f.fuel || (v.type === 'car' && multi ? 'Fuel not stated' : '')).filter(Boolean);
+const rawOf = (p: Product) => [...new Set(v.fits.filter((f) => f.model === p.model).map((f) => f.as))];
+const photo = v.type === 'car' ? 'car' : v.type === 'tractor' ? 'tractor' : 'truck';
+const models = ps.map((p) => p.model);
+const waText = `Hi Kaycee, I need a battery for my ${v.name}. Please tell me the right model and price.`;
+const title = `${v.name} Battery: Kaycee ${models.join(' / ')}${multi ? '' : ` ${ahOf(ps[0])}Ah`}`;
+const desc = multi
+  ? `Batteries for the ${v.name} from the Kaycee catalogue: ${ps.map((p) => `${p.model} (${ahOf(p)} Ah)`).join(', ')}. Pick by fuel or match your old battery's size. Price on WhatsApp.`
+  : `The Kaycee ${ps[0].model} (${ahOf(ps[0])} Ah, ${ps[0].length_mm}×${ps[0].width_mm}×${ps[0].height_mm} mm) fits the ${v.name}, as listed in the Kaycee catalogue. Price on WhatsApp.`;
+const lead = multi
+  ? `The Kaycee catalogue lists ${ps.length} batteries for the ${v.name}. Different engines and years take different sizes, so pick by fuel, or match the size printed on your old battery.`
+  : `The Kaycee catalogue lists the Kaycee ${ps[0].model} (${ahOf(ps[0])} Ah) for the ${v.name}.`;
+const sameBrand = VEHICLES.filter((x) => x.brand === v.brand && x.slug !== v.slug && v.type !== 'equipment').slice(0, 24);
+const sameBattery = VEHICLES.filter((x) => x.slug !== v.slug && !sameBrand.includes(x) && x.fits.some((f) => models.includes(f.model))).slice(0, 18);
+const page = (p: Product) => (p.source.match(/p(\d+)/) || [])[1];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `Kaycee batteries for the ${v.name}`,
+  itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(urlOf(p), Astro.site).toString(), name: `Kaycee ${p.model}` })),
+};
+---
+<Base title={title} description={desc} image={imgOf(ps[0], 1)} waText={waText} dealerBar jsonld={[ld]}>
+  <PageHero title={`${v.name} battery`} lead={lead} crumbs={[['Vehicles', '/vehicles/'], [v.name]]} eyebrow={`${t.name}${v.type === 'equipment' ? '' : ` · ${v.brand}`}`} photo={photo}>
+    <div class="btns" style="margin-top:20px">
+      <a class="btn btn-wa" href={wa(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" />Ask the price for my {t.one}</a>
+      <a class="btn btn-ghost" href="/vehicles/"><Icon name="search" />Another vehicle</a>
+    </div>
+  </PageHero>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">{multi ? `${ps.length} options` : 'The right fit'}</div><h2>Kaycee batteries for the {v.name}</h2></div></div>
+      <div class={`fitlist${multi ? '' : ' one'}`}>
+        {ps.map((p) => (
+          <article class="fitcard">
+            <a class="pic" href={urlOf(p)} tabindex="-1" aria-hidden="true"><img src={imgOf(p, 1, true)} alt="" width="480" height="360" loading="lazy" /></a>
+            <div class="body">
+              <div class="fuels">{[...new Set(fuelsOf(p))].map((f) => <span class={`fuel${f === 'Fuel not stated' ? ' ns' : ''}`}>{f}</span>)}</div>
+              <h3><a href={urlOf(p)}>Kaycee {p.model}</a></h3>
+              <p class="muted mb0">{rangeOf(p).name} · {p.series} series</p>
+              <dl class="fkv">
+                <div><dt>Capacity</dt><dd>{ahOf(p)} Ah</dd></div>
+                <div><dt>Size (L×W×H)</dt><dd>{p.length_mm}×{p.width_mm}×{p.height_mm} mm</dd></div>
+                {layoutText(p.layout) && <div><dt>Terminal layout</dt><dd>{layoutText(p.layout)}</dd></div>}
+                {p.warranty_months && <div><dt>Warranty</dt><dd>{p.warranty_months} months*</dd></div>}
+              </dl>
+              <div class="acts">
+                <a class="btn btn-wa" href={wa(`Hi Kaycee, please share the price of the Kaycee ${p.model} battery for my ${v.name}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />Price</a>
+                <a class="btn btn-line" href={urlOf(p)}>Details</a>
+                <button type="button" class="btn btn-line enqb" data-enq={p.model} aria-pressed="false"><Icon name="plus" /><span data-t>Add to list</span></button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      {multi && (
+        <div class="note-box" style="margin-top:18px">
+          <b>Why more than one battery?</b> The same {t.one} has been sold with different engines and in different years, and these take different battery sizes.
+          Look at the label on your old battery: most Kaycee {v.type === 'car' ? 'car' : 'vehicle'} batteries are named by their standard size (like {models.slice(0, 2).join(' or ')}), so pick the one that matches.
+          Still not sure? <a href={wa(`Hi Kaycee, which battery fits my ${v.name}? I am sending a photo of my old battery.`)} target="_blank" rel="noopener">Send a photo of your old battery on WhatsApp</a>.
+        </div>
+      )}
+    </div>
+  </section>
+
+  {multi && (
+    <section class="section tight white">
+      <div class="wrap">
+        <div class="head"><h2 style="font-size:1.5rem">Side by side</h2>{ps.length <= 3 && <a class="link" href={`/compare/?m=${models.join(',')}`}>Open in compare <Icon name="arrow" /></a>}</div>
+        <div class="tscroll">
+          <table class="tbl vtbl">
+            <thead><tr><th scope="col">&nbsp;</th>{ps.map((p) => <th scope="col"><a href={urlOf(p)}>{p.model}</a></th>)}</tr></thead>
+            <tbody>
+              {ps.some((p) => fuelsOf(p).length) && <tr><th scope="row">Catalogue says</th>{ps.map((p) => <td>{[...new Set(fuelsOf(p))].join(', ') || '—'}</td>)}</tr>}
+              <tr><th scope="row">Capacity (20-hour)</th>{ps.map((p) => <td><b>{ahOf(p)} Ah</b></td>)}</tr>
+              <tr><th scope="row">Length × width × height</th>{ps.map((p) => <td>{p.length_mm} × {p.width_mm} × {p.height_mm} mm</td>)}</tr>
+              <tr><th scope="row">Terminal layout</th>{ps.map((p) => <td>{layoutText(p.layout) ?? '—'}</td>)}</tr>
+              <tr><th scope="row">Voltage</th>{ps.map((p) => <td>{p.voltage}</td>)}</tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class={`section tight${multi ? '' : ' white'}`}>
+    <div class="wrap split">
+      <div>
+        <h2 style="font-size:1.5rem">How to be sure it fits</h2>
+        <ol class="sure">
+          <li><b>Read your old battery's label.</b> Look for a size code like {models[0]}.</li>
+          <li><b>Check the size and terminal side.</b> Length, width and height should match, and the + and − posts should be on the same side.</li>
+          <li><b>Ask us if in doubt.</b> Send a photo of your old battery on WhatsApp and we will confirm the right Kaycee model.</li>
+        </ol>
+      </div>
+      <div>
+        <details class="src" open>
+          <summary>Where this list comes from</summary>
+          <p>From the Kaycee battery catalogue (August 2026). The catalogue lists this {t.one} as:</p>
+          <ul>{ps.map((p) => rawOf(p).map((r) => <li><b>{p.model}</b> (catalogue page {page(p)}): “{r}”</li>))}</ul>
+          <p class="muted mb0">(P) = petrol, (D) = diesel. Vehicle names are spelt as they are commonly written.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {(sameBrand.length > 0 || sameBattery.length > 0) && (
+    <section class="section tight white">
+      <div class="wrap">
+        {sameBrand.length > 0 && (<>
+          <h2 style="font-size:1.25rem">More {v.brand} {v.type === 'car' ? 'models' : t.name.toLowerCase()}</h2>
+          <div class="vchips">{sameBrand.map((x) => <a href={vUrl(x)}>{x.name}</a>)}</div>
+        </>)}
+        {sameBattery.length > 0 && (<>
+          <h2 style="font-size:1.25rem;margin-top:22px">Other vehicles that use the {models.length > 1 ? 'same batteries' : `Kaycee ${models[0]}`}</h2>
+          <div class="vchips">{sameBattery.map((x) => <a href={vUrl(x)}>{x.name}</a>)}</div>
+        </>)}
+        <p style="margin-top:18px" class="mb0"><a class="link" href="/vehicles/">See every vehicle <Icon name="arrow" /></a></p>
+      </div>
+    </section>
+  )}
+  <DealerBand />
+</Base>
