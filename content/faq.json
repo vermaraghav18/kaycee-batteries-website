@@ -38,11 +38,6 @@
           "home": false,
           "q_hi": "Kaycee कौन-सी बैटरियाँ बनाती है?",
           "a_hi": "{{ranges}} रेंज में {{models}} मॉडल: {{rangeLinksHi}}। [कैटलॉग डाउनलोड करें (PDF)](/docs/kaycee-catalogue.pdf)।"
-        },
-        {
-          "q": "TEST question (Growvia check), please ignore",
-          "a": "TEST answer. This will be removed in a few minutes.",
-          "home": false
         }
       ],
       "cat_hi": "Kaycee बैटरी ख़रीदना"
