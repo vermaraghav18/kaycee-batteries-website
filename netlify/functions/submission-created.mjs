@@ -10,7 +10,7 @@ export const handler = async (event) => {
     const { payload } = JSON.parse(event.body || '{}');
     if (!payload) return { statusCode: 200, body: 'no payload' };
     const lead = leadFromPayload(payload);
-    await blobStore(getStore).set(lead.key, lead);
+    await blobStore(getStore, 'eventual').set(lead.key, lead);
     return { statusCode: 200, body: 'ok' };
   } catch (e) {
     console.error('[submission-created]', e && e.message);

@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const STORE_NAME = 'kaycee-editor';
-export const blobStore = (getStore) => {
-  const s = getStore({ name: STORE_NAME, consistency: 'strong' });
+// consistency 'strong' needs Netlify's uncachedEdgeURL, which the form event function (Lambda style) does not get: it uses 'eventual'.
+export const blobStore = (getStore, consistency = 'strong') => {
+  const s = getStore({ name: STORE_NAME, consistency });
   return {
     get: (k) => s.get(k, { type: 'json' }),
     set: (k, v) => s.setJSON(k, v),
