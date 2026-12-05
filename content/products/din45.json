@@ -14,5 +14,6 @@
   "source": "Catalogue-KC-19-08-2026 p4",
   "render_is_family": false,
   "full_charge_sg": "1.260 ± 0.005",
-  "order": 5
+  "order": 5,
+  "hidden": true
 }
