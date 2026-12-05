@@ -16,13 +16,17 @@ export const wa = (text: string) => `https://wa.me/${SITE.whatsapp}?text=${encod
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapQuery)}`;
 
 // YouTube videos on the KayCee Batteries channel (checked via oEmbed 22-11-2026)
-export const VIDEOS = videosJson as Record<'plant' | 'car' | 'truck' | 'tractor' | 'erick', { id: string; title: string }>;
+type Vid = { id: string; title: string };
+export const VIDEOS = videosJson as Record<'plant' | 'car' | 'truck' | 'tractor' | 'erick', Vid> & { more?: Vid[] };
+/** Google Analytics ID typed in the website editor (Business details); empty = no tracking. */
+export const GA_ID = ((settings as { gaId?: string }).gaId || '').trim();
 
 export type Product = {
   category: string; series: string; model: string; capacity_ah_c20: number;
   length_mm: number; width_mm: number; height_mm: number; layout: string | null;
   applications: string; render: string; warranty_months: number | null; voltage: string;
-  source: string; render_is_family: boolean; full_charge_sg: string; note?: string; order?: number; image?: string;
+  source: string; render_is_family: boolean; full_charge_sg: string; note?: string; order?: number; image?: string; imageSm?: string;
+  hidden?: boolean; bestSeller?: boolean; added?: string;
   capacity_on_label?: string; bci_group?: string; capacity_ah_c5?: number;
 };
 
@@ -47,7 +51,10 @@ export const inuseSet = (k: keyof typeof INUSE) => `/img/inuse/${k}-640.webp 640
 
 export const RANGES = rangesJson.ranges as Range[];
 
-export const products: Product[] = (Object.values(productFiles) as Product[]).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+/** Every battery file, hidden ones too (hidden = switched off in the website editor: no page, not listed anywhere). */
+export const allProducts: Product[] = (Object.values(productFiles) as Product[]).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+export const products: Product[] = allProducts.filter((p) => !p.hidden);
+export const bestSellers = products.filter((p) => p.bestSeller);
 
 export const slugOf = (p: Product) => p.model.toLowerCase();
 export const rangeOf = (p: Product) => RANGES.find((r) => r.key === p.category)!;
@@ -56,8 +63,10 @@ export const inRange = (r: Range) => products.filter((p) => p.category === r.key
 /** Capacity shown on the site. 115E41 uses its label value (105AH@C20), not the catalogue's 110. */
 export const ahOf = (p: Product) => (p.capacity_on_label ? parseInt(p.capacity_on_label, 10) : p.capacity_ah_c20);
 export const vehiclesOf = (p: Product) =>
-  p.applications.replace(/\.$/, '').split(/,\s*/).map((s) => s.trim()).filter(Boolean);
-export const imgOf = (p: Product, angle = 1, sm = false) => (p.image && angle === 1 ? p.image : `/img/cut/${p.render.toLowerCase()}-${angle}${sm ? '-sm' : ''}.webp`);
+  p.applications.replace(/\.$/, '').split(/,(?![^(]*\))\s*/).map((s) => s.trim()).filter(Boolean); // commas inside ( ) stay, e.g. "Amient (P,D)"
+/** Picture of a battery. A battery added in the editor has only its uploaded photo (no 3D render, one angle). */
+export const imgOf = (p: Product, angle = 1, sm = false) => (p.image && (angle === 1 || !p.render) ? (sm && p.imageSm ? p.imageSm : p.image) : `/img/cut/${p.render.toLowerCase()}-${angle}${sm ? '-sm' : ''}.webp`);
+export const anglesOf = (p: Product) => (p.render ? [1, 2, 3] : [1]);
 export const layoutText = (l: string | null) =>
   l === 'L/R' ? 'Left or right' : l === 'L' ? 'Left' : l === 'R' ? 'Right' : null;
 export const ahRange = (r: Range) => {

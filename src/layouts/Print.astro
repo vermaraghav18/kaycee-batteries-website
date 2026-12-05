@@ -18,5 +18,11 @@ const { title } = Astro.props;
   <meta name="robots" content="noindex, nofollow" />
   <title>{title}</title>
 </head>
-<body class="print"><slot /></body>
+<body class="print">
+  <div class="printbar" style="position:sticky;top:0;z-index:5;display:flex;gap:12px;justify-content:center;align-items:center;padding:12px;background:#111317;color:#fff;font:600 15px Inter,sans-serif">
+    <span>Kaycee spec sheet</span><button type="button" onclick="window.print()" style="min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#E3262F;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer">Print or save as PDF</button>
+  </div>
+  <style is:inline>@media print { .printbar { display: none !important; } }</style>
+  <slot />
+</body>
 </html>

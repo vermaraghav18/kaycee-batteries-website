@@ -6,8 +6,8 @@ import Video from '../components/Video.astro';
 import VehicleSearch from '../components/VehicleSearch.astro';
 import ProductCard from '../components/ProductCard.astro';
 import DealerBand from '../components/DealerBand.astro';
-import { SITE, RANGES, RANGE_ICON, PROCESS, CERTS, AWARDS, CLIENTS, VIDEOS, FAQ, md, products, inRange, ahRange, wa } from '../data/site';
-const featured = ['38B20', '115E41', 'TT20000', 'EV2100'].map((m) => products.find((p) => p.model === m)!);
+import { SITE, RANGES, RANGE_ICON, PROCESS, CERTS, AWARDS, CLIENTS, VIDEOS, FAQ, md, products, bestSellers, inRange, ahRange, wa } from '../data/site';
+const featured = ['38B20', '115E41', 'TT20000', 'EV2100'].map((m) => products.find((p) => p.model === m)!).filter(Boolean);
 const FAQ3 = FAQ.cats.flatMap((c) => c.items).filter((x) => x.home).slice(0, 4);
 import { VEHICLES, VTYPES, vUrl } from '../data/vehicles';
 const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-tractor', 'tata-ace', 'mahindra-scorpio'].map((x) => VEHICLES.find((v) => v.slug === x)!).filter(Boolean);
@@ -34,7 +34,7 @@ const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-trac
         </div>
         <div class="hero-art">
           <div class="glow"></div>
-          <img class="big" src="/img/cut/115e41-2.webp" alt="Kaycee 115E41 tractor battery" width="1000" height="760" fetchpriority="high" />
+          <img class="big" src="/img/cut/115e41-2.webp" srcset="/img/cut/115e41-2-sm.webp 480w, /img/cut/115e41-2.webp 1000w" sizes="(max-width: 860px) 80vw, 460px" alt="Kaycee 115E41 tractor battery" width="1000" height="760" fetchpriority="high" />
           <div class="float-chip a"><b>36 months</b>warranty* on the 115E41</div>
           <div class="float-chip b"><b>ISO 9001 &amp; 14001</b>certified plant</div>
           <div class="float-chip c"><b>{SITE.monthly}</b>batteries made every month</div>
@@ -99,6 +99,15 @@ const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-trac
       <div style="margin-top:22px;max-width:640px"><VehicleSearch label="Know your vehicle? Type its name" /></div>
     </div>
   </section>
+
+  {bestSellers.length > 0 && (
+  <section class="section" style="padding-top:0" data-best>
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Most asked for</div><h2>Best sellers</h2></div><a class="btn btn-line" href="/batteries/">All batteries →</a></div>
+      <div class="hscroll">{bestSellers.map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+  )}
 
   <section class="section" style="padding-top:0">
     <div class="wrap">

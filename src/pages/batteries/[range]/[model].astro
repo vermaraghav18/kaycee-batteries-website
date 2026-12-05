@@ -6,7 +6,7 @@ import Icon from '../../../components/Icon.astro';
 import WaterReminder from '../../../components/WaterReminder.astro';
 import { backupHours, fmtHours } from '../../../lib/backup';
 import { vehiclesFor, vUrl } from '../../../data/vehicles';
-import { products, rangeOf, slugOf, urlOf, ahOf, imgOf, vehiclesOf, layoutText, wa, SITE, VIDEOS, inRange, type Product } from '../../../data/site';
+import { products, rangeOf, slugOf, urlOf, ahOf, imgOf, anglesOf, vehiclesOf, layoutText, wa, SITE, VIDEOS, inRange, type Product } from '../../../data/site';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { range: rangeOf(p).slug, model: slugOf(p) }, props: { p } }));
@@ -17,8 +17,8 @@ const ah = ahOf(p);
 const v = vehiclesOf(p);
 const isVehicle = r.slug === 'car' || r.slug === 'truck-tractor';
 const vpages = vehiclesFor(p.model);
-const angles = [1, 2, 3];
-const familyModel = p.render.toUpperCase();
+const angles = anglesOf(p);
+const familyModel = (p.render || p.model).toUpperCase();
 const similar = inRange(r).filter((x) => x.model !== p.model).sort((a, b) => Math.abs(ahOf(a) - ah) - Math.abs(ahOf(b) - ah)).slice(0, 4);
 const waText = `Hi Kaycee, please share the price and details of the Kaycee ${p.model} battery.`;
 const short = r.slug === 'golf-cart' ? `${p.voltage} deep-cycle golf cart battery` : r.slug === 'e-rickshaw' ? 'e-rickshaw tubular battery' : r.slug === 'inverter' ? (p.height_mm > p.width_mm * 1.5 ? 'tall tubular inverter battery' : 'tubular inverter battery') : r.slug === 'car' ? `${p.series} car battery` : 'truck, bus & tractor battery';

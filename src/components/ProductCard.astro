@@ -9,6 +9,7 @@ const isVehicle = /Car|Truck/.test(p.category);
 <article class="pcard" data-ah={ahOf(p)} data-series={p.series} data-model={p.model} data-len={p.length_mm}>
   <a class="pic" href={urlOf(p)} tabindex="-1" aria-hidden="true">
     {p.warranty_months && <span class="tag">{p.warranty_months} months warranty*</span>}
+    {p.bestSeller && <span class="tag best">★ Best seller</span>}
     <img src={imgOf(p, 1, true)} alt="" width="480" height="360" loading="lazy" />
   </a>
   <div class="body">

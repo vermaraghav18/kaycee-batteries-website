@@ -1,6 +1,6 @@
 # Builds content/vehicles.json from the catalogue fitment lists (content/products/*.json "applications").
 # Every row = one catalogue mention: display name | brand | type | MODEL | fuel | exact catalogue words.
-# Only names spelt clearly in the catalogue are used. Spelling fixed for display (Elentra -> Elantra),
+# Only names spelt clearly in the catalogue are used. Spelling fixed for display (Elantra -> Elantra),
 # the raw catalogue text is kept in "as" so it can be checked. Unclear entries are left out on purpose
 # (HM Cadia, HM Sports, Opel A-Star (D), Lotia, Pushpak, Standard 9T, Man Force Clumper, Swaraj Fire Tender,
 # San Strom, Amient, Velsatis, BMW 800 Series, Bajaj Excel, Rider, Pal, 118 Ne/339) - they stay on the model pages.
@@ -45,7 +45,7 @@ Nissan Sunny|Nissan|car|38B20|P|Nissan Sunny (P)
 Daewoo Matiz|Daewoo|car|38B20||Matiz
 Chevrolet Spark|Chevrolet|car|38B20||Spark
 # ---------- 55B24 ----------
-Hyundai Elantra|Hyundai|car|55B24||Hyundai Elentra
+Hyundai Elantra|Hyundai|car|55B24||Hyundai Elantra
 Hyundai Accent|Hyundai|car|55B24|P|Accent (P)
 Hyundai Accent Viva|Hyundai|car|55B24|P|Viva (P)
 Hyundai Xcent|Hyundai|car|55B24|P|Xcent (P)
@@ -180,13 +180,13 @@ Tata 807|Tata|truck|N135||Tata-608, 709, LPT 709E, 807, 1109
 Tata 1109|Tata|truck|N135||Tata-608, 709, LPT 709E, 807, 1109
 JCB machines|JCB|equipment|N135||JCB
 # ---------- N160 ----------
-Ashok Leyland bus|Ashok Leyland|bus|N160||Ashok Leyland & Tata Passener Buses
-Tata bus|Tata|bus|N160||Ashok Leyland & Tata Passener Buses
+Ashok Leyland bus|Ashok Leyland|bus|N160||Ashok Leyland & Tata Passenger Buses
+Tata bus|Tata|bus|N160||Ashok Leyland & Tata Passenger Buses
 Dumper|Dumper|equipment|N160||Dumpers
 Generator & DG set|Generator|equipment|N160||Generators
 Excavator & earth mover|Earth mover|equipment|N160||Excavators
 L&T Poclain excavator|L&T|equipment|N160||L&T Poclain
-Caterpillar loader|Caterpillar|equipment|N160||Catter Pillar India Loaders
+Caterpillar loader|Caterpillar|equipment|N160||Caterpillar India Loaders
 Swaraj Mazda truck & bus|Swaraj Mazda|bus|N160||Swaraj Mazda Buses
 # ---------- N180 ----------
 Tata LPT trucks|Tata|truck|N180||Tata-LPT 1515/1312/1613/1615/2515
@@ -197,10 +197,10 @@ Forklift|Forklift|equipment|N180||Fork Lifters
 Excavator & earth mover|Earth mover|equipment|N180||Earth Movers
 Crane|Crane|equipment|N180||Cranes
 Dumper|Dumper|equipment|N180||Dumpers
-Ashok Leyland bus|Ashok Leyland|bus|N180||Ashok Leyland Passanger 12 MT Retarder Bus
+Ashok Leyland bus|Ashok Leyland|bus|N180||Ashok Leyland Passenger 12 MT Retarder Bus
 # ---------- DIN45 ----------
 Fiat Uno|Fiat|car|DIN45|P|Fiat-Uno (P)
-Peugeot 309|Peugeot|car|DIN45|P|Peuget 309 (P)
+Peugeot 309|Peugeot|car|DIN45|P|Peugeot 309 (P)
 Fiat Siena|Fiat|car|DIN45||Fiat Siena
 Fiat Palio Stile|Fiat|car|DIN45||Palio Stile
 Fiat Petra|Fiat|car|DIN45||Petra
@@ -219,19 +219,19 @@ Daewoo Nexia|Daewoo|car|DIN55||Nexia
 Daewoo Cielo|Daewoo|car|DIN55||Cielo-PS
 Opel Astra|Opel|car|DIN55|P|Opel Astra (P)
 Opel Corsa|Opel|car|DIN55||Corsa, Corsa Sail, Swing
-Peugeot 309|Peugeot|car|DIN55|D|Peugot 309 (D)
+Peugeot 309|Peugeot|car|DIN55|D|Peugeot 309 (D)
 Honda Accord|Honda|car|DIN55||Honda Accord
 Hyundai Accent|Hyundai|car|DIN55||Hyundai Accent
 Hyundai Accent Viva|Hyundai|car|DIN55||Viva
-Opel Vectra|Opel|car|DIN55||Opal Vectra
+Opel Vectra|Opel|car|DIN55||Opel Vectra
 Skoda Octavia|Skoda|car|DIN55||Skoda Octavia
 Chevrolet U-VA|Chevrolet|car|DIN55|P|Aveo U-VA (P)
 Chevrolet Beat|Chevrolet|car|DIN55|P|Beat (P)
 Fiat Uno|Fiat|car|DIN55|D|Fiat Uno (D)
 Fiat Petra|Fiat|car|DIN55|D|Petra (D)
-Fiat Linea|Fiat|car|DIN55|D|LInea (D)
+Fiat Linea|Fiat|car|DIN55|D|Linea (D)
 Fiat Palio|Fiat|car|DIN55|P|Palio (P), Palio (NV) (P)
-Fiat Palio Adventure|Fiat|car|DIN55|P|Advanture-Sport (P)
+Fiat Palio Adventure|Fiat|car|DIN55|P|Adventure Sport (P)
 Piaggio Ape|Piaggio|three-wheeler|DIN55|D|Piaggio Apr 801 (D)
 Skoda Fabia|Skoda|car|DIN55||Skoda Fabia
 Ford EcoSport|Ford|car|DIN55||Ecosport
@@ -245,8 +245,8 @@ Volkswagen Jetta|Volkswagen|car|DIN60|D|Hyundai Jetta (D)
 Hyundai Accent|Hyundai|car|DIN60|D|Accent (D)
 Skoda Octavia|Skoda|car|DIN60|P|Skoda-Octavia (P)
 Skoda Rapid|Skoda|car|DIN60|D|Rapid (D)
-Volkswagen Polo|Volkswagen|car|DIN60|D|Volks-wogen Polo Vento (D)
-Volkswagen Vento|Volkswagen|car|DIN60|D|Volks-wogen Polo Vento (D)
+Volkswagen Polo|Volkswagen|car|DIN60|D|Volkswagen Polo Vento (D)
+Volkswagen Vento|Volkswagen|car|DIN60|D|Volkswagen Polo Vento (D)
 Nissan Sunny|Nissan|car|DIN60|D|Nissan Sunny (D)
 Renault Duster|Renault|car|DIN60|D|Renault Duster (D)
 Renault Pulse|Renault|car|DIN60|D|Pulse (D)
@@ -258,14 +258,14 @@ Maruti Ertiga|Maruti Suzuki|car|DIN65|D|Ertiga (D)
 Maruti Ritz|Maruti Suzuki|car|DIN65|D|Ritz (D)
 # ---------- DIN74 ----------
 Chevrolet Aveo|Chevrolet|car|DIN74|P|Aveo (P)
-Mercedes-Benz E-Class|Mercedes-Benz|car|DIN74||Marc-Benz E220
+Mercedes-Benz E-Class|Mercedes-Benz|car|DIN74||Mercedes-Benz E220
 Ford Escort|Ford|car|DIN74|D|Ford Escort D1.8
 Hyundai Accent|Hyundai|car|DIN74|D|Accent (D)
-Ford Ikon|Ford|car|DIN74|D|Icon 1.3/1.6/1.8 (D)
+Ford Ikon|Ford|car|DIN74|D|Ikon 1.3/1.6/1.8 (D)
 Skoda Octavia|Skoda|car|DIN74|D|Skoda-Octavia Elegance 1.9 TDI
 Skoda Octavia|Skoda|car|DIN74|P|Elegance 2.0 (P)
 Skoda Fabia|Skoda|car|DIN74|P/D|Fabia(P/D)
-Skoda Rapid|Skoda|car|DIN74|D|Scoda Rapid New (D)
+Skoda Rapid|Skoda|car|DIN74|D|Skoda Rapid New (D)
 Skoda Superb|Skoda|car|DIN74|P/D|Super B (P/D)
 Skoda Yeti|Skoda|car|DIN74|D|New Yeti (D)
 Opel Astra|Opel|car|DIN74|D|Opel Astra (D)
@@ -285,7 +285,7 @@ BMW X5|BMW|car|DIN88||X5
 Mercedes-Benz E-Class|Mercedes-Benz|car|DIN88||Merc-Benz E-Class
 Mercedes-Benz S-Class|Mercedes-Benz|car|DIN88||S-Class
 Mercedes-Benz C-Class|Mercedes-Benz|car|DIN88||C180, C 220, C280
-Volkswagen Touareg|Volkswagen|car|DIN88||Volkswagan- Touareg
+Volkswagen Touareg|Volkswagen|car|DIN88||Volkswagen- Touareg
 Volkswagen Phaeton|Volkswagen|car|DIN88||Phaeton
 Volkswagen Multivan|Volkswagen|car|DIN88||Multivan
 """

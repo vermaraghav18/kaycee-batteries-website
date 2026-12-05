@@ -29,6 +29,7 @@ interface Props {
 const { title, description, image = '/img/brand/robot-1200.webp', waText = 'Hi Kaycee, I have a question about your batteries.', dealerBar = false, jsonld = [], model } = Astro.props;
 const fullTitle = title.includes('Kaycee') ? title : `${title} | Kaycee Batteries`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const is404 = /^\/404(\.html|\/)?$/.test(Astro.url.pathname); // the error page has no address of its own
 const noindex = import.meta.env.PUBLIC_NOINDEX !== 'false'; // preview builds stay out of Google until launch
 const org = {
   '@context': 'https://schema.org',
@@ -43,18 +44,42 @@ const org = {
   address: { '@type': 'PostalAddress', streetAddress: 'C-105, Focal Point Extn.', addressLocality: 'Jalandhar', postalCode: '144004', addressRegion: 'Punjab', addressCountry: 'IN' },
   sameAs: [SITE.youtube],
 };
+// LocalBusiness = the Jalandhar plant (home + contact pages). Client facts only: no map pin, no opening hours (not in any client document).
+const tel = (h: string) => h.replace(/^tel:/, '');
+const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': new URL('/#plant', Astro.site).toString(),
+  name: 'Kaycee Batteries (Action Batteries Pvt. Ltd.)',
+  description: `Battery manufacturer in Jalandhar since ${SITE.since}: car, truck, tractor, inverter, e-rickshaw and golf cart batteries.`,
+  url: Astro.site?.toString(),
+  image: new URL('/img/brand/robot-1200.webp', Astro.site).toString(),
+  logo: new URL('/img/brand/kaycee-logo.webp', Astro.site).toString(),
+  telephone: tel(SITE.phoneHref),
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'C-105, Focal Point Extn.', addressLocality: 'Jalandhar', postalCode: '144004', addressRegion: 'Punjab', addressCountry: 'IN' },
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapQuery)}`,
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: SITE.tollFreeHref.replace(/^tel:/, ''), contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi'] },
+    { '@type': 'ContactPoint', telephone: tel(SITE.mobileHref), contactType: 'customer service', areaServed: 'IN' },
+  ],
+  foundingDate: String(SITE.since),
+  parentOrganization: { '@type': 'Organization', name: SITE.company },
+  sameAs: [SITE.youtube],
+} : null;
 ---
 <!doctype html>
 <html lang="en-IN">
 <head>
   <meta charset="utf-8" />
   <script is:inline>try{if(localStorage.getItem('kc-admin')){var l=document.createElement('link');l.rel='stylesheet';l.href='/admin/editor.css';document.head.appendChild(l);addEventListener('DOMContentLoaded',function(){var s=document.createElement('script');s.type='module';s.src='/admin/editor.js';document.body.appendChild(s)})}}catch(e){}</script>
-  <script is:inline>try{if(localStorage.getItem('kc-lang')==='hi'){document.documentElement.classList.add('hi-wait');setTimeout(function(){document.documentElement.classList.remove('hi-wait')},1500)}}catch(e){}</script>
+  <script is:inline>try{var P=location.pathname,H=P.indexOf('/hi/')===0;if(!H&&localStorage.getItem('kc-lang')==='hi'&&!localStorage.getItem('kc-admin')&&!/^\/(admin|print)\//.test(P)&&/\/$/.test(P)&&!document.querySelector('meta[name=kc-404]')){location.replace('/hi'+P+location.search+location.hash)}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex, nofollow" />}
-  <link rel="canonical" href={canonical} />
+  {!is404 && <link rel="canonical" href={canonical} />}
+  {is404 && <meta name="kc-404" content="1" />}
   <meta name="theme-color" content="#111317" />
   <link rel="icon" href="/favicon.png" type="image/png" />
   <meta property="og:type" content="website" />
@@ -62,10 +87,11 @@ const org = {
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(image, Astro.site)} />
-  <meta property="og:url" content={canonical} />
+  {!is404 && <meta property="og:url" content={canonical} />}
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  {local && <script type="application/ld+json" set:html={JSON.stringify(local)} />}
   <slot name="head" />
   <Analytics />
 </head>
@@ -145,7 +171,7 @@ const org = {
     const goHindi = async () => {
       try {
         dict = dict || await (await fetch('/i18n/hi.json')).json();
-        document.documentElement.lang = 'hi';
+        if (!document.documentElement.lang.startsWith('hi')) document.documentElement.lang = 'hi';
         // long text (FAQ answers, guides) ships a full Hindi version in a <template data-hi> right after the English block
         document.querySelectorAll<HTMLElement>('[data-bi]').forEach((el) => { const t = el.nextElementSibling; if (t instanceof HTMLTemplateElement && t.hasAttribute('data-hi')) el.innerHTML = t.innerHTML; });
         translate(document.body); setPressed('hi');
@@ -156,12 +182,18 @@ const org = {
       } catch (e) { /* stay in English */ }
       document.documentElement.classList.remove('hi-wait');
     };
+    // Hindi pages live at /hi/... (made at build time, see scripts/hindi-pages.mjs). Text that scripts add later
+    // (finder, calculator, compare, search) is still translated here. Unknown addresses (404) fall back to the live swap.
+    const P = location.pathname; const onHi = P === '/hi/' || P.startsWith('/hi/');
     let saved = 'en'; try { saved = localStorage.getItem('kc-lang') || 'en'; } catch (e) {}
-    if (saved === 'hi') goHindi();
+    if (onHi) { try { localStorage.setItem('kc-lang', 'hi'); } catch (e) {} goHindi(); }
+    else if (saved === 'hi' && document.querySelector('meta[name=kc-404]')) goHindi();
     document.querySelectorAll<HTMLButtonElement>('[data-lang] button').forEach((b) => b.addEventListener('click', () => {
       const l = b.dataset.l!; try { localStorage.setItem('kc-lang', l); } catch (e) {}
-      if (l === 'hi' && document.documentElement.lang !== 'hi') { goHindi(); (window as any).kcTrack?.('language', { lang: 'hi' }); }
-      if (l === 'en' && document.documentElement.lang === 'hi') location.reload();
+      const rest = location.search + location.hash;
+      if (l === 'hi' && !onHi) { (window as any).kcTrack?.('language', { lang: 'hi' }); if (document.querySelector('meta[name=kc-404]') || /^\/(admin|print)\//.test(P)) goHindi(); else location.href = '/hi' + P + rest; }
+      if (l === 'en' && onHi) location.href = (P.slice(3) || '/') + rest;
+      else if (l === 'en' && document.documentElement.lang === 'hi') location.reload();
     }));
 
     // v2 scroll reveal: below-the-fold blocks fade up once as they come into view (skipped for reduced motion)

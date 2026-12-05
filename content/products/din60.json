@@ -7,7 +7,7 @@
   "width_mm": 175,
   "height_mm": 190,
   "layout": "L",
-  "applications": "Fiat- Uno (D), Palio (P/D), Siena (D), Petra (D), Chevrolet Opel- Vectra (P), Hyundai Jetta (D), Accent (D), Skoda-Octavia (P), Rapid (D), Volks-wogen Polo Vento (D), Nissan Sunny (D), Renault Duster (D), Pulse (D), Scala (D)",
+  "applications": "Fiat- Uno (D), Palio (P/D), Siena (D), Petra (D), Chevrolet Opel- Vectra (P), Hyundai Jetta (D), Accent (D), Skoda-Octavia (P), Rapid (D), Volkswagen Polo Vento (D), Nissan Sunny (D), Renault Duster (D), Pulse (D), Scala (D)",
   "render": "DIN75",
   "warranty_months": null,
   "voltage": "12V",

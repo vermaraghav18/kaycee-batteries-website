@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="/"><img src="/img/brand/kaycee-logo.webp" alt="Kaycee Batteries" width="640" height="359" loading="lazy" /></a>
+        <a class="logo" href="/"><img src="/img/brand/kaycee-logo-240.webp" srcset="/img/brand/kaycee-logo-240.webp 240w, /img/brand/kaycee-logo.webp 640w" sizes="82px" alt="Kaycee Batteries" width="640" height="359" loading="lazy" /></a>
         <p>{SITE.slogan}.<br />Made by {SITE.company}, Jalandhar, since {SITE.since}.</p>
         <p><a href={mapsLink} target="_blank" rel="noopener">{SITE.address}</a></p>
         <div class="social"><a href={SITE.youtube} target="_blank" rel="noopener" aria-label="Kaycee Batteries on YouTube"><Icon name="video" /></a><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a><a href={SITE.tollFreeHref} aria-label="Call toll-free"><Icon name="phone" /></a></div>

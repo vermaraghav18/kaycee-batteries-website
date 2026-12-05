@@ -6,8 +6,8 @@ from pathlib import Path
 from PIL import Image
 
 SITE = Path(__file__).resolve().parent.parent
-A = SITE.parent / "assets"
-SRC = SITE.parent / "from-client-22-11"
+A = SITE.parent.parent / "3-photos-renders"
+SRC = SITE.parent.parent / "2-client-files" / "from-client-22-11"
 OUT = SITE / "public" / "img"
 DOCS = SITE / "public" / "docs"
 

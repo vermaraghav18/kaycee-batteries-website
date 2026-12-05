@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseHTML } from 'linkedom';
 import { applyEdits, blocks, textOf, hash, key, norm } from '../public/admin/apply.js';
+import { buildHindiPages, keepTail } from './hindi-pages.mjs';
+import { specPdfs } from './spec-pdfs.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -27,7 +29,8 @@ const has = data.edits.length || data.images.length;
 for (const file of pages) {
   const rel = '/' + path.relative(DIST, file).replace(/index\.html$/, '').replace(/\\/g, '/');
   if (rel.startsWith('/admin/') || rel.startsWith('/print/')) { if (!has) continue; }
-  const html = fs.readFileSync(file, 'utf8');
+  const raw = fs.readFileSync(file, 'utf8');
+  const html = keepTail(raw); // page scripts after </html> would be lost when the page is written back
   const { document } = parseHTML(html);
   if (has) {
     const n = applyEdits(document, data);
@@ -51,7 +54,21 @@ fs.mkdirSync(path.join(DIST, 'admin'), { recursive: true });
 const out = (n, v) => fs.writeFileSync(path.join(DIST, 'admin', n), JSON.stringify(v));
 out('edits.json', data);
 const products = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'content/products')).filter((f) => f.endsWith('.json')).map((f) => { const p = read('content/products/' + f); return [p.model, p]; }));
-out('data.json', { settings: read('content/settings.json', {}), products });
+const guides = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'content/guides')).filter((f) => f.endsWith('.md')).map((f) => {
+  const r = (d) => { try { return fs.readFileSync(path.join(ROOT, d, f), 'utf8'); } catch { return ''; } };
+  return [f.replace(/\.md$/, ''), { en: r('content/guides'), hi: r('content/guides-hi') }];
+}));
+out('data.json', { settings: read('content/settings.json', {}), products, videos: read('content/videos.json', {}), faq: read('content/faq.json', {}), guides });
 out('text-pages.json', Object.fromEntries(counts));
 out('version.json', { rev: data.rev || '', built: new Date().toISOString() });
+// Hindi /hi/ pages (after the edits, so they carry the client's changes too)
+const t1 = Date.now();
+const hiRes = buildHindiPages(DIST, process.env.SITE_URL || 'https://kaycee-preview.netlify.app');
+fs.mkdirSync(path.join(ROOT, '.astro'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, '.astro', 'hindi-left.json'), JSON.stringify(Object.fromEntries([...hiRes.englishLeft].sort((a, b) => b[1].length - a[1].length)), null, 1));
+console.log(`[hindi] ${hiRes.pages} /hi/ pages in ${Date.now() - t1} ms, ${hiRes.englishLeft.size} English strings left (list: .astro/hindi-left.json)`);
 console.log(`[edits] ${data.edits.length} text + ${data.images.length} photo changes, ${changed} places updated, ${pages.length} pages scanned in ${Date.now() - t0} ms`);
+
+// spec-sheet PDFs for sheets that changed (after the Hindi pages, so a fallback link also lands in /hi/ pages)
+const sp = await specPdfs(DIST, ROOT);
+console.log(`[spec-pdf] ${sp.total} sheets: ${sp.made} made, ${sp.total - sp.made - sp.fallback} unchanged${sp.fallback ? `, ${sp.fallback} FALLBACK to print page (${sp.links} links)` : ''} in ${sp.ms} ms`);

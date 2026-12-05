@@ -5,6 +5,9 @@
 //   ADMIN_PASSWORD_HASH  scrypt$<salt hex>$<hash hex>   make one with: node tools/admin-password.mjs
 //   SESSION_SECRET       any long random text
 //   GITHUB_TOKEN, GITHUB_REPO (owner/name), GITHUB_BRANCH (default main)  only for the Netlify Function
+// store = small saved records (Netlify Blobs on Netlify, a folder on this Mac): {get(key), set(key, value), list(prefix)}
+//   'password'      a new password set from the editor (overrides ADMIN_PASSWORD_HASH)
+//   'lead/<time>-<id>'  one enquiry from a website form (written by netlify/functions/submission-created.mjs)
 import crypto from 'node:crypto';
 
 const COOKIE = 'kc_admin';
@@ -24,11 +27,18 @@ function checkPassword(pw, stored) {
   if (kind !== 'scrypt' || !salt || !h) return false;
   return eq(crypto.scryptSync(String(pw), salt, 32).toString('hex'), h);
 }
-function session(req, env) {
+async function currentHash(env, store) {
+  try { const r = store && await store.get('password'); if (r && r.hash) return r.hash; } catch { /* fall back to the Netlify setting */ }
+  return env.ADMIN_PASSWORD_HASH;
+}
+// the cookie is tied to the current password: changing it logs out every other browser
+const fp = (h) => crypto.createHash('sha256').update(String(h || '')).digest('hex').slice(0, 12);
+const token = (env, h) => { const exp = String(Date.now() + DAYS * 864e5); return `${exp}.${sign(exp + '.' + fp(h), env.SESSION_SECRET)}`; };
+async function session(req, env, store) {
   const c = (req.headers.get('cookie') || '').split(/;\s*/).find((x) => x.startsWith(COOKIE + '='));
   if (!c || !env.SESSION_SECRET) return false;
   const [exp, sig] = c.slice(COOKIE.length + 1).split('.');
-  return Number(exp) > Date.now() && eq(sig || '', sign(exp, env.SESSION_SECRET));
+  return Number(exp) > Date.now() && eq(sig || '', sign(exp + '.' + fp(await currentHash(env, store)), env.SESSION_SECRET));
 }
 const cookie = (req, value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${new URL(req.url).protocol === 'https:' ? '; Secure' : ''}`;
 
@@ -41,16 +51,77 @@ function clean(html) {
     .slice(0, 20000);
 }
 const str = (v, n = 2000) => String(v ?? '').slice(0, n);
+const cleanMd = (t, n = 80000) => String(t || '')
+  .replace(/<\s*(script|style|iframe|object|embed|form|input|textarea)[\s\S]*?(<\/\s*\1\s*>|$)/gi, '')
+  .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '').replace(/\r\n/g, '\n').slice(0, n);
+const num = (v, min, max) => { const n = Number(v); return v !== '' && v != null && Number.isFinite(n) && n >= min && n <= max ? n : null; };
+const okPath = (p) => typeof p === 'string' && /^\/img\/[\w./-]+\.(webp|png|jpe?g|svg)$/i.test(p) && !p.includes('..');
+export const RANGE_KEYS = ['Car / SUV', 'Truck, Bus & Tractor', 'Inverter & Tubular', 'E-Rickshaw', 'Golf Cart'];
+export const MODEL_RE = /^[A-Za-z0-9-]{2,20}$/;
+
+/** A battery as saved in content/products/<model>.json. Returns null if a required fact is missing. */
+export function cleanProduct(p, model) {
+  if (!p || typeof p !== 'object' || p.model !== model || !MODEL_RE.test(model) || !RANGE_KEYS.includes(p.category)) return null;
+  const o = {
+    category: p.category, series: str(p.series, 80), model,
+    capacity_ah_c20: num(p.capacity_ah_c20, 1, 5000),
+    length_mm: num(p.length_mm, 10, 3000), width_mm: num(p.width_mm, 10, 3000), height_mm: num(p.height_mm, 10, 3000),
+    layout: ['L', 'R', 'L/R'].includes(p.layout) ? p.layout : null,
+    applications: str(p.applications, 6000).trim(),
+    render: /^[A-Za-z0-9-]{0,20}$/.test(p.render || '') ? (p.render || '') : '',
+    warranty_months: p.warranty_months === '' || p.warranty_months == null ? null : num(p.warranty_months, 0, 600),
+    voltage: /^\d{1,2}V$/.test(p.voltage || '') ? p.voltage : '12V',
+    source: str(p.source, 400), render_is_family: !!p.render_is_family, full_charge_sg: str(p.full_charge_sg, 60),
+    order: num(p.order, 0, 1e6) ?? 999,
+  };
+  if (o.capacity_ah_c20 == null || o.length_mm == null || o.width_mm == null || o.height_mm == null || !o.applications) return null;
+  if (p.note) o.note = str(p.note, 600);
+  if (p.capacity_on_label && /^\d{1,4}AH@C20$/i.test(p.capacity_on_label)) o.capacity_on_label = p.capacity_on_label.toUpperCase();
+  if (p.bci_group) o.bci_group = str(p.bci_group, 20);
+  if (num(p.capacity_ah_c5, 1, 5000) != null) o.capacity_ah_c5 = Number(p.capacity_ah_c5);
+  if (okPath(p.image)) o.image = p.image;
+  if (okPath(p.imageSm)) o.imageSm = p.imageSm;
+  if (!o.render && !o.image) return null; // needs a picture
+  if (p.hidden) o.hidden = true;
+  if (p.bestSeller) o.bestSeller = true;
+  if (p.added) o.added = str(p.added, 40);
+  return o;
+}
+export const ytId = (u) => { const s = String(u || '').trim(); if (/^[\w-]{11}$/.test(s)) return s; const m = s.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : null; };
+const VIDEO_KEYS = ['plant', 'car', 'truck', 'tractor', 'erick'];
+function cleanVideos(v) {
+  const vid = (x) => (x && ytId(x.id) ? { id: ytId(x.id), title: str(x.title, 160).trim() || 'Kaycee video' } : null);
+  const o = {};
+  for (const k of VIDEO_KEYS) { const x = vid(v[k]); if (!x) return null; o[k] = x; }
+  o.more = (Array.isArray(v.more) ? v.more : []).slice(0, 40).map(vid).filter(Boolean);
+  return o;
+}
+function cleanFaq(f) {
+  if (!f || !Array.isArray(f.cats)) return null;
+  const o = { intro: str(f.intro, 1000), cats: [], intro_hi: str(f.intro_hi, 1000) };
+  for (const c of f.cats.slice(0, 30)) {
+    const cat = { cat: str(c.cat, 120).trim(), items: [] }; if (c.cat_hi) cat.cat_hi = str(c.cat_hi, 120);
+    if (!cat.cat) continue;
+    for (const i of (Array.isArray(c.items) ? c.items : []).slice(0, 80)) {
+      const q = str(i.q, 400).trim(); const a = cleanMd(i.a, 6000).trim(); if (!q || !a) continue;
+      const it = { q, a, home: !!i.home }; if (i.q_hi) it.q_hi = str(i.q_hi, 400); if (i.a_hi) it.a_hi = cleanMd(i.a_hi, 8000);
+      cat.items.push(it);
+    }
+    if (cat.items.length) o.cats.push(cat);
+  }
+  return o.cats.length ? o : null;
+}
+const okGuide = (t) => /^---\n(?:[\s\S]*?\n)?title:[ \t]*\S[\s\S]*?\n---\n/.test(t);
+
 
 function buildFiles(body) {
-  const files = [];
+  const files = []; const problems = [];
   const rev = Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
   const e = body.edits || {};
   const edits = (Array.isArray(e.edits) ? e.edits : []).slice(0, 3000).map((x) => ({
     tag: str(x.tag, 12).toUpperCase().replace(/[^A-Z0-9]/g, ''), from: str(x.from, 5000), html: clean(x.html), orig: clean(x.orig),
     ...(x.hi ? { hi: str(x.hi, 5000) } : {}), ...(x.page ? { page: str(x.page, 300) } : {}), ...(x.at ? { at: str(x.at, 40) } : {}),
   })).filter((x) => x.tag && x.from);
-  const okPath = (p) => /^\/img\/[\w./-]+\.(webp|png|jpe?g|svg)$/i.test(p) && !p.includes('..');
   const images = (Array.isArray(e.images) ? e.images : []).slice(0, 500).filter((x) => okPath(x.from) && okPath(x.to) && (!x.toSm || okPath(x.toSm)))
     .map((x) => ({ from: x.from, to: x.to, ...(x.toSm ? { toSm: x.toSm } : {}), ...(x.page ? { page: str(x.page, 300) } : {}), ...(x.at ? { at: str(x.at, 40) } : {}) }));
   files.push({ path: 'content/edits.json', content: JSON.stringify({ rev, edits, images }, null, 2) + '\n' });
@@ -58,39 +129,107 @@ function buildFiles(body) {
   if (body.settings && typeof body.settings === 'object') {
     const s = {};
     for (const k of SETTINGS_KEYS) if (k in body.settings) s[k] = typeof body.settings[k] === 'number' ? body.settings[k] : str(body.settings[k], 500);
-    if (Object.keys(s).length === SETTINGS_KEYS.length) files.push({ path: 'content/settings.json', content: JSON.stringify(s, null, 2) + '\n' });
+    const ga = String(body.settings.gaId || '').trim().toUpperCase();
+    if (/^G-[A-Z0-9]{4,15}$/.test(ga)) s.gaId = ga; else if (ga) problems.push('Google Analytics ID must look like G-XXXXXXX');
+    if (SETTINGS_KEYS.every((k) => k in s)) files.push({ path: 'content/settings.json', content: JSON.stringify(s, null, 2) + '\n' });
   }
   for (const [model, p] of Object.entries(body.products || {})) {
-    if (!/^[A-Za-z0-9-]{2,20}$/.test(model) || !p || typeof p !== 'object' || p.model !== model) continue;
-    files.push({ path: `content/products/${model.toLowerCase()}.json`, content: JSON.stringify(p, null, 2) + '\n' });
+    const o = cleanProduct(p, model);
+    if (!o) { problems.push(`Battery ${str(model, 20)}: a required fact is missing (range, capacity, size, vehicles/uses or photo)`); continue; }
+    files.push({ path: `content/products/${model.toLowerCase()}.json`, content: JSON.stringify(o, null, 2) + '\n' });
+  }
+  if (body.videos) { const v = cleanVideos(body.videos); if (v) files.push({ path: 'content/videos.json', content: JSON.stringify(v, null, 2) + '\n' }); else problems.push('Videos: every video needs a YouTube link'); }
+  if (body.faq) { const f = cleanFaq(body.faq); if (f) files.push({ path: 'content/faq.json', content: JSON.stringify(f, null, 2) + '\n' }); else problems.push('FAQ: needs at least one question with an answer'); }
+  for (const [slug, g] of Object.entries(body.guides || {})) {
+    if (!/^[a-z0-9-]{2,60}$/.test(slug) || !g) continue;
+    if (g.en != null) { const t = cleanMd(g.en); if (okGuide(t)) files.push({ path: `content/guides/${slug}.md`, content: t.endsWith('\n') ? t : t + '\n' }); else problems.push(`Guide ${slug}: the English title is missing`); }
+    if (g.hi != null) { const t = cleanMd(g.hi); if (okGuide(t)) files.push({ path: `content/guides-hi/${slug}.md`, content: t.endsWith('\n') ? t : t + '\n' }); else problems.push(`Guide ${slug}: the Hindi title is missing`); }
   }
   for (const u of (Array.isArray(body.uploads) ? body.uploads : []).slice(0, 20)) {
     if (!/^public\/img\/uploads\/[\w-]+\.(webp|jpe?g|png)$/.test(u.path || '')) continue;
     const buf = Buffer.from(String(u.data || ''), 'base64');
     if (buf.length && buf.length < 4.5e6) files.push({ path: u.path, content: buf });
   }
-  return { rev, files, counts: { text: edits.length, photos: images.length } };
+  return { rev, files, problems, counts: { text: edits.length, photos: images.length } };
 }
 
-/** handle(request, env, publish) -> Response.  publish(files, message) does the actual saving. */
-export async function handle(req, env, publish) {
+/** One enquiry from a Netlify Forms "submission-created" payload -> the record kept in the store. */
+export function leadFromPayload(p) {
+  const d = { ...(p.data || {}) };
+  for (const k of ['ip', 'user_agent', 'company_site', 'form-name', 'arrow']) delete d[k];
+  const at = p.created_at || new Date().toISOString();
+  const id = String(p.id || crypto.randomBytes(6).toString('hex')).replace(/[^\w-]/g, '');
+  const v = (x) => (x == null ? '' : typeof x === 'object' ? (x.url || x.filename || JSON.stringify(x)) : String(x)).slice(0, 2000);
+  const fields = Object.fromEntries(Object.entries(d).map(([k, x]) => [k, v(x)]).filter(([, x]) => x));
+  return {
+    key: `lead/${at.replace(/[^\dT]/g, '').slice(0, 15)}-${id}`, id, at, form: p.form_name || d['form-name'] || '',
+    name: fields.name || '', mobile: fields.mobile || fields.phone || fields.whatsapp || '', city: [fields.city, fields.state].filter(Boolean).join(', '),
+    message: fields.message || fields.problem || fields.request || '', fields, status: 'New',
+  };
+}
+const STATUSES = ['New', 'Called', 'Done'];
+
+/** handle(request, env, publish, store) -> Response.  publish(files, message) does the actual saving. */
+export async function handle(req, env, publish, store) {
   const url = new URL(req.url);
   const action = url.searchParams.get('action') || '';
-  if (req.method === 'GET' && action === 'me') return json({ ok: session(req, env) }, session(req, env) ? 200 : 401);
+  const authed = () => session(req, env, store);
+  if (req.method === 'GET' && action === 'me') { const ok = await authed(); return json({ ok }, ok ? 200 : 401); }
+  if (req.method === 'GET' && action === 'leads') {
+    if (!(await authed())) return json({ error: 'Please log in again' }, 401);
+    if (!store) return json({ leads: [] });
+    const keys = (await store.list('lead/')).sort().reverse().slice(0, 2000);
+    const leads = [];
+    for (let i = 0; i < keys.length; i += 25) leads.push(...(await Promise.all(keys.slice(i, i + 25).map((k) => store.get(k).catch(() => null)))).filter(Boolean));
+    return json({ leads });
+  }
+  if (req.method === 'GET' && action === 'video') {
+    if (!(await authed())) return json({ error: 'Please log in again' }, 401);
+    const id = ytId(url.searchParams.get('url'));
+    if (!id) return json({ error: 'That is not a YouTube link. Copy the link from the Share button on YouTube.' }, 400);
+    try {
+      const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + id)}`);
+      if (!r.ok) return json({ error: 'YouTube does not show this video (wrong link, private or removed).' }, 404);
+      const o = await r.json();
+      return json({ ok: true, id, title: o.title || '', channel: o.author_name || '' });
+    } catch { return json({ error: 'Could not reach YouTube. Try again.' }, 502); }
+  }
   if (req.method !== 'POST') return json({ error: 'Not found' }, 404);
   let body = {};
   try { body = await req.json(); } catch { /* empty */ }
   if (action === 'login') {
-    if (!env.ADMIN_PASSWORD_HASH || !env.SESSION_SECRET) return json({ error: 'The editor is not set up yet (no password on the server).' }, 500);
-    if (!checkPassword(body.password, env.ADMIN_PASSWORD_HASH)) { await new Promise((r) => setTimeout(r, 900)); return json({ error: 'Wrong password' }, 401); }
-    const exp = String(Date.now() + DAYS * 864e5);
-    return json({ ok: true }, 200, { 'set-cookie': cookie(req, `${exp}.${sign(exp, env.SESSION_SECRET)}`, DAYS * 86400) });
+    const h = await currentHash(env, store);
+    if (!h || !env.SESSION_SECRET) return json({ error: 'The editor is not set up yet (no password on the server).' }, 500);
+    if (!checkPassword(body.password, h)) { await new Promise((r) => setTimeout(r, 900)); return json({ error: 'Wrong password' }, 401); }
+    return json({ ok: true }, 200, { 'set-cookie': cookie(req, token(env, h), DAYS * 86400) });
   }
   if (action === 'logout') return json({ ok: true }, 200, { 'set-cookie': cookie(req, '', 0) });
-  if (!session(req, env)) return json({ error: 'Please log in again' }, 401);
+  if (!(await authed())) return json({ error: 'Please log in again' }, 401);
+  if (action === 'password') {
+    if (!store) return json({ error: 'Password change is not available here.' }, 500);
+    const h = await currentHash(env, store);
+    if (!checkPassword(body.old, h)) { await new Promise((r) => setTimeout(r, 900)); return json({ error: 'The old password is wrong.' }, 400); }
+    const nw = String(body.new || '');
+    if (nw.length < 8) return json({ error: 'The new password needs at least 8 characters.' }, 400);
+    if (nw.length > 200) return json({ error: 'The new password is too long.' }, 400);
+    const hash = hashPassword(nw);
+    await store.set('password', { hash, at: new Date().toISOString() });
+    return json({ ok: true }, 200, { 'set-cookie': cookie(req, token(env, hash), DAYS * 86400) });
+  }
+  if (action === 'lead') {
+    if (!store) return json({ error: 'Not available here.' }, 500);
+    const k = String(body.key || '');
+    if (!/^lead\/[\w-]{1,80}$/.test(k) || !STATUSES.includes(body.status)) return json({ error: 'Bad request' }, 400);
+    const l = await store.get(k); if (!l) return json({ error: 'Not found' }, 404);
+    l.status = body.status; l.statusAt = new Date().toISOString();
+    await store.set(k, l);
+    return json({ ok: true, lead: l });
+  }
   if (action === 'publish') {
-    const { rev, files, counts } = buildFiles(body);
-    const msg = `Website editor: ${counts.text} text, ${counts.photos} photo change(s)${body.settings ? ', business details' : ''}${Object.keys(body.products || {}).length ? `, ${Object.keys(body.products).join(', ')}` : ''}`;
+    const { rev, files, problems, counts } = buildFiles(body);
+    if (problems.length) return json({ error: 'Not saved: ' + problems.join('; ') + '.' }, 400);
+    const what = [counts.text && `${counts.text} text`, counts.photos && `${counts.photos} photo`, body.settings && 'business details', Object.keys(body.products || {}).length && `batteries ${Object.keys(body.products).join(', ')}`, body.videos && 'videos', body.faq && 'FAQ', Object.keys(body.guides || {}).length && `guides ${Object.keys(body.guides).join(', ')}`].filter(Boolean);
+    const msg = `Website editor: ${what.join(', ') || 'no changes'}`;
     try {
       const r = await publish(files, msg);
       return json({ ok: true, rev, ...r });

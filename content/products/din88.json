@@ -7,7 +7,7 @@
   "width_mm": 175,
   "height_mm": 190,
   "layout": "L",
-  "applications": "Audi-A4, A8, BMW-300 Series, 800 Series, Z4, M3, M6, X5, Merc-Benz E-Class, S-Class, C180, C 220, C280, Renault Velsatis Espace, Volkswagan- Touareg, Phaeton, Multivan",
+  "applications": "Audi-A4, A8, BMW-300 Series, 800 Series, Z4, M3, M6, X5, Merc-Benz E-Class, S-Class, C180, C 220, C280, Renault Velsatis Espace, Volkswagen- Touareg, Phaeton, Multivan",
   "render": "DIN75",
   "warranty_months": null,
   "voltage": "12V",

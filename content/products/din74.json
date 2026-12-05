@@ -7,7 +7,7 @@
   "width_mm": 178,
   "height_mm": 190,
   "layout": "L",
-  "applications": "Aveo (P), Marc-Benz E220, Ford Escort D1.8, Accent (D), Icon 1.3/1.6/1.8 (D), Marc-Benz (P), Skoda-Octavia Elegance 1.9 TDI, Amblente 1.9 (D), Elegance 2.0 (P), Fabia(P/D), Scoda Rapid New (D), Super B (P/D), New Yeti (D), Opel Astra (D), Vectra (D), Hyundai Elantra (D), Audi A6,Q7 (D), Passat (P/D)",
+  "applications": "Aveo (P), Mercedes-Benz E220, Ford Escort D1.8, Accent (D), Ikon 1.3/1.6/1.8 (D), Mercedes-Benz (P), Skoda-Octavia Elegance 1.9 TDI, Ambiente 1.9 (D), Elegance 2.0 (P), Fabia(P/D), Skoda Rapid New (D), Super B (P/D), New Yeti (D), Opel Astra (D), Vectra (D), Hyundai Elantra (D), Audi A6,Q7 (D), Passat (P/D)",
   "render": "DIN75",
   "warranty_months": null,
   "voltage": "12V",

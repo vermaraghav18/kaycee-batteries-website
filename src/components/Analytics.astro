@@ -1,7 +1,9 @@
 ---
 // GA4 + event tracking (blueprint §17). Events are always pushed to dataLayer;
 // they reach Google Analytics only when PUBLIC_GA_ID is set at build time.
-const GA = import.meta.env.PUBLIC_GA_ID;
+import { GA_ID } from '../data/site';
+// The ID typed in the website editor (Business details) wins; PUBLIC_GA_ID at build time is the fallback. Empty = no tracking.
+const GA = GA_ID || import.meta.env.PUBLIC_GA_ID || '';
 ---
 {GA && <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA}`}></script>}
 <script is:inline define:vars={{ GA }}>

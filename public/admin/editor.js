@@ -15,6 +15,11 @@ const ICON = {
   up: '<path d="M12 19V5M5 12l7-7 7 7"/>', help: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>', out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
   x: '<path d="M18 6L6 18M6 6l12 12"/>', check: '<path d="M20 6L9 17l-5-5"/>', link: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>',
   undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>', img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  mail: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>', key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+  video: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>', q: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>', star: '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>', dl: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
   hi: '<path d="M4 5h16M4 12h10M4 19h7"/>', bat: '<rect x="2" y="7" width="18" height="12" rx="2"/><path d="M6 7V5M16 7V5M22 11v4"/>', phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/>',
 };
 const svg = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
@@ -26,7 +31,9 @@ const toast = (html, ms = 3200) => { document.querySelectorAll('.kc-toast').forE
 const getJSON = async (u, d) => { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : d; } catch { return d; } };
 
 // ---------- start ----------
-try { if (localStorage.getItem('kc-lang') === 'hi') { localStorage.setItem('kc-lang', 'en'); location.reload(); } } catch {}
+// the editor works on the English pages (Hindi wording is typed with the हिंदी button / the FAQ + guide panels)
+if (location.pathname.startsWith('/hi/')) { location.replace(location.pathname.slice(3) + location.search); await new Promise(() => {}); }
+try { if (localStorage.getItem('kc-lang') === 'hi') localStorage.setItem('kc-lang', 'en'); } catch {}
 const html = document.documentElement;
 const S = { published: { rev: '', edits: [], images: [] }, draft: null, data: { settings: {}, products: {} }, counts: {}, pristine: null, hi: null, loggedIn: false, editing: null };
 const [published, data, counts, me] = await Promise.all([
@@ -36,11 +43,14 @@ const [published, data, counts, me] = await Promise.all([
 Object.assign(S, { published, live: published, data, counts, loggedIn: me });
 // just published and the site is still rebuilding: compare against what was sent, not the old site
 const W = ls.get('kc-wait', null);
-if (W && W.rev !== published.rev && Date.now() - W.since < 15 * 60e3) { S.published = { rev: W.rev, edits: W.edits, images: W.images }; if (W.settings) S.data.settings = W.settings; Object.assign(S.data.products, W.products || {}); }
+S.data.videos ||= {}; S.data.faq ||= { cats: [] }; S.data.guides ||= {};
+const mergeSent = (x) => { if (x.settings) S.data.settings = x.settings; Object.assign(S.data.products, x.products || {}); if (x.videos) S.data.videos = x.videos; if (x.faq) S.data.faq = x.faq; for (const [g, v] of Object.entries(x.guides || {})) S.data.guides[g] = { ...(S.data.guides[g] || {}), ...v }; };
+if (W && W.rev !== published.rev && Date.now() - W.since < 15 * 60e3) { S.published = { rev: W.rev, edits: W.edits, images: W.images }; mergeSent(W); }
 else if (W) ls.del('kc-wait');
 S.pristine = await fetch(location.pathname, { cache: 'no-store' }).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'text/html')).catch(() => document);
-const blank = () => ({ base: S.published.rev, edits: structuredClone(S.published.edits || []), images: structuredClone(S.published.images || []), settings: null, products: {}, uploads: {} });
+const blank = () => ({ base: S.published.rev, edits: structuredClone(S.published.edits || []), images: structuredClone(S.published.images || []), settings: null, products: {}, uploads: {}, videos: null, faq: null, guides: {} });
 S.draft = ls.get(LS.draft, null);
+if (S.draft) { S.draft.guides ||= {}; S.draft.products ||= {}; S.draft.uploads ||= {}; }
 if (!S.draft || (S.draft.base !== S.published.rev && !changes(S.draft).length)) S.draft = blank();
 const save = () => { if (!ls.set(LS.draft, S.draft)) toast('<b>Too many photos waiting.</b> Publish what you have first, then add more.', 6000); refreshBar(); };
 
@@ -55,8 +65,11 @@ function changes(d = S.draft) {
   const drI = new Map((d.images || []).map((i) => [i.from, i]));
   for (const [f, i] of drI) { const p = pubI.get(f); if (!p || p.to !== i.to) out.push({ kind: 'photo', f, i, before: p ? p.to : f, after: i.to }); }
   for (const [f, p] of pubI) if (!drI.has(f)) out.push({ kind: 'photo', f, i: p, before: p.to, after: f });
-  if (d.settings) { const s = S.data.settings; const keys = Object.keys(d.settings).filter((k) => String(d.settings[k]) !== String(s[k] ?? '')); if (keys.length) out.push({ kind: 'settings', keys }); }
-  for (const [m, p] of Object.entries(d.products || {})) { const o = S.data.products[m] || {}; const keys = Object.keys(p).filter((k) => JSON.stringify(p[k]) !== JSON.stringify(o[k])); if (keys.length) out.push({ kind: 'product', m, keys }); }
+  if (d.settings) { const s = S.data.settings; const keys = [...new Set([...Object.keys(d.settings), ...Object.keys(s)])].filter((k) => String(d.settings[k]) !== String(s[k] ?? '')); if (keys.length) out.push({ kind: 'settings', keys }); }
+  for (const [m, p] of Object.entries(d.products || {})) { const o = S.data.products[m] || {}; const keys = [...new Set([...Object.keys(p), ...Object.keys(o)])].filter((k) => JSON.stringify(p[k]) !== JSON.stringify(o[k])); if (keys.length) out.push({ kind: 'product', m, keys, isNew: !S.data.products[m] }); }
+  if (d.videos && JSON.stringify(d.videos) !== JSON.stringify(S.data.videos)) out.push({ kind: 'videos' });
+  if (d.faq && JSON.stringify(d.faq) !== JSON.stringify(S.data.faq)) out.push({ kind: 'faq' });
+  for (const [g, v] of Object.entries(d.guides || {})) { const o = S.data.guides?.[g] || {}; if ((v.en != null && v.en !== o.en) || (v.hi != null && v.hi !== o.hi)) out.push({ kind: 'guide', g }); }
   return out;
 }
 
@@ -110,6 +123,7 @@ const bar = el(`<div class="kc-bar" role="toolbar" aria-label="Website editor">
   <div class="kc-mode" role="group" aria-label="Mode"><button data-m="edit">${svg('pen')}Edit</button><button data-m="browse">${svg('eye')}<span class="hide-s">Browse</span></button></div>
   <span class="sep"></span>
   <button class="b" data-a="pages">${svg('pages')}<span>Pages</span></button>
+  <button class="b" data-a="manage">${svg('grid')}<span>Manage</span></button>
   <button class="b" data-a="changes">${svg('list')}<span class="hide-s">Changes</span><span class="count">0</span></button>
   <button class="b pub" data-a="publish">${svg('up')}Publish</button>
   <span class="sep"></span>
@@ -136,7 +150,7 @@ function refreshBar() {
 bar.addEventListener('click', (e) => {
   const m = e.target.closest('[data-m]'); if (m) return setMode(m.dataset.m);
   const a = e.target.closest('[data-a]')?.dataset.a;
-  if (a === 'pages') openPages(); if (a === 'changes') openChanges(); if (a === 'publish') openPublish(); if (a === 'help') openHelp(); if (a === 'exit') exitEditor();
+  if (a === 'pages') openPages(); if (a === 'manage') more.openManage(); if (a === 'changes') openChanges(); if (a === 'publish') openPublish(); if (a === 'help') openHelp(); if (a === 'exit') exitEditor();
 });
 
 // ---------- hover box ----------
@@ -281,9 +295,9 @@ function dialog(inner) {
   document.body.append(w); w.querySelector('textarea[data-hi], input, button.y')?.focus(); return w;
 }
 const closeDialog = (w) => w.remove();
-function panel({ eyebrow, title, intro, body, foot }) {
+function panel({ eyebrow, title, intro, body, foot, wide }) {
   document.querySelectorAll('.kc-shade').forEach((x) => x.remove());
-  const w = el(`<div class="kc-shade"><aside class="kc-panel" role="dialog" aria-modal="true">
+  const w = el(`<div class="kc-shade"><aside class="kc-panel${wide ? ' wide' : ''}" role="dialog" aria-modal="true">
     <header><div class="t"><small>${eyebrow}</small><h2>${title}</h2>${intro ? `<p>${intro}</p>` : ''}</div><button class="x" data-close aria-label="Close">${svg('x')}</button></header>
     <div class="bd">${body}</div>${foot ? `<div class="ft">${foot}</div>` : ''}</aside></div>`);
   w.addEventListener('click', (e) => { if (e.target === w || e.target.closest('[data-close]')) w.remove(); });
@@ -354,12 +368,17 @@ function openBattery(m) {
       <label class="kc-f"><span>Width</span><input data-k="width_mm" type="number" value="${esc(p.width_mm)}"></label>
       <label class="kc-f"><span>Height</span><input data-k="height_mm" type="number" value="${esc(p.height_mm)}"></label></div>
       ${isV ? `<label class="kc-f"><span>Terminal layout</span><select data-k="layout">${[['L', 'Left (L)'], ['R', 'Right (R)'], ['L/R', 'Left or right (L/R)']].map(([v, t]) => `<option value="${v}" ${p.layout === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}</div>
-      <div class="kc-card"><h3>${isV ? 'Vehicles it fits' : 'Uses'}</h3><label class="kc-f"><textarea data-k="applications" rows="6">${esc(p.applications)}</textarea><em>Separate with commas, e.g. Swift, Dzire (P), Baleno</em></label></div>`,
+      <div class="kc-card"><h3>${isV ? 'Vehicles it fits' : 'Uses'}</h3><label class="kc-f"><textarea data-k="applications" rows="6">${esc(p.applications)}</textarea><em>Separate with commas, e.g. Swift, Dzire (P), Baleno</em></label></div>
+      <div class="kc-card"><h3>On the website</h3>
+      <label class="kc-check"><input type="checkbox" data-k="show" ${p.hidden ? '' : 'checked'}><span><b>Show this battery</b><em>Untick to hide it everywhere (its page, lists, search, finder, compare). Tick again to bring it back.</em></span></label>
+      <label class="kc-check"><input type="checkbox" data-k="bestSeller" ${p.bestSeller ? 'checked' : ''}><span><b>Best seller</b><em>Red "Best seller" badge on its card + the Best sellers row on the home page.</em></span></label></div>`,
     foot: `<button class="kc-btn line" data-close>Cancel</button><button class="kc-btn y" data-ok>${svg('check')}Keep changes</button>`,
   });
   w.querySelector('[data-ok]').onclick = () => {
     w.querySelectorAll('[data-k]').forEach((f) => {
       const k = f.dataset.k; let v = f.value.trim();
+      if (k === 'show') { if (f.checked) delete p.hidden; else p.hidden = true; return; }
+      if (k === 'bestSeller') { if (f.checked) p.bestSeller = true; else delete p.bestSeller; return; }
       if (k === 'ah') { const n = Number(v); if (!n) return; if (p.capacity_on_label) { if (n !== parseInt(p.capacity_on_label, 10)) p.capacity_on_label = `${n}AH@C20`; } else p.capacity_ah_c20 = n; return; }
       if (['length_mm', 'width_mm', 'height_mm'].includes(k)) v = Number(v) || p[k];
       if (k === 'warranty_months') v = v === '' ? null : Number(v);
@@ -375,6 +394,7 @@ const BIZ = [
   ['Phone numbers', [['tollFree', 'Toll-free number', 'Shown as "Call free". e.g. 1800-180-2263'], ['phone', 'Office phone', 'e.g. 0181-2602263'], ['mobile', 'Mobile', 'e.g. 97791-60647'], ['whatsapp', 'WhatsApp number', 'With 91 in front, no spaces. e.g. 919779160647']]],
   ['Email and address', [['email', 'Email'], ['address', 'Full address', '', 'area'], ['addressShort', 'Short address', 'Used in tight spaces'], ['mapQuery', 'Google Maps search words', 'What the "Directions" button searches for'], ['youtube', 'YouTube channel link']]],
   ['Numbers on the home page', [['monthly', 'Batteries made every month', 'e.g. 55,000+'], ['retailers', 'Retailers & wholesalers', 'e.g. 1200+'], ['customers', 'Customers', 'e.g. 2M+'], ['since', 'Making batteries since', 'Year']]],
+  ['Visitor counting', [['gaId', 'Google Analytics ID', 'Looks like G-ABC123XYZ (from Google Analytics → Admin → Data streams). Leave empty = no tracking.']]],
 ];
 const telHref = (n, cc = true) => { const d = String(n).replace(/\D/g, ''); return d.startsWith('1800') ? `tel:${d}` : `tel:+91${d.replace(/^0/, '').replace(/^91(?=\d{10}$)/, '')}`; };
 function openBusiness(field) {
@@ -388,7 +408,10 @@ function openBusiness(field) {
   });
   setTimeout(() => w.querySelector('.kc-f.hl input, .kc-f.hl textarea')?.focus(), 60);
   w.querySelector('[data-ok]').onclick = () => {
+    const ga = w.querySelector('[data-k="gaId"]').value.trim().toUpperCase();
+    if (ga && !/^G-[A-Z0-9]{4,15}$/.test(ga)) { toast('The <b>Google Analytics ID</b> must look like <b>G-ABC123XYZ</b>, or be empty.', 5000); return; }
     w.querySelectorAll('[data-k]').forEach((f) => { const k = f.dataset.k; s[k] = k === 'since' ? Number(f.value) || s[k] : f.value.trim(); });
+    if (ga) s.gaId = ga; else delete s.gaId;
     s.tollFreeHref = telHref(s.tollFree); s.phoneHref = telHref(s.phone); s.mobileHref = telHref(s.mobile); s.whatsapp = s.whatsapp.replace(/\D/g, '');
     S.draft.settings = s; save(); w.remove();
     toast('Business details kept. They show on the website after you <b>Publish</b>.', 4500);
@@ -420,7 +443,16 @@ function describe(c) {
   if (c.kind === 'photo') return `<div class="kc-ch" data-c="${esc(c.f)}"><div class="top"><span>Photo</span>${c.i.page ? `<a href="${esc(c.i.page)}">${esc(c.i.page === '/' ? 'Home' : c.i.page)}</a>` : ''}</div>
     <div class="pics"><img src="${esc(srcOf(c.before))}" alt=""> → <img src="${esc(srcOf(c.after))}" alt=""></div><div class="acts"><button data-undo>${svg('undo')} Undo</button></div></div>`;
   if (c.kind === 'settings') { const s = S.data.settings; const d = S.draft.settings; return `<div class="kc-ch" data-c="settings"><div class="top"><span>Business details</span></div>${c.keys.filter((k) => !/Href$/.test(k)).map((k) => `<div class="was">${esc(s[k])}</div><div class="now">${esc(d[k])}</div>`).join('')}<div class="acts"><button data-undo>${svg('undo')} Undo</button><button data-open="settings">Open</button></div></div>`; }
-  if (c.kind === 'product') { const o = S.data.products[c.m]; const d = S.draft.products[c.m]; return `<div class="kc-ch" data-c="p:${esc(c.m)}"><div class="top"><span>Battery ${esc(c.m)}</span><a href="${urlOfModel(c.m)}">page</a></div>${c.keys.map((k) => `<div class="was">${esc(k.replace(/_/g, ' '))}: ${esc(o[k] ?? '—')}</div><div class="now">${esc(d[k] ?? '—')}</div>`).join('')}<div class="acts"><button data-undo>${svg('undo')} Undo</button><button data-open="p:${esc(c.m)}">Open</button></div></div>`; }
+  if (c.kind === 'product') {
+    const o = S.data.products[c.m] || {}; const d = S.draft.products[c.m]; const lab = { hidden: 'shown on website', bestSeller: 'best seller' };
+    const val = (k, x) => (k === 'hidden' ? (x ? 'hidden' : 'shown') : k === 'bestSeller' ? (x ? 'yes' : 'no') : x ?? '—');
+    const rows = c.isNew ? `<div class="now">New battery: ${esc(d.category)} · ${esc(d.capacity_ah_c20)} Ah · ${esc(d.length_mm)}×${esc(d.width_mm)}×${esc(d.height_mm)} mm</div>${d.image ? `<div class="pics"><img src="${esc(srcOf(d.imageSm || d.image))}" alt=""></div>` : ''}`
+      : c.keys.map((k) => `<div class="was">${esc(lab[k] || k.replace(/_/g, ' '))}: ${esc(val(k, o[k]))}</div><div class="now">${esc(val(k, d[k]))}</div>`).join('');
+    return `<div class="kc-ch" data-c="p:${esc(c.m)}"><div class="top"><span>Battery ${esc(c.m)}${c.isNew ? ' · new' : ''}</span>${c.isNew ? '' : `<a href="${urlOfModel(c.m)}">page</a>`}</div>${rows}<div class="acts"><button data-undo>${svg('undo')} Undo</button><button data-open="p:${esc(c.m)}">Open</button></div></div>`;
+  }
+  if (c.kind === 'videos') return `<div class="kc-ch" data-c="videos"><div class="top"><span>Videos</span><a href="/videos/">page</a></div><div class="now">${esc(more.videoSummary())}</div><div class="acts"><button data-undo>${svg('undo')} Undo</button><button data-open="videos">Open</button></div></div>`;
+  if (c.kind === 'faq') return `<div class="kc-ch" data-c="faq"><div class="top"><span>Questions (FAQ)</span><a href="/faq/">page</a></div><div class="now">${esc(more.faqSummary())}</div><div class="acts"><button data-undo>${svg('undo')} Undo</button><button data-open="faq">Open</button></div></div>`;
+  if (c.kind === 'guide') return `<div class="kc-ch" data-c="g:${esc(c.g)}"><div class="top"><span>Guide</span><a href="/guides/${esc(c.g)}/">page</a></div><div class="now">${esc(more.guideTitle(c.g))}: text changed</div><div class="acts"><button data-undo>${svg('undo')} Undo</button><button data-open="g:${esc(c.g)}">Open</button></div></div>`;
   return '';
 }
 function openChanges() {
@@ -430,7 +462,7 @@ function openChanges() {
     foot: cs.length ? `<button class="kc-btn red" data-all>Undo all</button><button class="kc-btn y" data-pub>${svg('up')}Publish ${cs.length}</button>` : '' });
   w.addEventListener('click', (e) => {
     const box = e.target.closest('.kc-ch');
-    if (e.target.closest('[data-open]')) { const o = e.target.closest('[data-open]').dataset.open; w.remove(); return o === 'settings' ? openBusiness() : openBattery(o.slice(2)); }
+    if (e.target.closest('[data-open]')) { const o = e.target.closest('[data-open]').dataset.open; w.remove(); return o === 'settings' ? openBusiness() : o === 'videos' ? more.openVideos() : o === 'faq' ? more.openFaq() : o.startsWith('g:') ? more.openGuide(o.slice(2)) : openBattery(o.slice(2)); }
     if (e.target.closest('[data-undo]') && box) { undo(box.dataset.c); w.remove(); openChanges(); }
     if (e.target.closest('[data-all]') && confirm('Undo all changes that are not published yet?')) { S.draft = blank(); save(); location.reload(); }
     if (e.target.closest('[data-pub]')) { w.remove(); openPublish(); }
@@ -438,7 +470,10 @@ function openChanges() {
 }
 function undo(c) {
   if (c === 'settings') { S.draft.settings = null; return save(); }
-  if (c.startsWith('p:')) { delete S.draft.products[c.slice(2)]; return save(); }
+  if (c.startsWith('p:')) { const d = S.draft.products[c.slice(2)]; if (d && !S.data.products[c.slice(2)]) { delete S.draft.uploads[d.image]; delete S.draft.uploads[d.imageSm]; } delete S.draft.products[c.slice(2)]; return save(); }
+  if (c === 'videos') { S.draft.videos = null; return save(); }
+  if (c === 'faq') { S.draft.faq = null; return save(); }
+  if (c.startsWith('g:')) { delete S.draft.guides[c.slice(2)]; return save(); }
   const pubE = new Map(S.published.edits.map((e) => [key(e.tag, e.from), e]));
   const i = S.draft.edits.findIndex((e) => key(e.tag, e.from) === c);
   if (i >= 0 || pubE.has(c)) {
@@ -463,16 +498,17 @@ async function openPublish() {
   d.querySelector('[data-go]').onclick = async () => {
     const box = d.querySelector('.kc-dlg');
     box.innerHTML = '<div class="kc-center"><div class="kc-spin"></div><h2>Saving your changes…</h2><p>Please keep this page open.</p></div>';
-    const used = new Set(S.draft.images.flatMap((i) => [i.to, i.toSm]));
+    const used = new Set([...S.draft.images.flatMap((i) => [i.to, i.toSm]), ...Object.values(S.draft.products).flatMap((p) => [p.image, p.imageSm])].filter(Boolean));
     const uploads = Object.entries(S.draft.uploads || {}).filter(([p]) => used.has(p)).map(([p, durl]) => ({ path: 'public' + p, data: durl.split(',')[1] }));
-    const body = { edits: { edits: S.draft.edits, images: S.draft.images }, settings: S.draft.settings, products: S.draft.products, uploads };
+    const guides = Object.fromEntries(Object.entries(S.draft.guides || {}).filter(([g]) => changes().some((c) => c.kind === 'guide' && c.g === g)));
+    const body = { edits: { edits: S.draft.edits, images: S.draft.images }, settings: S.draft.settings, products: S.draft.products, uploads, videos: S.draft.videos, faq: S.draft.faq, guides };
     let r; try { r = await fetch(API + '?action=publish', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(async (x) => ({ status: x.status, ...(await x.json()) })); } catch (e) { r = { error: 'No internet connection?' }; }
     if (!r.ok) { box.innerHTML = `<h2>Not published</h2><p>${esc(r.error || 'Something went wrong.')} Your changes are still safe on this computer.</p><div class="btns">${r.status === 401 ? `<a class="kc-btn y" href="/admin/?back=${encodeURIComponent(location.pathname)}">Log in again</a>` : '<button class="kc-btn y" data-close>OK</button>'}</div>`; return; }
     box.innerHTML = '<div class="kc-center"><div class="kc-spin"></div><h2>Saved. Updating the website…</h2><p>This takes about 2 minutes. You can keep editing other pages.</p><p data-t style="font-size:13px"></p></div>';
     const sent = S.draft;
     S.published = { rev: r.rev, edits: structuredClone(sent.edits), images: structuredClone(sent.images) };
-    if (sent.settings) S.data.settings = sent.settings; Object.assign(S.data.products, sent.products);
-    ls.set('kc-wait', { rev: r.rev, since: Date.now(), edits: sent.edits, images: sent.images, settings: sent.settings, products: sent.products });
+    mergeSent(sent);
+    ls.set('kc-wait', { rev: r.rev, since: Date.now(), edits: sent.edits, images: sent.images, settings: sent.settings, products: sent.products, videos: sent.videos, faq: sent.faq, guides: sent.guides });
     S.draft = { ...blank(), uploads: sent.uploads }; save();
     wait(r.rev, box);
   };
@@ -512,6 +548,10 @@ async function exitEditor() {
   await fetch(API + '?action=logout', { method: 'POST' }).catch(() => {});
   ls.del(LS.admin); location.reload();
 }
+
+// ---------- the Manage hub (editor-more.js) ----------
+const more = await import('./editor-more.js');
+more.init({ S, API, save, panel, dialog, closeDialog, toast, esc, svg, resize, changes, getJSON, refreshBar, openBattery, openBusiness, openPages, urlOfModel, srcOf, RANGE_SLUG });
 
 // ---------- go ----------
 preview();

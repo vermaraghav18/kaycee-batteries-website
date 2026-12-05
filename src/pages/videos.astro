@@ -12,10 +12,11 @@ const list = [
   { k: 'car' as const, d: 'Kaycee car batteries.', link: '/batteries/car/', lt: 'Car & SUV range' },
   { k: 'erick' as const, d: 'Kaycee e-rickshaw batteries.', link: '/batteries/e-rickshaw/', lt: 'E-rickshaw range' },
 ];
-const ld = list.map((v) => ({
-  '@context': 'https://schema.org', '@type': 'VideoObject', name: VIDEOS[v.k].title, description: v.d,
-  thumbnailUrl: `https://i.ytimg.com/vi/${VIDEOS[v.k].id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEOS[v.k].id}`,
-  contentUrl: `https://www.youtube.com/watch?v=${VIDEOS[v.k].id}`,
+const more = VIDEOS.more ?? [];
+const ld = [...list.map((v) => ({ id: VIDEOS[v.k].id, title: VIDEOS[v.k].title, d: v.d })), ...more.map((m) => ({ id: m.id, title: m.title, d: m.title }))].map((v) => ({
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.d,
+  thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
 }));
 ---
 <Base title="Videos: Inside the Kaycee Plant and Our Batteries" description="Watch Kaycee videos: our battery plant in Jalandhar and our car, truck, tractor and e-rickshaw batteries." jsonld={ld}>
@@ -27,6 +28,12 @@ const ld = list.map((v) => ({
           <div style={i === 0 ? 'grid-column:1 / -1' : ''}>
             <Video id={VIDEOS[v.k].id} title={VIDEOS[v.k].title} />
             <p class="muted" style="margin:6px 0 0;font-size:15px">{v.d} <a href={v.link}>{v.lt}</a></p>
+          </div>
+        ))}
+        {more.map((m) => (
+          <div data-more-video>
+            <Video id={m.id} title={m.title} />
+            <p class="muted" style="margin:6px 0 0;font-size:15px">{m.title}</p>
           </div>
         ))}
       </div>

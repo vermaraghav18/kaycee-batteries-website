@@ -118,12 +118,12 @@
     {
      "model": "N160",
      "fuel": "",
-     "as": "Ashok Leyland & Tata Passener Buses"
+     "as": "Ashok Leyland & Tata Passenger Buses"
     },
     {
      "model": "N180",
      "fuel": "",
-     "as": "Ashok Leyland Passanger 12 MT Retarder Bus"
+     "as": "Ashok Leyland Passenger 12 MT Retarder Bus"
     }
    ]
   },
@@ -310,7 +310,7 @@
     {
      "model": "N160",
      "fuel": "",
-     "as": "Catter Pillar India Loaders"
+     "as": "Caterpillar India Loaders"
     }
    ]
   },
@@ -612,7 +612,7 @@
     {
      "model": "DIN55",
      "fuel": "Diesel",
-     "as": "LInea (D)"
+     "as": "Linea (D)"
     }
    ]
   },
@@ -663,7 +663,7 @@
     {
      "model": "DIN55",
      "fuel": "Petrol",
-     "as": "Advanture-Sport (P)"
+     "as": "Adventure Sport (P)"
     }
    ]
   },
@@ -939,7 +939,7 @@
     {
      "model": "DIN74",
      "fuel": "Diesel",
-     "as": "Icon 1.3/1.6/1.8 (D)"
+     "as": "Ikon 1.3/1.6/1.8 (D)"
     }
    ]
   },
@@ -1196,7 +1196,7 @@
     {
      "model": "55B24",
      "fuel": "",
-     "as": "Hyundai Elentra"
+     "as": "Hyundai Elantra"
     },
     {
      "model": "80D26",
@@ -1885,7 +1885,7 @@
     {
      "model": "DIN74",
      "fuel": "",
-     "as": "Marc-Benz E220"
+     "as": "Mercedes-Benz E220"
     },
     {
      "model": "DIN88",
@@ -2045,7 +2045,7 @@
     {
      "model": "DIN55",
      "fuel": "",
-     "as": "Opal Vectra"
+     "as": "Opel Vectra"
     },
     {
      "model": "DIN60",
@@ -2068,12 +2068,12 @@
     {
      "model": "DIN45",
      "fuel": "Petrol",
-     "as": "Peuget 309 (P)"
+     "as": "Peugeot 309 (P)"
     },
     {
      "model": "DIN55",
      "fuel": "Diesel",
-     "as": "Peugot 309 (D)"
+     "as": "Peugeot 309 (D)"
     }
    ]
   },
@@ -2230,7 +2230,7 @@
     {
      "model": "DIN74",
      "fuel": "Diesel",
-     "as": "Scoda Rapid New (D)"
+     "as": "Skoda Rapid New (D)"
     }
    ]
   },
@@ -2593,7 +2593,7 @@
     {
      "model": "N160",
      "fuel": "",
-     "as": "Ashok Leyland & Tata Passener Buses"
+     "as": "Ashok Leyland & Tata Passenger Buses"
     }
    ]
   },
@@ -2746,7 +2746,7 @@
     {
      "model": "DIN60",
      "fuel": "Diesel",
-     "as": "Volks-wogen Polo Vento (D)"
+     "as": "Volkswagen Polo Vento (D)"
     }
    ]
   },
@@ -2759,7 +2759,7 @@
     {
      "model": "DIN88",
      "fuel": "",
-     "as": "Volkswagan- Touareg"
+     "as": "Volkswagen- Touareg"
     }
    ]
   },
@@ -2772,7 +2772,7 @@
     {
      "model": "DIN60",
      "fuel": "Diesel",
-     "as": "Volks-wogen Polo Vento (D)"
+     "as": "Volkswagen Polo Vento (D)"
     }
    ]
   }
