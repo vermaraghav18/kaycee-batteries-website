@@ -1466,7 +1466,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+  /* the @view-transition opt-in sits inline in Base.astro <head>: Chrome misses it in a revalidated stylesheet */
   ::view-transition-old(root) { animation: 180ms ease both vtOut; }
   ::view-transition-new(root) { animation: 320ms cubic-bezier(.2, .7, .2, 1) both vtIn; }
   ::view-transition-group(pimg) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }

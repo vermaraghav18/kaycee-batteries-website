@@ -76,6 +76,7 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
   <script is:inline>try{if(localStorage.getItem('kc-admin')){var l=document.createElement('link');l.rel='stylesheet';l.href='/admin/editor.css';document.head.appendChild(l);addEventListener('DOMContentLoaded',function(){var s=document.createElement('script');s.type='module';s.src='/admin/editor.js';document.body.appendChild(s)})}}catch(e){}</script>
   <script is:inline>try{var P=location.pathname,H=P.indexOf('/hi/')===0;if(!H&&localStorage.getItem('kc-lang')==='hi'&&!localStorage.getItem('kc-admin')&&!/^\/(admin|print)\//.test(P)&&/\/$/.test(P)&&!document.querySelector('meta[name=kc-404]')){location.replace('/hi'+P+location.search+location.hash)}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex, nofollow" />}
