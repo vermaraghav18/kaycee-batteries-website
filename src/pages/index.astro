@@ -7,7 +7,7 @@ import VehicleSearch from '../components/VehicleSearch.astro';
 import ProductCard from '../components/ProductCard.astro';
 import DealerBand from '../components/DealerBand.astro';
 import PlantSteps from '../components/PlantSteps.astro';
-import { SITE, RANGES, RANGE_ICON, PROCESS, CERTS, AWARDS, CLIENTS, VIDEOS, FAQ, md, products, bestSellers, inRange, ahRange, wa } from '../data/site';
+import { SITE, RANGES, RANGE_ICON, PROCESS, CERTS, AWARDS, CLIENTS, VIDEOS, FAQ, md, products, bestSellers, inRange, ahRange, ahOf, wa } from '../data/site';
 const featured = ['38B20', '115E41', 'TT20000', 'EV2100'].map((m) => products.find((p) => p.model === m)!).filter(Boolean);
 const FAQ3 = FAQ.cats.flatMap((c) => c.items).filter((x) => x.home).slice(0, 4);
 import { VEHICLES, VTYPES, vUrl } from '../data/vehicles';
@@ -17,7 +17,7 @@ const SHORT: Record<string, string> = { car: 'Car', 'truck-tractor': 'Truck & Tr
 const HERO = ['truck-tractor', 'car', 'inverter', 'e-rickshaw', 'golf-cart'].map((slug) => RANGES.find((r) => r.slug === slug)!).filter(Boolean).map((r) => {
   const p = products.find((x) => x.model.toLowerCase() === r.render.toLowerCase()) ?? inRange(r).find((x) => (x.render || '').toLowerCase() === r.render.toLowerCase())!;
   const [w, h] = DIM[r.render] ?? [1000, 750];
-  return { r, model: p.model, ah: p.capacity_ah_c20, wm: p.warranty_months, w, h, label: SHORT[r.slug] ?? r.name };
+  return { r, model: p.model, ah: ahOf(p), wm: p.warranty_months, w, h, label: SHORT[r.slug] ?? r.name };
 });
 const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-tractor', 'tata-ace', 'mahindra-scorpio'].map((x) => VEHICLES.find((v) => v.slug === x)!).filter(Boolean);
 ---

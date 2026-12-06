@@ -1,0 +1,13 @@
+# Old actionbatteries.in pages (crawled 06-12-2026: 11 pages, no sitemap) -> new pages. 301 = permanent, Google moves the ranking over.
+# kayceebatteries.com only shows a Plesk default page, so it has nothing to redirect.
+/ActionHome.html      /                        301
+/KayceeHome.html      /                        301
+/ActionAbout.html     /about/                  301
+/KayceeAbout.html     /about/                  301
+/ActionQuality.html   /about/certifications/   301
+/KayceeQuality.html   /about/certifications/   301
+/ActionProducts.html  /batteries/              301
+/KayceeProducts.html  /batteries/              301
+/ActionContact.html   /contact/                301
+/KayceeContact.html   /contact/                301
+/KayceeBatteries/*    /                        301
