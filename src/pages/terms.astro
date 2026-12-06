@@ -1,0 +1,61 @@
+---
+// Terms of Use. Plain rules that match how the site works: catalogue facts, no prices, tools are guides, warranty per card.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+const UPDATED = '6 December 2026';
+const UPDATED_HI = '6 दिसंबर 2026';
+---
+<Base title="Terms of Use" description={`The rules for using the Kaycee Batteries website, run by ${SITE.company}, Jalandhar.`}>
+  <PageHero light title="Terms of Use" lead="The simple rules for using this website." crumbs={[['Terms of Use']]} eyebrow="Using this site" />
+  <section class="section tight">
+    <div class="wrap">
+      <article class="prose" data-bi>
+        <p><b>Last updated: {UPDATED}</b></p>
+        <h2>Who runs this website</h2>
+        <p>This website is run by <b>{SITE.company}</b>, {SITE.address}. By using it, you agree to these terms.</p>
+        <h2>Battery details</h2>
+        <p>Battery facts on this website (capacity, size, terminal layout, warranty, the vehicles a battery fits) come from our catalogue and battery labels. We may change our products, so please check with us or your dealer before you buy. Prices are not shown on the website: ask us on WhatsApp or call.</p>
+        <h2>Tools are a guide</h2>
+        <p>The Battery Finder, Match my battery, Backup Calculator and Battery health check give a guide, not a promise. Backup hours are estimates and depend on your inverter, wiring and battery condition. Always check the fit with your dealer or your vehicle's manual.</p>
+        <h2>Warranty</h2>
+        <p>Warranty follows the warranty card and label of your battery, and conditions apply. Sending the warranty form starts your request; our team checks the battery and bill before a claim is approved.</p>
+        <h2>Our name and content</h2>
+        <p>The Kaycee name, logo, photos, videos and text on this website belong to {SITE.company}. Please do not copy or use them without our written permission.</p>
+        <h2>Other websites</h2>
+        <p>Some links open other services, such as WhatsApp, YouTube and Google Maps. Their own terms and privacy policies apply there.</p>
+        <h2>Fair use</h2>
+        <p>Please do not send false or spam enquiries, or try to break into or harm this website.</p>
+        <h2>Your details</h2>
+        <p>How we use the details you send is explained in our <a href="/privacy/">Privacy Policy</a>.</p>
+        <h2>Law</h2>
+        <p>These terms are governed by the laws of India.</p>
+        <h2>Questions</h2>
+        <p>Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call us free on <a href={SITE.tollFreeHref}>{SITE.tollFree}</a>.</p>
+      </article>
+      <template data-hi>
+        <p><b>पिछला बदलाव: {UPDATED_HI}</b></p>
+        <h2>यह वेबसाइट कौन चलाता है</h2>
+        <p>यह वेबसाइट <b>{SITE.company}</b>, {SITE.address} चलाती है। इसका इस्तेमाल करके आप इन शर्तों से सहमत होते हैं।</p>
+        <h2>बैटरी की जानकारी</h2>
+        <p>इस वेबसाइट पर बैटरी की जानकारी (क्षमता, साइज़, टर्मिनल लेआउट, वारंटी, बैटरी किन गाड़ियों में लगती है) हमारे कैटलॉग और बैटरी लेबल से ली गई है। हम अपने प्रोडक्ट बदल सकते हैं, इसलिए ख़रीदने से पहले हमसे या अपने डीलर से पक्का कर लें। वेबसाइट पर दाम नहीं दिखाए जाते: WhatsApp पर पूछें या कॉल करें।</p>
+        <h2>टूल सिर्फ़ मार्गदर्शन हैं</h2>
+        <p>बैटरी फ़ाइंडर, पुरानी बैटरी से मिलान, बैकअप कैलकुलेटर और बैटरी हेल्थ चेक मार्गदर्शन देते हैं, गारंटी नहीं। बैकअप के घंटे अनुमान हैं और आपके इन्वर्टर, वायरिंग और बैटरी की हालत पर निर्भर करते हैं। फ़िट होने की बात हमेशा अपने डीलर या गाड़ी की मैनुअल से पक्की करें।</p>
+        <h2>वारंटी</h2>
+        <p>वारंटी आपकी बैटरी के वारंटी कार्ड और लेबल के अनुसार है, और शर्तें लागू हैं। वारंटी फ़ॉर्म भेजने से आपकी अर्ज़ी शुरू होती है; क्लेम मंज़ूर होने से पहले हमारी टीम बैटरी और बिल की जाँच करती है।</p>
+        <h2>हमारा नाम और सामग्री</h2>
+        <p>इस वेबसाइट पर Kaycee का नाम, लोगो, फ़ोटो, वीडियो और लिखी बातें {SITE.company} की हैं। हमारी लिखित अनुमति के बिना इन्हें कॉपी या इस्तेमाल न करें।</p>
+        <h2>दूसरी वेबसाइटें</h2>
+        <p>कुछ लिंक दूसरी सेवाएँ खोलते हैं, जैसे WhatsApp, YouTube और Google Maps। वहाँ उनकी अपनी शर्तें और प्राइवेसी पॉलिसी लागू होती हैं।</p>
+        <h2>सही इस्तेमाल</h2>
+        <p>कृपया झूठी या स्पैम पूछताछ न भेजें, और इस वेबसाइट में घुसने या उसे नुकसान पहुँचाने की कोशिश न करें।</p>
+        <h2>आपकी जानकारी</h2>
+        <p>आपकी भेजी जानकारी का हम कैसे इस्तेमाल करते हैं, यह हमारी <a href="/privacy/">प्राइवेसी पॉलिसी</a> में बताया गया है।</p>
+        <h2>क़ानून</h2>
+        <p>ये शर्तें भारत के क़ानूनों के अनुसार हैं।</p>
+        <h2>सवाल</h2>
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a> पर लिखें या <a href={SITE.tollFreeHref}>{SITE.tollFree}</a> पर मुफ़्त कॉल करें।</p>
+      </template>
+    </div>
+  </section>
+</Base>

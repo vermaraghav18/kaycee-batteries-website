@@ -36,6 +36,7 @@ const withW = products.filter((p) => p.warranty_months).sort((a, b) => (b.warran
             <div><label for="w-bill">Photo of the bill</label><input id="w-bill" name="bill" type="file" accept="image/*,application/pdf" data-bill /><div class="hint" data-bill-note>JPG, PNG or PDF. Big photos are made smaller for you.</div></div>
           </div>
           <div><label for="w-msg">Problem (for claims)</label><textarea id="w-msg" name="problem" style="min-height:80px"></textarea></div>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required /><span data-bi>I agree that Kaycee may use these details and my bill to register my battery or handle my claim, and contact me by call or WhatsApp. See our <a href="/privacy/">Privacy Policy</a>.</span><template data-hi>मैं सहमत हूँ कि Kaycee इस जानकारी और मेरे बिल से मेरी बैटरी रजिस्टर कर सकता है या क्लेम देख सकता है, और मुझे कॉल या WhatsApp कर सकता है। <a href="/privacy/">प्राइवेसी पॉलिसी</a> देखें।</template></label>
           <button class="btn btn-y" type="submit">Send <Icon name="arrow" /></button>
         </form>
       </div>

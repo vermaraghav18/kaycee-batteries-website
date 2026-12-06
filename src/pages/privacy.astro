@@ -1,0 +1,89 @@
+---
+// Privacy Policy (India DPDP Act 2023). Every statement matches what the site really does (forms, editor, storage):
+// see netlify/lib/admin-core.mjs (leadFromPayload drops IP + browser), Analytics.astro (off until an ID is set).
+// Points Kaycee must confirm before launch: how long records are kept, the named contact person for data requests.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+const UPDATED = '6 December 2026';
+const UPDATED_HI = '6 दिसंबर 2026';
+---
+<Base title="Privacy Policy" description={`How ${SITE.company} (Kaycee Batteries) uses the details you send through this website, and how to ask us to see, correct or delete them.`}>
+  <PageHero light title="Privacy Policy" lead="What we collect when you use this website, why, who sees it, and how to ask us to change or delete it." crumbs={[['Privacy Policy']]} eyebrow="Your details" />
+  <section class="section tight">
+    <div class="wrap">
+      <article class="prose" data-bi>
+        <p><b>Last updated: {UPDATED}</b></p>
+        <h2>Who we are</h2>
+        <p>This website is run by <b>{SITE.company}</b>, maker of Kaycee batteries, {SITE.address}. For anything about your details, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call us free on <a href={SITE.tollFreeHref}>{SITE.tollFree}</a>.</p>
+        <h2>What we collect, and why</h2>
+        <p>We only collect what you type into a form yourself. You do not need an account, and we do not ask for payment details.</p>
+        <ul>
+          <li><b>Contact form:</b> name, mobile number, city, topic and message, so we can reply to you.</li>
+          <li><b>Become a Dealer form:</b> name, shop name, mobile number, email, city and state, the brands you sell, monthly volume, years in business and your message, so we can look at your application and call you.</li>
+          <li><b>Warranty form:</b> name, mobile number, city, battery model, serial number, purchase date, the shop you bought from, the problem and a photo of your bill, so we can register your battery or handle your claim.</li>
+          <li><b>WhatsApp and calls:</b> if you message or call us from the website, that conversation happens on WhatsApp or your phone, and WhatsApp's own privacy policy applies to it.</li>
+        </ul>
+        <p>We do not keep your IP address or browser details with your enquiry.</p>
+        <h2>Who sees your details</h2>
+        <ul>
+          <li>Our team that answers enquiries, warranty requests and dealer applications.</li>
+          <li>The company that hosts this website, which stores the form entries for us. Its servers may be outside India.</li>
+        </ul>
+        <p>We do not sell your details or give them to anyone else for marketing. We share them only if the law requires it.</p>
+        <h2>How long we keep them</h2>
+        <p>We keep enquiries only as long as we need them to answer you, and warranty records for the warranty period of your battery. After that we delete them.</p>
+        <h2>Cookies and visitor counting</h2>
+        <p>This website does not use cookies to follow you. A few choices, such as your language (English or Hindi), your compare list and your enquiry list, are saved only in your own browser. If we switch on visitor counting (Google Analytics) later, we will say so on this page and ask you first where the law requires it.</p>
+        <h2>Your rights</h2>
+        <p>Under India's Digital Personal Data Protection Act, 2023, you can ask us to:</p>
+        <ul>
+          <li>tell you what details we hold about you,</li>
+          <li>correct or complete them,</li>
+          <li>delete them, or stop using them (withdraw your consent).</li>
+        </ul>
+        <p>Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call <a href={SITE.tollFreeHref}>{SITE.tollFree}</a>. If you are not happy with our answer, you can complain to the Data Protection Board of India.</p>
+        <h2>Children</h2>
+        <p>Our forms are meant for adults. If you are under 18, please ask a parent to contact us.</p>
+        <h2>Changes</h2>
+        <p>If we change this policy, we will update this page and the date at the top.</p>
+      </article>
+      <template data-hi>
+        <p><b>पिछला बदलाव: {UPDATED_HI}</b></p>
+        <h2>हम कौन हैं</h2>
+        <p>यह वेबसाइट <b>{SITE.company}</b> चलाती है, जो Kaycee बैटरी बनाती है, {SITE.address}। अपनी जानकारी के बारे में कुछ भी पूछने के लिए <a href={`mailto:${SITE.email}`}>{SITE.email}</a> पर लिखें या <a href={SITE.tollFreeHref}>{SITE.tollFree}</a> पर मुफ़्त कॉल करें।</p>
+        <h2>हम क्या जानकारी लेते हैं, और क्यों</h2>
+        <p>हम सिर्फ़ वही जानकारी लेते हैं जो आप ख़ुद किसी फ़ॉर्म में भरते हैं। कोई अकाउंट बनाने की ज़रूरत नहीं है, और हम पेमेंट की जानकारी नहीं माँगते।</p>
+        <ul>
+          <li><b>संपर्क फ़ॉर्म:</b> नाम, मोबाइल नंबर, शहर, विषय और संदेश, ताकि हम आपको जवाब दे सकें।</li>
+          <li><b>डीलर बनें फ़ॉर्म:</b> नाम, दुकान का नाम, मोबाइल नंबर, ईमेल, शहर और राज्य, आप कौन-से ब्रांड बेचते हैं, महीने की बिक्री, कितने साल से काम कर रहे हैं और आपका संदेश, ताकि हम आपकी अर्ज़ी देखकर आपको कॉल कर सकें।</li>
+          <li><b>वारंटी फ़ॉर्म:</b> नाम, मोबाइल नंबर, शहर, बैटरी मॉडल, सीरियल नंबर, ख़रीद की तारीख़, जिस दुकान से ख़रीदी, समस्या और बिल की फ़ोटो, ताकि हम आपकी बैटरी रजिस्टर कर सकें या क्लेम देख सकें।</li>
+          <li><b>WhatsApp और कॉल:</b> अगर आप वेबसाइट से हमें WhatsApp या कॉल करते हैं, तो वह बातचीत WhatsApp या आपके फ़ोन पर होती है, और उस पर WhatsApp की अपनी प्राइवेसी पॉलिसी लागू होती है।</li>
+        </ul>
+        <p>हम आपकी पूछताछ के साथ आपका IP पता या ब्राउज़र की जानकारी नहीं रखते।</p>
+        <h2>आपकी जानकारी कौन देखता है</h2>
+        <ul>
+          <li>हमारी टीम, जो पूछताछ, वारंटी और डीलर अर्ज़ियों का जवाब देती है।</li>
+          <li>वह कंपनी जो इस वेबसाइट को होस्ट करती है और हमारे लिए फ़ॉर्म की जानकारी सँभालती है। उसके सर्वर भारत से बाहर भी हो सकते हैं।</li>
+        </ul>
+        <p>हम आपकी जानकारी बेचते नहीं हैं और मार्केटिंग के लिए किसी और को नहीं देते। सिर्फ़ क़ानून की माँग पर ही जानकारी साझा करते हैं।</p>
+        <h2>हम जानकारी कब तक रखते हैं</h2>
+        <p>पूछताछ सिर्फ़ तब तक रखते हैं जब तक आपको जवाब देने के लिए ज़रूरी हो, और वारंटी का रिकॉर्ड आपकी बैटरी की वारंटी अवधि तक। उसके बाद उसे मिटा देते हैं।</p>
+        <h2>कुकीज़ और विज़िटर गिनती</h2>
+        <p>यह वेबसाइट आपका पीछा करने वाली कुकीज़ इस्तेमाल नहीं करती। कुछ पसंद, जैसे भाषा (English या हिंदी), तुलना की सूची और पूछताछ सूची, सिर्फ़ आपके अपने ब्राउज़र में सेव रहती हैं। अगर हम आगे विज़िटर गिनती (Google Analytics) चालू करते हैं, तो इस पेज पर बताएँगे और जहाँ क़ानून ज़रूरी कहे, वहाँ पहले आपसे पूछेंगे।</p>
+        <h2>आपके अधिकार</h2>
+        <p>भारत के डिजिटल पर्सनल डेटा प्रोटेक्शन एक्ट, 2023 के तहत आप हमसे कह सकते हैं कि:</p>
+        <ul>
+          <li>हमारे पास आपकी कौन-सी जानकारी है, यह बताएँ,</li>
+          <li>उसे ठीक करें या पूरा करें,</li>
+          <li>उसे मिटा दें, या उसका इस्तेमाल बंद करें (अपनी सहमति वापस लें)।</li>
+        </ul>
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a> पर लिखें या <a href={SITE.tollFreeHref}>{SITE.tollFree}</a> पर कॉल करें। अगर आप हमारे जवाब से संतुष्ट नहीं हैं, तो भारत के डेटा प्रोटेक्शन बोर्ड में शिकायत कर सकते हैं।</p>
+        <h2>बच्चे</h2>
+        <p>हमारे फ़ॉर्म बड़ों के लिए हैं। अगर आपकी उम्र 18 साल से कम है, तो कृपया माता-पिता से संपर्क करने को कहें।</p>
+        <h2>बदलाव</h2>
+        <p>अगर हम यह पॉलिसी बदलते हैं, तो यह पेज और ऊपर की तारीख़ बदल देंगे।</p>
+      </template>
+    </div>
+  </section>
+</Base>
