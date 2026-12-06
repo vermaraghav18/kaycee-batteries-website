@@ -11,6 +11,19 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Security headers on every page (stay after launch).
+# CSP allows only this site plus the outside services the pages really use: Google Analytics (when the ID is set),
+# YouTube videos + thumbnails, the Google map on Contact. Inline scripts are allowed because the site uses them.
+# frame-ancestors 'self' + X-Frame-Options: nobody can show the site or the editor inside their own page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://maps.google.com https://www.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+
 # Website editor (/admin/): login + publish function. Env: ADMIN_PASSWORD_HASH, SESSION_SECRET, GITHUB_TOKEN, GITHUB_REPO, GITHUB_BRANCH, SITE_URL
 [functions]
   directory = "netlify/functions"

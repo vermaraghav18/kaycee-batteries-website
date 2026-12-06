@@ -40,6 +40,23 @@ async function session(req, env, store) {
   const [exp, sig] = c.slice(COOKIE.length + 1).split('.');
   return Number(exp) > Date.now() && eq(sig || '', sign(exp + '.' + fp(await currentHash(env, store)), env.SESSION_SECRET));
 }
+// Lockout after wrong passwords: 5 wrong tries from one connection in 15 minutes locks that connection for 15 minutes;
+// 30 wrong tries from anywhere in 1 hour locks the login for everyone for 15 minutes (stops guessing from many places).
+// Counters live in the store under 'login/...' (the IP is kept only as a short one-way hash).
+const LOCK = { ipTries: 5, ipWindow: 15 * 6e4, allTries: 30, allWindow: 60 * 6e4, lockFor: 15 * 6e4 };
+const ipOf = (req) => (req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || 'local').split(',')[0].trim();
+const ipKey = (req) => 'login/ip-' + crypto.createHash('sha256').update(ipOf(req)).digest('hex').slice(0, 16);
+const ALL_KEY = 'login/all';
+async function lockedUntil(store, key, now) { if (!store) return 0; const r = await store.get(key).catch(() => null); return r && r.until > now ? r.until : 0; }
+async function noteWrong(store, key, tries, windowMs, now) {
+  if (!store) return;
+  const r = (await store.get(key).catch(() => null)) || {};
+  const fresh = !r.first || now - r.first > windowMs || (r.until && r.until <= now);
+  const n = fresh ? 1 : (r.n || 0) + 1;
+  await store.set(key, { n, first: fresh ? now : r.first, until: n >= tries ? now + LOCK.lockFor : 0 }).catch(() => {});
+}
+const lockMsg = (until, now) => { const m = Math.max(1, Math.ceil((until - now) / 6e4)); return `Too many wrong passwords. For safety the editor is locked for ${m} more minute${m === 1 ? '' : 's'}. Try again after that, or ask Growvia.`; };
+
 const cookie = (req, value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${new URL(req.url).protocol === 'https:' ? '; Secure' : ''}`;
 
 // keep only plain inline formatting in edited text
@@ -200,7 +217,17 @@ export async function handle(req, env, publish, store) {
   if (action === 'login') {
     const h = await currentHash(env, store);
     if (!h || !env.SESSION_SECRET) return json({ error: 'The editor is not set up yet (no password on the server).' }, 500);
-    if (!checkPassword(body.password, h)) { await new Promise((r) => setTimeout(r, 900)); return json({ error: 'Wrong password' }, 401); }
+    const now = Date.now(); const ik = ipKey(req);
+    const until = Math.max(await lockedUntil(store, ik, now), await lockedUntil(store, ALL_KEY, now));
+    if (until) return json({ error: lockMsg(until, now) }, 429);
+    if (!checkPassword(body.password, h)) {
+      await noteWrong(store, ik, LOCK.ipTries, LOCK.ipWindow, now);
+      await noteWrong(store, ALL_KEY, LOCK.allTries, LOCK.allWindow, now);
+      await new Promise((r) => setTimeout(r, 900));
+      const u = await lockedUntil(store, ik, now);
+      return json({ error: u ? lockMsg(u, now) : 'Wrong password' }, u ? 429 : 401);
+    }
+    if (store) await store.set(ik, { n: 0 }).catch(() => {});
     return json({ ok: true }, 200, { 'set-cookie': cookie(req, token(env, h), DAYS * 86400) });
   }
   if (action === 'logout') return json({ ok: true }, 200, { 'set-cookie': cookie(req, '', 0) });
