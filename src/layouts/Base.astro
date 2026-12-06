@@ -72,7 +72,7 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
 <html lang="en-IN">
 <head>
   <meta charset="utf-8" />
-  <script is:inline>document.documentElement.classList.add("js")</script>
+  <script is:inline>document.documentElement.classList.add("js");addEventListener("pagereveal",function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});v.updateCallbackDone.catch(function(){})}})</script>
   <script is:inline>try{if(localStorage.getItem('kc-admin')){var l=document.createElement('link');l.rel='stylesheet';l.href='/admin/editor.css';document.head.appendChild(l);addEventListener('DOMContentLoaded',function(){var s=document.createElement('script');s.type='module';s.src='/admin/editor.js';document.body.appendChild(s)})}}catch(e){}</script>
   <script is:inline>try{var P=location.pathname,H=P.indexOf('/hi/')===0;if(!H&&localStorage.getItem('kc-lang')==='hi'&&!localStorage.getItem('kc-admin')&&!/^\/(admin|print)\//.test(P)&&/\/$/.test(P)&&!document.querySelector('meta[name=kc-404]')){location.replace('/hi'+P+location.search+location.hash)}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -212,7 +212,6 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
     // a skipped transition (slow page, tab hidden) rejects its promises: that is harmless, so keep it out of the console
     const quiet = (vt: any) => { vt?.ready?.catch(() => {}); vt?.finished?.catch(() => {}); vt?.updateCallbackDone?.catch(() => {}); };
     addEventListener('pageswap', (e: any) => { quiet(e.viewTransition); if (e.viewTransition && lastCard) lastCard.style.viewTransitionName = 'pimg'; });
-    addEventListener('pagereveal', (e: any) => quiet(e.viewTransition));
 
     // 06-12 shimmer: picture boxes shimmer until their image has loaded (a broken or slow image never stays hidden: 6 s cap)
     document.querySelectorAll<HTMLElement>('.pcard .pic, .cat .ar, .gal .thumbs button, .hp-card, .pstrip figure, .pstrip a').forEach((box) => {
