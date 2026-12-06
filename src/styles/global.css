@@ -1648,3 +1648,15 @@ html.js .shim.ok::before { opacity: 0; animation: none; }
 html.js .shim > img { transition: opacity .45s ease; }
 html.js .shim:not(.ok) > img { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { html.js .shim::before { animation: none; } html.js .shim:not(.ok) > img { opacity: 1; } }
+
+/* ===== 06-12 Netlify free-plan badge (bottom right, 64 px tall, can't be removed on this plan): keep our buttons clear of it ===== */
+@media (max-width: 899px) {
+  html.nlb .pbar { padding-bottom: calc(10px + 62px + env(safe-area-inset-bottom)); }
+  html.nlb body { padding-bottom: 136px; }
+  html.nlb .enqbar:not([hidden]) { bottom: 144px; }
+  html.nlb .tray { bottom: 148px; }
+}
+@media (min-width: 900px) {
+  html.nlb .fabd { bottom: 82px; }
+  html.nlb .tray { bottom: 82px; }
+}

@@ -214,6 +214,10 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
     const quiet = (vt: any) => { vt?.ready?.catch(() => {}); vt?.finished?.catch(() => {}); vt?.updateCallbackDone?.catch(() => {}); };
     addEventListener('pageswap', (e: any) => { quiet(e.viewTransition); if (e.viewTransition && lastCard) lastCard.style.viewTransitionName = 'pimg'; });
 
+    // Netlify's free-plan badge (an iframe it adds on the preview host): when it is there, lift our bottom buttons above it
+    const nlb = () => { const on = !!document.getElementById('nl-badge-frame'); document.documentElement.classList.toggle('nlb', on); return on; };
+    if (!nlb()) { const mo = new MutationObserver(() => { if (nlb()) mo.disconnect(); }); mo.observe(document.body, { childList: true }); setTimeout(() => mo.disconnect(), 15000); }
+
     // 06-12 shimmer: picture boxes shimmer until their image has loaded (a broken or slow image never stays hidden: 6 s cap)
     document.querySelectorAll<HTMLElement>('.pcard .pic, .cat .ar, .gal .thumbs button, .hp-card, .pstrip figure, .pstrip a').forEach((box) => {
       const img = box.querySelector<HTMLImageElement>(':scope > img'); if (!img) return;
