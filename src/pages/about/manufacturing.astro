@@ -4,12 +4,13 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import Video from '../../components/Video.astro';
 import DealerBand from '../../components/DealerBand.astro';
+import PlantSteps from '../../components/PlantSteps.astro';
 import { SITE, PROCESS, TESTS, VIDEOS } from '../../data/site';
 // Selected machinery, profile pages 14-15.
 const MACH = [['3', 'Port furnaces for lead refining'], ['11', 'Grid-casting machines'], ['2', 'Pasting machines'], ['6', 'Battery sealers'], ['4', 'Inter-cell welding machines'], ['13', 'Battery charging towers'], ['3', 'Washing tunnels'], ['1,310 KVA', 'Power across two units']];
 ---
 <Base title="Our Plant & Quality: How Kaycee Batteries Are Made" description={`Inside the Kaycee battery plant in Jalandhar: 12 in-house steps from lead refining to packing, ${SITE.monthly} batteries a month, and an in-house testing lab.`}>
-  <PageHero title="Our plant and quality" lead={`Every Kaycee battery goes through 12 steps in our own plant at Focal Point, Jalandhar: ${SITE.monthly} batteries a month.`} crumbs={[['About us', '/about/'], ['Our plant & quality']]} eyebrow="Made in our own plant" />
+  <PageHero bg="/img/plant/11-battery-charging.webp" bgAlt="Battery charging towers in the Kaycee plant" title="Our plant and quality" lead={`Every Kaycee battery goes through 12 steps in our own plant at Focal Point, Jalandhar: ${SITE.monthly} batteries a month.`} crumbs={[['About us', '/about/'], ['Our plant & quality']]} eyebrow="Made in our own plant" />
 
   <section class="section">
     <div class="wrap split">
@@ -22,20 +23,7 @@ const MACH = [['3', 'Port furnaces for lead refining'], ['11', 'Grid-casting mac
     </div>
   </section>
 
-  <section class="section dark">
-    <div class="wrap">
-      <div class="eyebrow">The process</div>
-      <h2>12 steps, all in-house</h2>
-      <ol class="steps" style="margin-top:24px">
-        {PROCESS.map((s) => (
-          <li style="list-style:none"><div class="step">
-            {s.img && <div class="ph"><img src={s.img} alt={s.t} loading="lazy" width="900" height="675" /></div>}
-            <div class="tx"><span class="n">STEP {String(s.n).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></div>
-          </div></li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <PlantSteps eyebrow="The process" title="12 steps, all in-house" more={false} />
 
   <section class="section">
     <div class="wrap split" style="align-items:start">

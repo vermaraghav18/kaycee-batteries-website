@@ -6,46 +6,67 @@ import Video from '../components/Video.astro';
 import VehicleSearch from '../components/VehicleSearch.astro';
 import ProductCard from '../components/ProductCard.astro';
 import DealerBand from '../components/DealerBand.astro';
+import PlantSteps from '../components/PlantSteps.astro';
 import { SITE, RANGES, RANGE_ICON, PROCESS, CERTS, AWARDS, CLIENTS, VIDEOS, FAQ, md, products, bestSellers, inRange, ahRange, wa } from '../data/site';
 const featured = ['38B20', '115E41', 'TT20000', 'EV2100'].map((m) => products.find((p) => p.model === m)!).filter(Boolean);
 const FAQ3 = FAQ.cats.flatMap((c) => c.items).filter((x) => x.home).slice(0, 4);
 import { VEHICLES, VTYPES, vUrl } from '../data/vehicles';
+// Studio hero: one real cut-out per range, caption from the catalogue (model, Ah, warranty only if printed).
+const DIM: Record<string, [number, number]> = { '38b20': [734, 828], '115e41': [1000, 659], tt20000: [765, 816], ev2100: [816, 737], gc6v: [787, 768] };
+const SHORT: Record<string, string> = { car: 'Car', 'truck-tractor': 'Truck & Tractor', inverter: 'Inverter', 'e-rickshaw': 'E-Rickshaw', 'golf-cart': 'Golf Cart' };
+const HERO = ['truck-tractor', 'car', 'inverter', 'e-rickshaw', 'golf-cart'].map((slug) => RANGES.find((r) => r.slug === slug)!).filter(Boolean).map((r) => {
+  const p = products.find((x) => x.model.toLowerCase() === r.render.toLowerCase()) ?? inRange(r).find((x) => (x.render || '').toLowerCase() === r.render.toLowerCase())!;
+  const [w, h] = DIM[r.render] ?? [1000, 750];
+  return { r, model: p.model, ah: p.capacity_ah_c20, wm: p.warranty_months, w, h, label: SHORT[r.slug] ?? r.name };
+});
 const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-tractor', 'tata-ace', 'mahindra-scorpio'].map((x) => VEHICLES.find((v) => v.slug === x)!).filter(Boolean);
 ---
 <Base
   title="Kaycee Batteries | Car, Tractor, Inverter & E-Rickshaw Batteries, Jalandhar"
   description={`Kaycee batteries for cars, trucks, tractors, inverters, e-rickshaws and golf carts. Made in our own ISO 9001 & ISO 14001 certified plant in Jalandhar since ${SITE.since}.`}
 >
-  <section class="vhero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <span class="pill"><i></i>Made in Jalandhar since {SITE.since} · {SITE.slogan}</span>
-          <h1>{SITE.hero_before} <em>{SITE.hero_highlight}</em> {SITE.hero_after}</h1>
-          <p class="sub">{SITE.hero_sub}</p>
-          <div class="picker-q">What do you need a battery for?</div>
-          <div class="picker">
-            {RANGES.map((r) => <a href={`/batteries/${r.slug}/`}><Icon name={RANGE_ICON[r.slug]} />{r.name.replace(' & SUV', '').replace(', Bus & Tractor', ' & Tractor').replace(' & Tubular', '')}</a>)}
-          </div>
-          <div class="ctas">
-            <a class="btn btn-y" href="/battery-finder/"><Icon name="bolt" />Help me choose</a>
-            <a class="btn btn-ghost" href="/find-a-dealer/"><Icon name="pin" />Find nearest dealer</a>
-          </div>
-        </div>
-        <div class="hero-art">
-          <div class="glow"></div>
-          <img class="big" src="/img/cut/115e41-2.webp" srcset="/img/cut/115e41-2-sm.webp 480w, /img/cut/115e41-2.webp 1000w" sizes="(max-width: 860px) 80vw, 460px" alt="Kaycee 115E41 tractor battery" width="1000" height="760" fetchpriority="high" />
-          <div class="float-chip a"><b>36 months</b>warranty* on the 115E41</div>
-          <div class="float-chip b"><b>ISO 9001 &amp; 14001</b>certified plant</div>
-          <div class="float-chip c"><b>{SITE.monthly}</b>batteries made every month</div>
+  <section class="shero" data-shero>
+    <div class="sh-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="gr"></i></div>
+    <div class="wrap sh-in">
+      <div class="sh-copy">
+        <div class="sh-eb"><i></i><span>Jalandhar</span> · <span>Since {SITE.since}</span></div>
+        <h1><span class="l">{SITE.hero_before}</span> <b><em>{SITE.hero_highlight}</em> {SITE.hero_after}</b></h1>
+        <p class="sub">{SITE.hero_sub}</p>
+        <div class="sh-btns">
+          <a class="sh-b1" href="/battery-finder/"><Icon name="bolt" />Find my battery</a>
+          <a class="sh-b2" href={wa('Hi Kaycee, I need help choosing a battery.')} target="_blank" rel="noopener"><Icon name="whatsapp" />Talk on WhatsApp</a>
         </div>
       </div>
-      <div class="stats">
-        <div><div class="num">{SITE.since}</div><span>Making batteries since</span></div>
-        <div><div class="num">{RANGES.length}</div><span>Battery ranges</span></div>
-        <div><div class="num">{products.length}</div><span>Models</span></div>
-        <div><div class="num">{SITE.retailers.replace('+', '')}<b>+</b></div><span>Retailers &amp; wholesalers</span></div>
+      <div class="sh-stage">
+        {HERO.map((h, i) => (
+          <figure class={i === 0 ? 'on' : ''} data-i={i}>
+            <div class="sh-bat">
+              {i === 0
+                ? <img class="m" src={`/img/cut/${h.r.render}-1.webp`} srcset={`/img/cut/${h.r.render}-1-sm.webp 480w, /img/cut/${h.r.render}-1-md.webp 640w, /img/cut/${h.r.render}-1.webp 1000w`} sizes="(max-width: 860px) 78vw, 640px" alt={`Kaycee ${h.model} ${h.r.name.toLowerCase()} battery`} width={h.w} height={h.h} fetchpriority="high" />
+                : <img class="m" data-src={`/img/cut/${h.r.render}-1.webp`} data-srcset={`/img/cut/${h.r.render}-1-sm.webp 480w, /img/cut/${h.r.render}-1-md.webp 640w, /img/cut/${h.r.render}-1.webp 1000w`} sizes="(max-width: 860px) 78vw, 640px" alt={`Kaycee ${h.model} ${h.r.name.toLowerCase()} battery`} width={h.w} height={h.h} />}
+            </div>
+            <figcaption><b>{h.model}</b><span>{h.ah} Ah</span>{h.wm && <span>{h.wm} mo* warranty</span>}</figcaption>
+          </figure>
+        ))}
       </div>
+      <div class="sh-foot">
+        <ol class="sh-idx" aria-label="Battery ranges">
+          {HERO.map((h, i) => <li><a href={`/batteries/${h.r.slug}/`} data-i={i} class={i === 0 ? 'on' : ''}><em>{String(i + 1).padStart(2, '0')}</em><span>{h.label}</span></a></li>)}
+        </ol>
+        <div class="sh-meta">
+          <div><b class="num">{SITE.monthly}</b><span>batteries made every month</span></div>
+          <div><b class="num">{SITE.retailers}</b><span>Retailers &amp; wholesalers</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Supplier to">
+    <div class="wrap tr-in">
+      <p class="tr-l"><b>Supplier to</b><span>Defence, Railways and State Transport</span></p>
+      <div class="tr-mq"><div class="tr-row">
+        {[0, 1].map((k) => <ul aria-hidden={k ? 'true' : undefined}>{CLIENTS.map((c) => <li><img src={c.img} alt={k ? '' : c.n} width="120" height="120" loading="lazy" /><span>{c.n}</span></li>)}</ul>)}
+      </div></div>
     </div>
   </section>
 
@@ -91,12 +112,11 @@ const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-trac
         {RANGES.map((r) => (
           <a class="cat" href={`/batteries/${r.slug}/`}>
             <span class="cnt">{inRange(r).length} models</span>
-            <div class="ar"><img src={`/img/cut/${r.render}-1-sm.webp`} alt={`Kaycee ${r.name} battery`} width="480" height="360" loading="lazy" /></div>
+            <div class="ar"><img src={`/img/cut/${r.render}-1-sm.webp`} alt={`Kaycee ${r.name} battery`} width="480" height="360" loading="lazy" /><img class="a2" src={`/img/cut/${r.render}-2-sm.webp`} alt="" width="480" height="360" loading="lazy" aria-hidden="true" /></div>
             <div class="tx"><h3>{r.name}</h3><p>{ahRange(r)} · {r.short}</p></div>
           </a>
         ))}
       </div>
-      <div style="margin-top:22px;max-width:640px"><VehicleSearch label="Know your vehicle? Type its name" /></div>
     </div>
   </section>
 
@@ -109,39 +129,19 @@ const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-trac
   </section>
   )}
 
-  <section class="section" style="padding-top:0">
+  <section class="section hide-sm" style="padding-top:0">
     <div class="wrap">
       <div class="head"><div><div class="eyebrow">Our batteries</div><h2>One from each range</h2></div><a class="btn btn-line" href="/compare/">Compare batteries →</a></div>
       <div class="hscroll">{featured.map((p) => <ProductCard p={p} />)}</div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><div><div class="eyebrow">Factory</div><h2>Made in our own plant.</h2><p class="lead mb0">From refining our own lead to charging and packing, every Kaycee battery is made and tested in our plant at Focal Point, Jalandhar.</p></div><a class="btn btn-line" href="/about/manufacturing/">Inside the plant →</a></div>
-      <div class="factory">
-        <Video id={VIDEOS.plant.id} title={VIDEOS.plant.title} caption={false} />
-        <div class="fstats">
-          <div><b>{SITE.since}</b><span>making batteries since</span></div>
-          <div><b>{SITE.monthly.replace('+', '')}<em>+</em></b><span>batteries made every month</span></div>
-          <div><b>12</b><span>steps, all under one roof</span></div>
-          <div><b>7</b><span>capacity &amp; life-cycle testers</span></div>
-          <div class="dk"><span class="brands"><i>KAYCEE</i><i>ACTION</i></span><span>Kaycee is a brand of {SITE.company}, made in the same Jalandhar plant.</span></div>
-        </div>
-      </div>
-      <ol class="process">
-        {PROCESS.map((s) => <li><span class="n">{String(s.n).padStart(2, '0')}</span><b>{s.t}</b><span>{s.d}</span></li>)}
-      </ol>
-    </div>
-  </section>
+  <PlantSteps lead="From refining our own lead to charging and packing, every Kaycee battery is made and tested in our plant at Focal Point, Jalandhar." />
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="head"><div><div class="eyebrow">Trusted across India</div><h2>Supplier to Defence, Railways and State Transport.</h2><p class="lead mb0">{SITE.company}, the company behind Kaycee, supplies the Ministry of Defence, railways, state roadways and many more institutions.</p></div><a class="btn btn-line" href="/about/certifications/">Certificates &amp; awards →</a></div>
-      <div class="logos">
-        {CLIENTS.map((c) => <div class="it"><figure><img src={c.img} alt={c.n} loading="lazy" /></figure><figcaption>{c.n}</figcaption></div>)}
-      </div>
-      <div class="grid g3 one-sm" style="margin-top:18px">
+      <div class="grid g3 one-sm certrow">
         {CERTS.map((c) => (
           <a class="tcard" href="/about/certifications/" style="text-decoration:none;flex-direction:row;align-items:center;gap:16px">
             <img src={c.img} alt={`${c.t} certificate`} loading="lazy" width="90" height="127" style="width:64px;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.15)" />
@@ -183,3 +183,31 @@ const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-trac
     </div>
   </section>
 </Base>
+<script>
+  // Studio hero: hover / focus a range in the index to show its battery; otherwise it moves on every 5 s (not for reduced motion)
+  const hero = document.querySelector<HTMLElement>('[data-shero]');
+  if (hero) {
+    const figs = [...hero.querySelectorAll<HTMLElement>('.sh-stage figure')];
+    const links = [...hero.querySelectorAll<HTMLAnchorElement>('.sh-idx a')];
+    let cur = 0; let timer: number | undefined; let held = false;
+    // the other batteries load only after the page has finished (keeps the first picture fast)
+    const fill = (f: HTMLElement) => { const im = f.querySelector<HTMLImageElement>('img[data-src]'); if (im) { im.srcset = im.dataset.srcset!; im.src = im.dataset.src!; im.removeAttribute('data-src'); } };
+    const fillAll = () => figs.forEach(fill);
+    if (document.readyState === 'complete') setTimeout(fillAll, 300); else addEventListener('load', () => setTimeout(fillAll, 300));
+    const show = (i: number) => {
+      if (i === cur) return; cur = i; fill(figs[i]);
+      figs.forEach((f, k) => f.classList.toggle('on', k === i));
+      links.forEach((a, k) => a.classList.toggle('on', k === i));
+    };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = () => { clearInterval(timer); if (!still) timer = window.setInterval(() => { if (!held && !document.hidden) show((cur + 1) % figs.length); }, 5000); };
+    links.forEach((a, i) => {
+      a.addEventListener('mouseenter', () => { held = true; show(i); });
+      a.addEventListener('focus', () => { held = true; show(i); });
+      a.addEventListener('blur', () => { held = false; tick(); });
+    });
+    hero.querySelector('.sh-idx')?.addEventListener('mouseleave', () => { held = false; tick(); });
+    // only cycle while the hero is on screen
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) tick(); else clearInterval(timer); }).observe(hero);
+  }
+</script>

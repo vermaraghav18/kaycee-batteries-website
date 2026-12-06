@@ -12,7 +12,7 @@ const groups = VTYPES.map((t) => {
 }).filter((g) => g.vs.length);
 ---
 <Base title="Battery for Your Vehicle: Cars, Tractors, Trucks, Buses" description={`Find the Kaycee battery for your vehicle: ${VEHICLES.length} cars, tractors, trucks, buses, 3-wheelers and machines from the Kaycee catalogue, each with the battery that fits.`}>
-  <PageHero title="Find the battery for your vehicle" lead={`${VEHICLES.length} vehicles from the Kaycee catalogue. Type a name or pick a type, then open your vehicle to see the battery that fits.`} crumbs={[['Vehicles']]} eyebrow="By vehicle" photo="tractor">
+  <PageHero light title="Find the battery for your vehicle" lead={`${VEHICLES.length} vehicles from the Kaycee catalogue. Type a name or pick a type, then open your vehicle to see the battery that fits.`} crumbs={[['Vehicles']]} eyebrow="By vehicle" photo="tractor">
     <div class="vfind dark">
       <label for="vq" class="sr">Type your vehicle</label>
       <div class="vfin"><Icon name="search" /><input id="vq" type="search" placeholder="Type your vehicle, e.g. Swift, Swaraj, Eicher" autocomplete="off" enterkeyhint="search" data-vq /></div>

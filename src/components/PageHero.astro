@@ -1,14 +1,16 @@
 ---
 import { INUSE, inuseSrc } from '../data/site';
-interface Props { title: string; lead?: string; crumbs?: [string, string?][]; eyebrow?: string; photo?: keyof typeof INUSE; }
-const { title, lead, crumbs = [], eyebrow, photo } = Astro.props;
+// 06-12 varied openings: photo (in-use scene), bg (a real plant photo), cut (studio cut-out of a real battery), light (tools pages)
+interface Props { title: string; lead?: string; crumbs?: [string, string?][]; eyebrow?: string; photo?: keyof typeof INUSE; bg?: string; bgAlt?: string; cut?: string; light?: boolean; }
+const { title, lead, crumbs = [], eyebrow, photo, bg, bgAlt = '', cut, light } = Astro.props;
+const cls = ['phero', photo || bg ? 'photo' : '', bg ? 'plantbg' : '', cut ? 'cut' : '', light && !photo && !bg && !cut ? 'light' : ''].filter(Boolean).join(' ');
 const all: [string, string?][] = [['Home', '/'], ...crumbs];
 const ld = {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: all.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, ...(u ? { item: new URL(u, Astro.site).toString() } : {}) })),
 };
 ---
-<section class={`phero${photo ? ' photo' : ''}`}>
+<section class={cls}>
   {photo && (
     <picture class={`bgpic${(INUSE[photo] as any).narrow ? ' narrow' : ''}`} style={`--py:${INUSE[photo].py}%`}>
       <source media="(max-width: 760px)" srcset={inuseSrc(photo, 640)} />
@@ -16,6 +18,8 @@ const ld = {
       <img src={inuseSrc(photo, 2000)} alt={INUSE[photo].alt} width="2000" height="1116" fetchpriority="high" />
     </picture>
   )}
+  {bg && <picture class="bgpic"><img src={bg} alt={bgAlt} width="900" height="600" fetchpriority="high" /></picture>}
+  {cut && <div class="ph-cut" aria-hidden="true"><img src={`/img/cut/${cut}-2.webp`} alt="" width="1000" height="760" fetchpriority="high" /></div>}
   <div class="wrap">
     <ol class="crumbs">{all.map(([n, u]) => <li>{u ? <a href={u}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol>
     {eyebrow && <div class="eyebrow">{eyebrow}</div>}

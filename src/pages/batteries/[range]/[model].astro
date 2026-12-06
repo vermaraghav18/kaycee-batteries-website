@@ -6,7 +6,7 @@ import Icon from '../../../components/Icon.astro';
 import WaterReminder from '../../../components/WaterReminder.astro';
 import { backupHours, fmtHours } from '../../../lib/backup';
 import { vehiclesFor, vUrl } from '../../../data/vehicles';
-import { products, rangeOf, slugOf, urlOf, ahOf, imgOf, anglesOf, vehiclesOf, layoutText, wa, SITE, VIDEOS, inRange, type Product } from '../../../data/site';
+import { INUSE, inuseSet, inuseSrc, PROCESS, products, rangeOf, slugOf, urlOf, ahOf, imgOf, anglesOf, vehiclesOf, layoutText, wa, SITE, VIDEOS, inRange, type Product } from '../../../data/site';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { range: rangeOf(p).slug, model: slugOf(p) }, props: { p } }));
@@ -18,6 +18,8 @@ const v = vehiclesOf(p);
 const isVehicle = r.slug === 'car' || r.slug === 'truck-tractor';
 const vpages = vehiclesFor(p.model);
 const angles = anglesOf(p);
+const inuse = r.inuse && INUSE[r.inuse] ? r.inuse : null;
+const PLANT = [11, 10].map((n) => PROCESS.find((x: any) => x.n === n)).filter((x: any) => x && x.img) as { n: number; t: string; img: string }[];
 const familyModel = (p.render || p.model).toUpperCase();
 const similar = inRange(r).filter((x) => x.model !== p.model).sort((a, b) => Math.abs(ahOf(a) - ah) - Math.abs(ahOf(b) - ah)).slice(0, 4);
 const waText = `Hi Kaycee, please share the price and details of the Kaycee ${p.model} battery.`;
@@ -43,7 +45,7 @@ const ld = {
       <ol class="crumbs" style="color:var(--muted)"><li><a href="/" style="color:var(--muted)">Home</a></li><li><a href="/batteries/" style="color:var(--muted)">Batteries</a></li><li><a href={`/batteries/${r.slug}/`} style="color:var(--muted)">{r.name}</a></li><li aria-current="page">{p.model}</li></ol>
       <div class="pp">
         <div class="gal" data-gal>
-          <div class="main"><img src={imgOf(p, 1)} alt={`Kaycee ${p.model} battery`} width="1000" height="750" fetchpriority="high" data-main /></div>
+          <div class="main" data-turn={angles.length > 1 ? "" : undefined}>{angles.length > 1 && <span class="turn-hint" aria-hidden="true"><span>Drag to turn</span> · <b data-turn-n>1</b> / {angles.length}</span>}<img src={imgOf(p, 1)} alt={`Kaycee ${p.model} battery`} width="1000" height="750" fetchpriority="high" data-main style="view-transition-name:pimg" draggable="false" /></div>
           <div class="thumbs">
             {angles.map((a, i) => <button type="button" aria-label={`View ${a}`} aria-current={i === 0 ? 'true' : 'false'} data-src={imgOf(p, a)}><img src={imgOf(p, a, true)} alt="" width="480" height="360" loading="lazy" /></button>)}
           </div>
@@ -61,12 +63,24 @@ const ld = {
               : p.capacity_ah_c5 ? <div><b>{p.capacity_ah_c5} Ah</b><span>at 5-hour rate</span></div>
               : <div><b>{p.length_mm}</b><span>length, mm</span></div>}
           </div>
-          <div class="buy">
-            <a class="btn btn-wa wide" href={wa(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" />Get price on WhatsApp</a>
-            <a class="btn btn-y" href="/find-a-dealer/"><Icon name="shop" />Find a dealer</a>
+          {isVehicle && v.length > 0 && (
+            <div class="fitchk" data-fit={JSON.stringify(v)} data-model={p.model}>
+              <label for="fit-in"><b>Does it fit my vehicle?</b></label>
+              <div class="fit-in"><Icon name="search" /><input id="fit-in" type="text" autocomplete="off" placeholder="Type your vehicle, e.g. Swift" list="fit-list" /></div>
+              <datalist id="fit-list">{v.map((x) => <option value={x} />)}</datalist>
+              <p class="fit-out" aria-live="polite" data-fit-out></p>
+              <div class="fit-chips">{v.slice(0, 5).map((x) => <button type="button" data-fit-pick={x}>{x}</button>)}{v.length > 5 && <a href="#specs" data-tab-go="t2">+{v.length - 5} more</a>}</div>
+            </div>
+          )}
+          <div class="buy2">
+            <a class="btn btn-wa" href={wa(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" />Get price on WhatsApp</a>
             <a class="btn btn-line" href={SITE.tollFreeHref}><Icon name="phone" />Call free</a>
-            <button type="button" class="btn btn-line" data-cmp-btn={p.model} aria-pressed="false"><Icon name="compare" /><span data-t>Add to compare</span></button>
-            <button type="button" class="btn btn-line enqb" data-enq={p.model} aria-pressed="false"><Icon name="plus" /><span data-t>Add to list</span></button>
+          </div>
+          <div class="buy-links">
+            <button type="button" class="bl" data-cmp-btn={p.model} aria-pressed="false"><Icon name="compare" /><span data-t>Add to compare</span></button>
+            <button type="button" class="bl enqb" data-enq={p.model} aria-pressed="false"><Icon name="plus" /><span data-t>Add to list</span></button>
+            <a class="bl" href={`/docs/spec/kaycee-${slugOf(p)}-spec-sheet.pdf`} download><Icon name="download" />Spec sheet (PDF)</a>
+            <a class="bl" href="/find-a-dealer/"><Icon name="shop" />Find a dealer</a>
           </div>
           {r.slug === 'inverter' && (
             <div class="note-box" style="margin-top:14px">
@@ -74,12 +88,20 @@ const ld = {
               <a href="/backup-calculator/">Work it out for your home</a>. Estimate only; real backup depends on the inverter, battery age and charge.
             </div>
           )}
-          <p class="jumps"><a href="#specs" data-tab-go="t1">Full specifications</a>{isVehicle && <a href="#specs" data-tab-go="t2">Vehicles it fits ({v.length})</a>}<a href="#specs" data-tab-go="t3">Warranty</a></p>
-          <p class="dlrow"><a class="link" href={`/docs/spec/kaycee-${slugOf(p)}-spec-sheet.pdf`} download><Icon name="download" />Spec sheet (PDF)</a><a class="link" href="/docs/kaycee-catalogue.pdf" download><Icon name="download" />Catalogue (PDF)</a></p>
+          <p class="jumps"><a href="#specs" data-tab-go="t1">Full specifications</a>{isVehicle && <a href="#specs" data-tab-go="t2">Vehicles it fits ({v.length})</a>}<a href="#specs" data-tab-go="t3">Warranty</a><a href="/docs/kaycee-catalogue.pdf" download>Catalogue (PDF)</a></p>
         </div>
       </div>
     </div>
   </section>
+
+  {(inuse || PLANT.length > 0) && (
+    <section class="pstrip-sec">
+      <div class="wrap pstrip">
+        {inuse && <figure class="ps-big"><img src={inuseSrc(inuse, 1200)} srcset={inuseSet(inuse)} sizes="(max-width: 860px) 92vw, 640px" alt={INUSE[inuse].alt} width="1200" height="800" loading="lazy" style={`object-position:50% ${INUSE[inuse].py}%`} /><figcaption><small>In use</small>{r.name}</figcaption></figure>}
+        {PLANT.map((x) => <a class="ps-sm" href="/about/manufacturing/"><img src={x.img} alt={x.t} width="900" height="675" loading="lazy" /><span><small>Step {String(x.n).padStart(2, '0')}</small>{x.t}</span></a>)}
+      </div>
+    </section>
+  )}
 
   <section class="section tight white" id="specs">
     <div class="wrap">
@@ -173,6 +195,37 @@ const ld = {
     if (main) main.src = b.dataset.src!;
     g.querySelectorAll('.thumbs button').forEach((x) => x.setAttribute('aria-current', String(x === b)));
   }));
+  // drag (or swipe) across the picture to turn the battery through its real angles
+  const turn = g?.querySelector<HTMLElement>('[data-turn]');
+  const tb = [...(g?.querySelectorAll<HTMLButtonElement>('.thumbs button') ?? [])];
+  if (turn && main && tb.length > 1) {
+    tb.forEach((b) => { const i = new Image(); i.src = b.dataset.src!; });
+    const n = turn.querySelector('[data-turn-n]');
+    let x0 = 0; let at = 0; let down = false;
+    const cur = () => Math.max(0, tb.findIndex((b) => b.getAttribute('aria-current') === 'true'));
+    const go = (i: number) => { i = (i + tb.length) % tb.length; main.src = tb[i].dataset.src!; tb.forEach((b, k) => b.setAttribute('aria-current', String(k === i))); if (n) n.textContent = String(i + 1); };
+    tb.forEach((b, i) => b.addEventListener('click', () => { if (n) n.textContent = String(i + 1); }));
+    turn.addEventListener('pointerdown', (e) => { down = true; x0 = e.clientX; at = cur(); turn.setPointerCapture(e.pointerId); turn.classList.add('grab'); });
+    turn.addEventListener('pointermove', (e) => { if (!down) return; const step = Math.round((x0 - e.clientX) / Math.max(60, turn.clientWidth / (tb.length * 1.5))); go(at + step); });
+    const up = () => { down = false; turn.classList.remove('grab'); };
+    turn.addEventListener('pointerup', up); turn.addEventListener('pointercancel', up);
+  }
+  // "Does it fit my vehicle?": checks the catalogue fitment list printed on this page
+  const fit = document.querySelector<HTMLElement>('[data-fit]');
+  if (fit) {
+    const list: string[] = JSON.parse(fit.dataset.fit!); const model = fit.dataset.model!;
+    const inp = fit.querySelector('input')!; const out = fit.querySelector<HTMLElement>('[data-fit-out]')!;
+    const norm = (t: string) => t.toLowerCase().replace(/\((p|d)\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const check = () => {
+      const q = norm(inp.value); out.className = 'fit-out'; out.textContent = '';
+      if (q.length < 2) return;
+      const hits = list.filter((x) => norm(x).includes(q) || q.includes(norm(x)));
+      if (hits.length) { out.classList.add('yes'); out.textContent = `Yes, the catalogue lists the ${model} for: ${hits.slice(0, 3).join(', ')}`; }
+      else { out.classList.add('no'); out.textContent = 'Not in the catalogue list for this model. Ask us on WhatsApp or try the Battery Finder.'; }
+    };
+    inp.addEventListener('input', check);
+    fit.querySelectorAll<HTMLButtonElement>('[data-fit-pick]').forEach((b) => b.addEventListener('click', () => { inp.value = b.dataset.fitPick!; check(); }));
+  }
   const tl = document.querySelector<HTMLElement>('[data-tabs]');
   const tabs = [...(tl?.querySelectorAll<HTMLButtonElement>('[role=tab]') ?? [])];
   const show = (id: string, focus = false) => tabs.forEach((t) => {

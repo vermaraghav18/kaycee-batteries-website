@@ -9,7 +9,7 @@ import { products, rangeOf, ahOf, urlOf, imgOf, layoutText, wa, RANGES } from '.
 const idx = products.map((p) => ({ m: p.model, r: rangeOf(p).name, k: rangeOf(p).slug, l: p.length_mm, w: p.width_mm, h: p.height_mm, lay: layoutText(p.layout), a: ahOf(p), v: p.voltage, u: urlOf(p), i: imgOf(p, 1, true) }));
 ---
 <Base title="Match My Old Battery: Find the Same Size Kaycee Battery" description="Type the size code on your old battery (like 80D26L, DIN65 or N150) or its length, width and height, and see the Kaycee battery of the same size." waText="Hi Kaycee, which battery matches my old one? I am sending a photo of its label.">
-  <PageHero title="Match my old battery" lead="Type the size code printed on your old battery, or measure it. We'll show the Kaycee battery of the same size." crumbs={[['Match my old battery']]} eyebrow="Help me choose">
+  <PageHero light title="Match my old battery" lead="Type the size code printed on your old battery, or measure it. We'll show the Kaycee battery of the same size." crumbs={[['Match my old battery']]} eyebrow="Help me choose">
     <ToolTabs on="match" />
   </PageHero>
   <section class="section tight">

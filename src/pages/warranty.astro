@@ -8,7 +8,7 @@ const models = products.map((p) => p.model);
 const withW = products.filter((p) => p.warranty_months).sort((a, b) => (b.warranty_months ?? 0) - (a.warranty_months ?? 0) || ahOf(b) - ahOf(a));
 ---
 <Base title="Warranty Registration & Claims" description="Register your Kaycee battery or raise a warranty claim online. Upload your bill and our customer care team will contact you." waText="Hi Kaycee, I have a warranty question.">
-  <PageHero title="Warranty registration and claims" lead="Register a new battery or tell us about a problem. Keep your bill: we need it for every claim." crumbs={[['Warranty']]} eyebrow="After-sales support" />
+  <PageHero light title="Warranty registration and claims" lead="Register a new battery or tell us about a problem. Keep your bill: we need it for every claim." crumbs={[['Warranty']]} eyebrow="After-sales support" />
   <section class="section">
     <div class="wrap split" style="align-items:start">
       <div class="formcard">

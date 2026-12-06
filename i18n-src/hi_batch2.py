@@ -92,3 +92,17 @@ PH = {'e.g. 80D26L, DIN65, N150': 'जैसे 80D26L, DIN65, N150', 'e.g. 258'
 S.update({'Warranty printed on the battery label': 'बैटरी लेबल पर छपी वारंटी', 'months*': 'महीने*', '*Conditions apply.': '*शर्तें लागू।'})
 P += [[r'^Car · (\d+)Ah$', 'कार · {1}Ah'], [r'^Tractor · (\d+)Ah$', 'ट्रैक्टर · {1}Ah'], [r'^Inverter · (\d+)Ah$', 'इन्वर्टर · {1}Ah']]
 S.update({'Tubular inverter battery': 'ट्यूबलर इन्वर्टर बैटरी'})
+# 06-12 studio hero (home)
+S.update({'Jalandhar': 'जालंधर', 'Find my battery': 'मेरी बैटरी खोजें', 'Talk on WhatsApp': 'WhatsApp पर बात करें'})
+P += [[r'^Since (\d{4})$', '{1} से'], [r'^(\d+) mo\* warranty$', '{1} महीने वारंटी*']]
+# 06-12 product page: drag to turn, fit check, photo strip
+S.update({'Drag to turn': 'घुमाने के लिए खींचें', 'Does it fit my vehicle?': 'क्या यह मेरी गाड़ी में लगेगी?', 'In use': 'इस्तेमाल में',
+          'Not in the catalogue list for this model. Ask us on WhatsApp or try the Battery Finder.': 'इस मॉडल की कैटलॉग सूची में नहीं है। WhatsApp पर पूछें या बैटरी फ़ाइंडर आज़माएँ।'})
+P += [[r'^Step (\d+)$', 'चरण {1}'], [r'^STEP (\d+)$', 'चरण {1}'], [r'^\+(\d+) more$', '+{1} और'],
+      [r'^Yes, the catalogue lists the (\S+) for: (.+)$', 'हाँ, कैटलॉग में {1} इनके लिए दी गई है: {2}']]
+PH.update({'Type your vehicle, e.g. Swift': 'अपनी गाड़ी लिखें, जैसे Swift'})
+# 06-12 plant strip
+S.update({'See how every battery is tested': 'देखिए हर बैटरी की जाँच कैसे होती है', 'Inside the plant': 'प्लांट के अंदर'})
+# 06-12 home trust strip
+S.update({'Supplier to': 'सप्लायर', 'Defence, Railways and State Transport': 'रक्षा, रेलवे और स्टेट ट्रांसपोर्ट के'})
+S.update({'Our plant': 'हमारा प्लांट'})

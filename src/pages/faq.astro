@@ -9,7 +9,7 @@ const strip = (h: string) => h.replace(/<[^>]+>/g, '');
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ALL.flatMap((c) => c.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } }))) };
 ---
 <Base title="Battery FAQs: Kaycee Batteries" description="Answers to common questions about Kaycee batteries: where to buy, prices, warranty, inverter backup, water topping and recycling." jsonld={[ld]}>
-  <PageHero title="Frequently asked questions" lead={FAQ.intro} crumbs={[['FAQs']]} eyebrow="Help" />
+  <PageHero light title="Frequently asked questions" lead={FAQ.intro} crumbs={[['FAQs']]} eyebrow="Help" />
   <section class="section tight">
     <div class="wrap" style="max-width:860px">
       <div class="toc">{ALL.map((c, i) => <><a class="chip" style="text-decoration:none" href={`#c${i}`} data-bi>{c.cat}</a>{c.catHi && <template data-hi>{c.catHi}</template>}</>)}</div>

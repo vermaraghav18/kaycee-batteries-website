@@ -1,0 +1,68 @@
+---
+// 06-12: the 12 real plant steps (content/company.json) as one pinned, sideways-scrolling strip on desktop;
+// phones swipe it natively. Steps without a plant photo get a number card, never a made-up picture.
+import Icon from './Icon.astro';
+import { PROCESS, SITE } from '../data/site';
+interface Props { title?: string; lead?: string; more?: boolean; eyebrow?: string; }
+const { title = 'Made in our own plant.', lead, more = true, eyebrow = '12 steps, all in-house' } = Astro.props;
+const steps = PROCESS as { n: number; t: string; d: string; img: string }[];
+---
+<section class="hpin" data-hpin>
+  <div class="hp-stick">
+    <div class="wrap hp-head">
+      <div>
+        <div class="eyebrow">{eyebrow}</div>
+        <h2>{title}</h2>
+        {lead && <p class="hp-lead">{lead}</p>}
+      </div>
+      <div class="hp-side">
+        <div class="hp-stats"><div><b>{SITE.monthly}</b><span>batteries made every month</span></div><div><b>{SITE.since}</b><span>making batteries since</span></div></div>
+        <div class="hp-prog" aria-hidden="true"><span><b data-hp-n>01</b> / {String(steps.length).padStart(2, '0')}</span><i><u data-hp-bar></u></i></div>
+      </div>
+    </div>
+    <div class="hp-view">
+      <ol class="hp-track" data-hp-track>
+        {steps.map((s) => (
+          <li class={`hp-card${s.img ? '' : ' noimg'}`}>
+            {s.img ? <img src={s.img} alt={s.t} width="900" height="675" loading="lazy" /> : <span class="hp-big" aria-hidden="true">{String(s.n).padStart(2, '0')}</span>}
+            <div class="hp-tx"><small>Step {String(s.n).padStart(2, '0')}</small><h3>{s.t}</h3><p>{s.d}</p></div>
+          </li>
+        ))}
+        {more && <li class="hp-card hp-end"><a href="/about/manufacturing/"><small>Our plant</small><h3>See how every battery is tested</h3><span class="hp-go">Inside the plant <Icon name="arrow" /></span></a></li>}
+      </ol>
+    </div>
+  </div>
+</section>
+<script>
+  // Desktop: the section is pinned while vertical scroll moves the strip sideways. Phones: plain swipe.
+  document.querySelectorAll<HTMLElement>('[data-hpin]').forEach((sec) => {
+    const track = sec.querySelector<HTMLElement>('[data-hp-track]')!;
+    const n = sec.querySelector('[data-hp-n]'); const bar = sec.querySelector<HTMLElement>('[data-hp-bar]');
+    const cards = [...track.children] as HTMLElement[];
+    const wide = matchMedia('(min-width: 900px)'); const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let dist = 0;
+    const size = () => {
+      const on = wide.matches && !still.matches;
+      sec.classList.toggle('pinned', on);
+      if (!on) { sec.style.height = ''; track.style.transform = ''; return; }
+      const v = track.parentElement!; const cs = getComputedStyle(v);
+      dist = Math.max(0, track.scrollWidth - (v.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
+      sec.style.height = `${Math.round(dist / 1.5) + innerHeight}px`;
+      move();
+    };
+    const setN = (k: number) => { const i = Math.min(cards.length - 1, Math.max(0, k)); const s = Math.min(12, i + 1); if (n) n.textContent = String(s).padStart(2, '0'); };
+    const move = () => {
+      if (!sec.classList.contains('pinned')) return;
+      const r = sec.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+      if (bar) bar.style.transform = `scaleX(${p})`;
+      setN(Math.round(p * (cards.length - 1)));
+    };
+    // phones: the counter follows the swipe
+    track.parentElement!.addEventListener('scroll', () => { const v = track.parentElement!; const p = v.scrollLeft / Math.max(1, v.scrollWidth - v.clientWidth); if (bar) bar.style.transform = `scaleX(${p})`; setN(Math.round(p * (cards.length - 1))); }, { passive: true });
+    addEventListener('scroll', move, { passive: true });
+    addEventListener('resize', size);
+    addEventListener('load', size);
+    size();
+  });
+</script>

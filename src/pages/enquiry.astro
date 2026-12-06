@@ -7,7 +7,7 @@ import { RANGES, inRange, ahOf, imgOf, urlOf, SITE } from '../data/site';
 const idx = Object.fromEntries(RANGES.flatMap((r) => inRange(r).map((p) => [p.model, { ah: ahOf(p), r: r.name }])));
 ---
 <Base title="Bulk Enquiry List: Get a Quote for Many Batteries" description="Dealers, shops, institutions and fleets: pick the Kaycee batteries and quantities you need and send the whole list to Kaycee in one WhatsApp message.">
-  <PageHero title="Bulk enquiry list" lead="For dealers, shops, institutions and fleets. Set how many of each battery you need, then send the whole list to Kaycee in one WhatsApp message." crumbs={[['Bulk enquiry']]} eyebrow="Get a quote" />
+  <PageHero light title="Bulk enquiry list" lead="For dealers, shops, institutions and fleets. Set how many of each battery you need, then send the whole list to Kaycee in one WhatsApp message." crumbs={[['Bulk enquiry']]} eyebrow="Get a quote" />
   <section class="section tight">
     <div class="wrap enqgrid">
       <div class="enqcat">

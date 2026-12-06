@@ -72,6 +72,7 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
 <html lang="en-IN">
 <head>
   <meta charset="utf-8" />
+  <script is:inline>document.documentElement.classList.add("js")</script>
   <script is:inline>try{if(localStorage.getItem('kc-admin')){var l=document.createElement('link');l.rel='stylesheet';l.href='/admin/editor.css';document.head.appendChild(l);addEventListener('DOMContentLoaded',function(){var s=document.createElement('script');s.type='module';s.src='/admin/editor.js';document.body.appendChild(s)})}}catch(e){}</script>
   <script is:inline>try{var P=location.pathname,H=P.indexOf('/hi/')===0;if(!H&&localStorage.getItem('kc-lang')==='hi'&&!localStorage.getItem('kc-admin')&&!/^\/(admin|print)\//.test(P)&&/\/$/.test(P)&&!document.querySelector('meta[name=kc-404]')){location.replace('/hi'+P+location.search+location.hash)}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -196,6 +197,30 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
       else if (l === 'en' && document.documentElement.lang === 'hi') location.reload();
     }));
 
+    // 06-12 motion: smooth wheel scrolling on desktop mice/trackpads only (phones keep native scroll); off for reduced motion and the editor
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(() => { try { return localStorage.getItem('kc-admin'); } catch (e) { return null; } })()) {
+      import('lenis').then(({ default: Lenis }) => {
+        const lenis = new Lenis({ lerp: 0.11, anchors: { offset: -80 }, allowNestedScroll: true, prevent: (n: HTMLElement) => !!n.closest?.('.drawer, dialog, [data-lenis-prevent]') });
+        const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+        (window as any).kcLenis = lenis;
+      }).catch(() => {});
+    }
+    // card -> product page: the battery picture carries over (cross-document view transition, Chrome/Edge/Safari 18.2+)
+    let lastCard: HTMLImageElement | null = null;
+    document.addEventListener('click', (e) => { const a = (e.target as Element).closest?.('.pcard a'); lastCard = a ? a.closest('.pcard')!.querySelector('.pic img') : null; }, true);
+    addEventListener('pageswap', (e: any) => { if (e.viewTransition && lastCard) lastCard.style.viewTransitionName = 'pimg'; });
+
+    // 06-12 shimmer: picture boxes shimmer until their image has loaded (a broken or slow image never stays hidden: 6 s cap)
+    document.querySelectorAll<HTMLElement>('.pcard .pic, .cat .ar, .gal .thumbs button, .hp-card, .pstrip figure, .pstrip a').forEach((box) => {
+      const img = box.querySelector<HTMLImageElement>(':scope > img'); if (!img) return;
+      const done = () => box.classList.add('ok');
+      if ((img.complete && img.naturalWidth) || box.getBoundingClientRect().top < innerHeight) return; // on screen at load: paint at once (keeps LCP fast)
+      box.classList.add('shim'); img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
+      if (img.loading !== 'lazy') setTimeout(done, 6000);
+      else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(done, 6000); } }).observe(box);
+    });
+
     // v2 scroll reveal: below-the-fold blocks fade up once as they come into view (skipped for reduced motion)
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const SEL = 'main .section .head, main .cats > *, main .hscroll > *, main .grid > *, main .promo > *, main .factory, main .process, main .logos, main .yt > *, main .duo > *, main .band .wrap > *, main .formcard, main .ptabs, main .tabpane.on';
@@ -207,7 +232,7 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
         e.classList.add('rv'); io.observe(e);
       });
       // v2 count-up on the stats strip (years are left alone)
-      const nums = [...document.querySelectorAll<HTMLElement>('.stats .num, .fstats b')].filter((n) => { const t = n.firstChild?.textContent?.trim() ?? ''; return /^[\d,]+\+?$/.test(t) && !/^(19|20)\d\d$/.test(t); });
+      const nums = [...document.querySelectorAll<HTMLElement>('.stats .num, .fstats b, .sh-meta .num')].filter((n) => { const t = n.firstChild?.textContent?.trim() ?? ''; return /^[\d,]+\+?$/.test(t) && !/^(19|20)\d\d$/.test(t); });
       const cio = new IntersectionObserver((es) => es.forEach((en) => {
         if (!en.isIntersecting) return;
         cio.unobserve(en.target);

@@ -28,6 +28,8 @@ const keepSpace = (v, t) => (v.match(/^\s*/)[0]) + t + (v.match(/\s*$/)[0]);
 const skipped = (el) => { for (let p = el; p; p = p.parentElement) { if (SKIP_TAGS.has(p.tagName)) return true; if (p.hasAttribute && (p.hasAttribute('data-lang') || p.hasAttribute('data-noi18n') || p.hasAttribute('data-bi'))) return true; } return false; };
 
 function translateBody(document, tr, left) {
+  // linkedom splits text at entities ("Car &amp; SUV" -> 3 nodes); join them so whole phrases match the word list
+  document.body.normalize();
   // long blocks (FAQ answers, guides): swap in the full Hindi version that ships right after them
   for (const el of document.querySelectorAll('[data-bi]')) {
     const t = el.nextElementSibling;
