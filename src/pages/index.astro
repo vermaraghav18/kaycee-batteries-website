@@ -22,7 +22,7 @@ const HERO = ['truck-tractor', 'car', 'inverter', 'e-rickshaw', 'golf-cart'].map
 const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-tractor', 'tata-ace', 'mahindra-scorpio'].map((x) => VEHICLES.find((v) => v.slug === x)!).filter(Boolean);
 ---
 <Base
-  title="Kaycee Batteries | Car, Tractor, Inverter & E-Rickshaw Batteries, Jalandhar"
+  title="Kaycee Batteries, Jalandhar | Car, Tractor, Inverter, E-Rickshaw"
   description={`Kaycee batteries for cars, trucks, tractors, inverters, e-rickshaws and golf carts. Made in our own ISO 9001 & ISO 14001 certified plant in Jalandhar since ${SITE.since}.`}
 >
   <section class="shero" data-shero>
@@ -65,7 +65,7 @@ const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-trac
     <div class="wrap tr-in">
       <p class="tr-l"><b>Supplier to</b><span>Defence, Railways and State Transport</span></p>
       <div class="tr-mq"><div class="tr-row">
-        {[0, 1].map((k) => <ul aria-hidden={k ? 'true' : undefined}>{CLIENTS.map((c) => <li><img src={c.img} alt={k ? '' : c.n} width="120" height="120" loading="lazy" /><span>{c.n}</span></li>)}</ul>)}
+        {[0, 1].map((k) => <ul aria-hidden={k ? 'true' : undefined}>{CLIENTS.map((c) => <li><img src={c.img} alt="" width="120" height="120" loading="lazy" /><span>{c.n}</span></li>)}</ul>)}
       </div></div>
     </div>
   </section>
@@ -94,7 +94,7 @@ const POP = ['maruti-swift', 'mahindra-bolero', 'swaraj-tractor', 'sonalika-trac
         <h3>Not sure which battery? Answer 2 quick questions.</h3>
         <p>Pick your vehicle or inverter and see the Kaycee models that fit, from the catalogue fitment lists.</p>
         <span class="go">Start now →</span>
-        <img class="deco" src="/img/cut/38b20-2-sm.webp" alt="" width="480" height="500" loading="lazy" />
+        <img class="deco" src="/img/cut/38b20-2-sm.webp" alt="" width="480" height="564" loading="lazy" />
       </a>
       <a class="p2" href="/backup-calculator/">
         <span class="eyebrow">Backup Calculator</span>

@@ -6,7 +6,7 @@ import Video from '../../components/Video.astro';
 import DealerBand from '../../components/DealerBand.astro';
 import { SITE, TEAM, CLIENTS, VIDEOS, mapsLink } from '../../data/site';
 ---
-<Base title="About Us: Action Batteries Pvt. Ltd., Jalandhar" description={`Kaycee is made by Action Batteries Pvt. Ltd., a Jalandhar battery manufacturer since ${SITE.since}. ${SITE.monthly} batteries a month, ${SITE.retailers} retailers, supplier to Defence and Railways.`}>
+<Base title="About Action Batteries Pvt. Ltd., Jalandhar" description={`Kaycee is made by Action Batteries Pvt. Ltd., a Jalandhar battery manufacturer since ${SITE.since}. ${SITE.monthly} batteries a month, ${SITE.retailers} retailers, supplier to Defence and Railways.`}>
   <PageHero bg="/img/plant/10-fully-auto-assembly.webp" bgAlt="Fully automatic assembly line in the Kaycee plant" title="The company behind Kaycee" lead={`Kaycee batteries are made by ${SITE.company} in Jalandhar, Punjab. We have been manufacturing batteries since ${SITE.since}.`} crumbs={[['About us']]} eyebrow="About us" />
 
   <section class="section">
@@ -76,7 +76,7 @@ import { SITE, TEAM, CLIENTS, VIDEOS, mapsLink } from '../../data/site';
       <div class="eyebrow">Our clients</div>
       <h2>Supplying those who can't afford a failure</h2>
       <div class="logos" style="margin-top:24px">
-        {CLIENTS.map((c) => <div class="it"><figure><img src={c.img} alt={c.n} loading="lazy" /></figure><figcaption>{c.n}</figcaption></div>)}
+        {CLIENTS.map((c) => <div class="it"><figure><img src={c.img} alt="" loading="lazy" /></figure><figcaption>{c.n}</figcaption></div>)}
       </div>
     </div>
   </section>

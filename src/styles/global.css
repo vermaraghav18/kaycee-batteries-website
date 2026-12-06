@@ -105,7 +105,7 @@ p { margin: 0 0 1em; }
 .drawer .panel { position: absolute; right: 0; top: 0; bottom: 0; width: min(360px, 88vw); background: var(--teal-dd); color: var(--on-dark); padding: 16px 20px 32px; overflow: auto; }
 .drawer .close { float: right; background: none; border: 0; color: var(--on-dark); width: 44px; height: 44px; cursor: pointer; }
 .drawer .close svg { width: 24px; height: 24px; }
-.drawer h4 { font: 700 12px var(--font-b); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 28px 0 8px; clear: both; }
+.drawer .panel h2 { font: 700 12px var(--font-b); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 28px 0 8px; clear: both; }
 .drawer a { display: block; padding: 11px 0; color: var(--on-dark); text-decoration: none; font: 500 16px var(--font-b); border-bottom: 1px solid var(--line-d); }
 
 /* phone bottom bar */
@@ -374,7 +374,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--t
 /* footer */
 .ftr { background: #0E191B; color: var(--on-dark-2); padding: 56px 0 28px; font-size: 15px; }
 .ftr .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1.1fr; gap: 28px; }
-.ftr h4 { font: 700 12px var(--font-b); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 12px; }
+.ftr h2 { font: 700 12px var(--font-b); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 12px; }
 .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .ftr a { color: var(--on-dark); text-decoration: none; }
 .ftr a:hover { color: var(--yellow); }
@@ -631,7 +631,7 @@ h2 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; letter-spacing: -.015
 .burger svg { width: 20px; height: 20px; }
 @media (max-width: 899px) { .hdr .sbtn { margin-left: auto; } .burger { display: inline-grid; } }
 .drawer .panel { background: var(--ink); }
-.drawer h4 { color: var(--muted-d, #A3A8B2); font: 600 11px var(--font-b); letter-spacing: .16em; }
+.drawer .panel h2 { color: var(--muted-d, #A3A8B2); font: 600 11px var(--font-b); letter-spacing: .16em; }
 .drawer a { font: 600 16px var(--font-h); border-bottom-color: #2A2E36; }
 
 /* site search (v2 search overlay) */
@@ -901,7 +901,7 @@ input, select, textarea { border-width: 1px; border-radius: 12px; }
 
 /* footer = v2 */
 .ftr { background: var(--ink); color: #c4c8cf; padding: 50px 0 28px; margin-top: 50px; }
-.ftr h4 { font: 600 13px var(--font-h); color: #fff; letter-spacing: .06em; }
+.ftr h2 { font: 600 13px var(--font-h); color: #fff; letter-spacing: .06em; }
 .ftr a { color: #c4c8cf; }
 .ftr a:hover { color: #fff; }
 .ftr .base { border-top-color: #262a32; color: #7f848e; font-size: 12.5px; }
@@ -986,7 +986,7 @@ html[lang="hi"] { --font-b: 'Inter', 'Poppins', system-ui, sans-serif; }
 html[lang="hi"] body { line-height: 1.7; }
 html.hi-wait body { opacity: 0; }
 @media (min-width: 900px) { .hdr .lang { margin-left: 8px; } }
-html[lang="hi"] .eyebrow, html[lang="hi"] .stepno, html[lang="hi"] .drawer h4, html[lang="hi"] .ft h4, html[lang="hi"] .series { letter-spacing: 0; text-transform: none; }
+html[lang="hi"] .eyebrow, html[lang="hi"] .stepno, html[lang="hi"] .drawer .panel h2, html[lang="hi"] .ft h2, html[lang="hi"] .series { letter-spacing: 0; text-transform: none; }
 
 /* ===== 23-11 features: vehicle pages, enquiry list, downloads ===== */
 .enqb[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }

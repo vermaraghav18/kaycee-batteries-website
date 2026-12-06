@@ -28,7 +28,8 @@ interface Props {
   model?: string;
 }
 const { title, description, image = '/img/brand/robot-1200.webp', waText = 'Hi Kaycee, I have a question about your batteries.', dealerBar = false, jsonld = [], model } = Astro.props;
-const fullTitle = title.includes('Kaycee') ? title : `${title} | Kaycee Batteries`;
+// Google cuts titles at about 65 characters: use the short brand suffix when the full one would not fit
+const fullTitle = title.includes('Kaycee') ? title : `${title} | Kaycee${title.length + 19 <= 65 ? ' Batteries' : ''}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const is404 = /^\/404(\.html|\/)?$/.test(Astro.url.pathname); // the error page has no address of its own
 const noindex = import.meta.env.PUBLIC_NOINDEX !== 'false'; // preview builds stay out of Google until launch

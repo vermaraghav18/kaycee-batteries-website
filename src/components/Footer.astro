@@ -13,11 +13,11 @@ const year = new Date().getFullYear();
         <div class="social"><a href={SITE.youtube} target="_blank" rel="noopener" aria-label="Kaycee Batteries on YouTube"><Icon name="video" /></a><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a><a href={SITE.tollFreeHref} aria-label="Call toll-free"><Icon name="phone" /></a></div>
       </div>
       <div>
-        <h4>Batteries</h4>
+        <h2>Batteries</h2>
         <ul>{RANGES.map((r) => <li><a href={`/batteries/${r.slug}/`}>{r.name}</a></li>)}<li><a href="/batteries/">All batteries</a></li><li><a href="/vehicles/">Find by vehicle</a></li><li><a href="/enquiry/">Bulk enquiry list</a></li><li><a href="/downloads/">Spec sheets (PDF)</a></li><li><a href="/institutions/">Institutions & tenders</a></li></ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul>
           <li><a href="/about/">About us</a></li>
           <li><a href="/about/our-story/">Our story</a></li>
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div>
-        <h4>Help &amp; tools</h4>
+        <h2>Help &amp; tools</h2>
         <ul>
           <li><a href="/battery-finder/">Battery Finder</a></li>
           <li><a href="/compare/">Compare batteries</a></li>
@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div>
-        <h4>Talk to us</h4>
+        <h2>Talk to us</h2>
         <ul>
           <li>Toll-free <a href={SITE.tollFreeHref}>{SITE.tollFree}</a></li>
           <li>WhatsApp <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">{SITE.mobile}</a></li>

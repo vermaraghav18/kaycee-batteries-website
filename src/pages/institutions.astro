@@ -24,10 +24,10 @@ const facts: [string, string][] = [
 ];
 const waText = 'Hi Kaycee, I am buying batteries for an institution / tender. Please contact me. Details: ';
 ---
-<Base title="For Institutions & Tenders: Bulk Battery Supply" description={`Battery supply for institutions, fleets and tenders from ${SITE.company}, Jalandhar: ISO 9001, ISO 14001 and MSME ZED Silver certified, ${SITE.monthly} batteries a month. Download the tender pack.`} waText={waText}>
+<Base title="For Institutions & Tenders: Bulk Battery Supply" description={`Bulk batteries for institutions, fleets and tenders from ${SITE.company}, Jalandhar: ISO 9001, ISO 14001, MSME ZED Silver. Download the tender pack.`} waText={waText}>
   <PageHero bg="/img/plant/05-plate-pasting.webp" bgAlt="Plate pasting machines in the Kaycee plant" title="Batteries for institutions, fleets and tenders" lead="Action Batteries is a regular supplier to the Ministry of Defence, state roadways, railways, port trusts and many more government and private institutions. Everything your purchase file needs is on this page." crumbs={[['Institutions & tenders']]} eyebrow="Bulk & government buyers">
     <div class="btns" style="margin-top:22px">
-      <a class="btn btn-y" href={PACK} download><Icon name="download" />Download the tender pack <span style="opacity:.7;font-weight:500">ZIP · {size(PACK)}</span></a>
+      <a class="btn btn-y" href={PACK} download><Icon name="download" />Download the tender pack <span style="font-weight:500">ZIP · {size(PACK)}</span></a>
       <a class="btn btn-ghost" href="/enquiry/"><Icon name="list" />Send a bulk enquiry</a>
     </div>
   </PageHero>
@@ -37,7 +37,7 @@ const waText = 'Hi Kaycee, I am buying batteries for an institution / tender. Pl
       <div class="eyebrow">Who we supply</div>
       <h2>Trusted where a failure is not an option</h2>
       <div class="logos" style="margin-top:24px">
-        {CLIENTS.map((c) => <div class="it"><figure><img src={c.img} alt={c.n} loading="lazy" /></figure><figcaption>{c.n}</figcaption></div>)}
+        {CLIENTS.map((c) => <div class="it"><figure><img src={c.img} alt="" loading="lazy" /></figure><figcaption>{c.n}</figcaption></div>)}
       </div>
     </div>
   </section>

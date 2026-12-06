@@ -8,7 +8,7 @@ import { APPLIANCES, FACTOR } from '../lib/backup';
 const tubular = inRange(RANGES[2]).map((p) => ({ m: p.model, ah: ahOf(p), u: urlOf(p) })).sort((a, b) => a.ah - b.ah);
 ---
 <Base
-  title="Inverter Battery Backup Calculator: How Many Hours Will It Last?"
+  title="Inverter Battery Backup Calculator: How Many Hours?"
   description="Add the fans, lights and appliances you run in a power cut and see how many hours each Kaycee tubular inverter battery (150 to 250 Ah) can run them."
   image={inuseSrc('inverter', 1200)}
   waText="Hi Kaycee, I need help choosing an inverter battery."

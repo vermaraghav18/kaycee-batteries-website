@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { RANGES, ahRange, inRange, products, urlOf, ahOf, vehiclesOf, rangeOf, imgOf, RANGE_ICON } from '../data/site';
+import { VEHICLES, vUrl, typeOf, headline, productsFor } from '../data/vehicles';
 const path = Astro.url.pathname;
 const cur = (p: string) => (path.startsWith(p) ? 'page' : undefined);
 const links = [
@@ -25,6 +26,8 @@ const SIDX = {
   p: products.map((p) => ({ t: `Kaycee ${p.model}`, s: `${rangeOf(p).name} · ${ahOf(p)} Ah · ${p.voltage}`, u: urlOf(p), i: imgOf(p, 1, true), k: [p.model, rangeOf(p).name, p.series, `${ahOf(p)}ah`, ...vehiclesOf(p)].join(' ').toLowerCase() })),
   r: RANGES.map((r) => ({ t: `${r.name} batteries`, s: `${inRange(r).length} models · ${ahRange(r)}`, u: `/batteries/${r.slug}/`, c: RANGE_ICON[r.slug], k: `${r.name} ${r.short} ${r.vehicleWord}`.toLowerCase() })),
   g: HELP.map(([u, t, s, c]) => ({ t, s, u, c, k: `${t} ${s}`.toLowerCase() })),
+  // vehicle pages ("swift" -> Maruti Swift battery page); k = page name + the catalogue's own spellings
+  v: VEHICLES.map((v) => { const n = productsFor(v).length; return { t: headline(v), s: n === 1 ? '1 Kaycee battery fits' : `${n} Kaycee batteries fit`, u: vUrl(v), c: typeOf(v).icon, k: [...new Set([v.name, v.brand, typeOf(v).one, ...v.fits.map((f) => f.as)])].join(' ').toLowerCase() }; }),
 };
 ---
 <header class="hdr">
@@ -69,27 +72,27 @@ const SIDX = {
     <div class="sres" aria-live="polite"></div>
   </div>
   <script type="application/json" set:html={JSON.stringify(SIDX)} />
-  <template data-icons>{['car','tractor','home','erick','golf',...HELP.map((h) => h[3])].filter((v, i, a) => a.indexOf(v) === i).map((n) => <span data-ic={n}><Icon name={n} /></span>)}</template>
+  <template data-icons>{['car','tractor','home','erick','golf','truck','bus','bolt',...HELP.map((h) => h[3])].filter((v, i, a) => a.indexOf(v) === i).map((n) => <span data-ic={n}><Icon name={n} /></span>)}</template>
 </div>
 <div class="drawer" role="dialog" aria-label="Menu">
   <div class="bg" data-close></div>
   <div class="panel">
     <button class="close" type="button" aria-label="Close menu" data-close><Icon name="close" /></button>
-    <h4>Batteries</h4>
+    <h2>Batteries</h2>
     {RANGES.map((r) => <a href={`/batteries/${r.slug}/`}>{r.name}</a>)}
     <a href="/batteries/">All batteries</a>
     <a href="/vehicles/">Find by vehicle</a>
     <a href="/enquiry/">Bulk enquiry list</a>
     <a href="/downloads/">Spec sheets & downloads</a>
     <a href="/institutions/">Institutions & tenders</a>
-    <h4>Company</h4>
+    <h2>Company</h2>
     <a href="/about/">About us</a>
     <a href="/about/our-story/">Our story</a>
     <a href="/about/manufacturing/">Our plant & quality</a>
     <a href="/about/certifications/">Certificates & awards</a>
-    <h4>Help &amp; tools</h4>
+    <h2>Help &amp; tools</h2>
     {HELP.map(([href, t]) => <a href={href}>{t}</a>)}
-    <h4>Talk to us</h4>
+    <h2>Talk to us</h2>
     <a href="/find-a-dealer/">Find a dealer</a>
     <a href="/become-a-dealer/">Become a dealer or distributor</a>
     <a href="/contact/">Contact us</a>
@@ -114,8 +117,8 @@ const SIDX = {
         return;
       }
       const words = q.split(/\s+/); const m = (x: any) => words.every((w: string) => x.k.includes(w));
-      const p = D.p.filter(m), r = D.r.filter(m), g = D.g.filter(m);
-      out.innerHTML = (r.length ? `<h6>Ranges</h6>${r.map(row).join('')}` : '') + (p.length ? `<h6>Batteries (${p.length})</h6>${p.slice(0, 12).map(row).join('')}` : '') + (g.length ? `<h6>Help & tools</h6>${g.map(row).join('')}` : '')
+      const p = D.p.filter(m), r = D.r.filter(m), g = D.g.filter(m), v = D.v.filter(m);
+      out.innerHTML = (r.length ? `<h6>Ranges</h6>${r.map(row).join('')}` : '') + (v.length ? `<h6>Vehicles</h6>${v.slice(0, 6).map(row).join('')}` : '') + (p.length ? `<h6>Batteries (${p.length})</h6>${p.slice(0, 12).map(row).join('')}` : '') + (g.length ? `<h6>Help & tools</h6>${g.map(row).join('')}` : '')
         || `<h6>No match</h6><a href="https://wa.me/919779160647?text=${encodeURIComponent('Hi Kaycee, I am looking for a battery for: ' + input.value.trim())}" target="_blank" rel="noopener"><span class="th">${ic('help')}</span><span><b>Ask us on WhatsApp</b><span>We'll tell you which Kaycee battery fits</span></span></a>`;
     };
     let t: number;

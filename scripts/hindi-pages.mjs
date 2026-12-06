@@ -117,7 +117,13 @@ export function buildHindiPages(DIST, siteUrl) {
     let descHi = dsc ? tr(dsc.getAttribute('content')) : null;
     const keys = [...document.querySelectorAll('main .pinfo .keys > div')].map((k) => [...k.children].map((c) => c.textContent.trim()).join(' ').replace(/\s+/g, ' ')).filter(Boolean);
     if (dsc && !descHi && keys.length && h1t) descHi = clip(`${h1t}${sub ? ' – ' + sub.trim() : ''}: ${keys.join(' · ')}।`, 160);
-    if (dsc && !descHi && intro) descHi = clip(intro, 160);
+    if (dsc && !descHi && intro) {
+      // a one-line intro is too short for Google (~70+ characters wanted): add the next Hindi paragraphs, then clip at 160
+      let d = intro;
+      const more = [...heroPs, ...[...document.querySelectorAll('main p')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).filter((x) => DEV.test(x) && x.length > 40 && /[।.?!]$/.test(x))]; // whole sentences only, not card labels
+      for (const x of more) { if (d.length >= 90) break; if (!d.includes(x) && !x.includes(d)) d += (/[।.?!:]$/.test(d) ? ' ' : '। ') + x; }
+      descHi = clip(d, 160);
+    }
     if (dsc && descHi) dsc.setAttribute('content', descHi);
     if (title) document.querySelector('meta[property="og:title"]')?.setAttribute('content', title.textContent);
     if (descHi) document.querySelector('meta[property="og:description"]')?.setAttribute('content', descHi);

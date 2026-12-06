@@ -17,10 +17,14 @@ const rawOf = (p: Product) => [...new Set(v.fits.filter((f) => f.model === p.mod
 const photo = v.type === 'car' ? 'car' : v.type === 'tractor' ? 'tractor' : 'truck';
 const models = ps.map((p) => p.model);
 const waText = `Hi Kaycee, I need a battery for my ${v.name}. Please tell me the right model and price.`;
-const title = `${v.name} Battery: Kaycee ${models.join(' / ')}${multi ? '' : ` ${ahOf(ps[0])}Ah`}`;
-const desc = multi
-  ? `Batteries for the ${v.name} from the Kaycee catalogue: ${ps.map((p) => `${p.model} (${ahOf(p)} Ah)`).join(', ')}. Pick by fuel or match your old battery's size. Price on WhatsApp.`
-  : `The Kaycee ${ps[0].model} (${ahOf(ps[0])} Ah, ${ps[0].length_mm}×${ps[0].width_mm}×${ps[0].height_mm} mm) fits the ${v.name}, as listed in the Kaycee catalogue. Price on WhatsApp.`;
+// Google shows about 65 characters of a title and 160 of a description: long model lists end in "& N more"
+const listOf = (all: string[], n: number, sep: string) => all.slice(0, n).join(sep) + (all.length > n ? ` & ${all.length - n} more` : '');
+const titleOf = (n: number) => `${v.name} Battery: Kaycee ${listOf(models, n, ' / ')}${multi ? '' : ` ${ahOf(ps[0])}Ah`}`;
+let title = titleOf(models.length); for (let n = models.length - 1; title.length > 65 && n >= 1; n--) title = titleOf(n);
+const descOf = (n: number, tip: boolean) => multi
+  ? `Batteries for the ${v.name} from the Kaycee catalogue: ${listOf(ps.map((p) => `${p.model} (${ahOf(p)} Ah)`), n, ', ')}.${tip ? " Pick by fuel or match your old battery's size." : ''} Price on WhatsApp.`
+  : `The Kaycee ${ps[0].model} (${ahOf(ps[0])} Ah, ${ps[0].length_mm}×${ps[0].width_mm}×${ps[0].height_mm} mm) fits the ${v.name}${tip ? ', as listed in the Kaycee catalogue' : ''}. Price on WhatsApp.`;
+let desc = descOf(ps.length, true); if (desc.length > 160) desc = descOf(ps.length, false); for (let n = ps.length - 1; desc.length > 160 && n >= 1; n--) desc = descOf(n, false);
 const lead = multi
   ? `The Kaycee catalogue lists ${ps.length} batteries for the ${v.name}. Different engines and years take different sizes, so pick by fuel, or match the size printed on your old battery.`
   : `The Kaycee catalogue lists the Kaycee ${ps[0].model} (${ahOf(ps[0])} Ah) for the ${v.name}.`;

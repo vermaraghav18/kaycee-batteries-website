@@ -24,7 +24,7 @@ const ld = {
 ---
 <Base
   title={`${r.name} Batteries: ${list.length} Models, ${ahRange(r)}`}
-  description={`Kaycee ${r.name.toLowerCase()} batteries: ${list.length} models from ${ahRange(r)}, ${r.short.toLowerCase()}. Sizes, capacity and fitment for every model. Made in Jalandhar.`}
+  description={((d) => (d.length > 160 ? d.replace(' Made in Jalandhar.', '') : d))(`Kaycee ${r.name.toLowerCase()} batteries: ${list.length} models from ${ahRange(r)}, ${r.short.toLowerCase()}. Sizes, capacity and fitment for every model. Made in Jalandhar.`)}
   image={inuseSrc(r.inuse, 1200)}
   waText={`Hi Kaycee, I need help choosing a ${r.name} battery.`}
   jsonld={[ld]}

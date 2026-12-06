@@ -24,8 +24,14 @@ const familyModel = (p.render || p.model).toUpperCase();
 const similar = inRange(r).filter((x) => x.model !== p.model).sort((a, b) => Math.abs(ahOf(a) - ah) - Math.abs(ahOf(b) - ah)).slice(0, 4);
 const waText = `Hi Kaycee, please share the price and details of the Kaycee ${p.model} battery.`;
 const short = r.slug === 'golf-cart' ? `${p.voltage} deep-cycle golf cart battery` : r.slug === 'e-rickshaw' ? 'e-rickshaw tubular battery' : r.slug === 'inverter' ? (p.height_mm > p.width_mm * 1.5 ? 'tall tubular inverter battery' : 'tubular inverter battery') : r.slug === 'car' ? `${p.series} car battery` : 'truck, bus & tractor battery';
-const title = `Kaycee ${p.model} ${ah}Ah ${short.replace(/^\w/, (c) => c.toUpperCase())}${p.warranty_months ? ` | ${p.warranty_months} Months Warranty` : ''}`;
-const desc = `Kaycee ${p.model}: ${ah} Ah ${p.voltage} ${short}, ${p.length_mm}×${p.width_mm}×${p.height_mm} mm.${isVehicle ? ` Fits ${v.slice(0, 5).join(', ')} and more.` : ''} Made in Jalandhar by Action Batteries.`;
+// Google shows about 65 characters of a title and 160 of a description: drop the warranty from a long title (it moves
+// to the description) and list fewer vehicles in a long description
+const titleBase = `Kaycee ${p.model} ${ah}Ah ${short.replace(/^\w/, (c) => c.toUpperCase())}`;
+const titleW = p.warranty_months ? `${titleBase} | ${p.warranty_months} Months Warranty` : titleBase;
+const title = titleW.length <= 65 ? titleW : titleBase;
+const wNote = title !== titleW ? ` ${p.warranty_months} months warranty.` : '';
+const descOf = (n: number) => `Kaycee ${p.model}: ${ah} Ah ${p.voltage} ${short}, ${p.length_mm}×${p.width_mm}×${p.height_mm} mm.${wNote}${isVehicle && n ? ` Fits ${v.slice(0, n).join(', ')}${v.length > n ? ' and more' : ''}.` : ''} Made in Jalandhar by Action Batteries.`;
+let desc = descOf(5); for (let n = 4; desc.length > 160 && n >= 0; n--) desc = descOf(n);
 const ld = {
   '@context': 'https://schema.org', '@type': 'Product',
   name: `Kaycee ${p.model}`, brand: { '@type': 'Brand', name: 'Kaycee' }, sku: p.model,
