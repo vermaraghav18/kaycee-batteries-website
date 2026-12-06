@@ -1660,3 +1660,23 @@ html.js .shim:not(.ok) > img { opacity: 0; }
   html.nlb .fabd { bottom: 82px; }
   html.nlb .tray { bottom: 82px; }
 }
+
+/* 06-12 contrast fixes: small text must reach 4.5:1 (WCAG AA). Measured on 16 pages before the change. */
+:root { --wa: #15803D; --wa-d: #116B33; --red-t: #CC1E27; --red-on-dark: #F0474E; }
+.eyebrow, .stepno, .phero.light .eyebrow { color: var(--red-t); }
+.phero.light .eyebrow::before { background: var(--red-t); }
+.hpin .eyebrow, .shero .eyebrow, .dark .eyebrow { color: var(--red-on-dark); }
+.promo .p2 .eyebrow { color: #5C3800; }
+.phero.light .crumbs, .phero.light .crumbs a { color: var(--muted); }
+/* tap targets: small text links get at least 24 px of height to tap */
+.jumps { gap: 2px 16px; }
+.jumps a, .buy-links a, .buy-links button { display: inline-flex; align-items: center; min-height: 32px; }
+.ftr .base a { display: inline-block; padding: 6px 0; }
+/* visitor-counting notice (only when Google Analytics is switched on) */
+.ccn { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 560px; margin: 0 auto; background: #14161A; color: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 40px rgba(0,0,0,.35); display: grid; gap: 12px; font-size: 14px; line-height: 1.45; }
+.ccn[hidden] { display: none; }
+.ccn p { margin: 0; } .ccn a { color: #fff; text-decoration: underline; }
+.ccn-b { display: flex; gap: 10px; } .ccn-b .btn-line, .ccn-b .btn-line:hover { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+@media (max-width: 899px) { .ccn { bottom: calc(86px + env(safe-area-inset-bottom)); } html.nlb .ccn { bottom: 152px; } }
+
+.form-off { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #FDECEC; color: #8A1116; font-weight: 600; }

@@ -19,7 +19,7 @@ import { SITE, wa, mapsLink } from '../data/site';
       <div class="formcard">
         <h2 style="font-size:1.5rem">Send us a message</h2>
         <form class="form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_site">
-          <input type="hidden" name="form-name" value="contact" />
+          <input type="hidden" name="form-name" value="contact" /><input type="hidden" name="lead_source" />
           <p class="hp"><label>Leave this empty <input name="company_site" /></label></p>
           <div class="two">
             <div><label for="c-name">Your name</label><input id="c-name" name="name" required autocomplete="name" /></div>

@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, CLIENTS, CERTS, AWARDS, TESTS, RANGES, inRange, ahRange, products, wa } from '../data/site';
-const size = (u: string) => { try { const b = fs.statSync(new URL(`../../public${u}`, import.meta.url)).size; return b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`; } catch { return ''; } };
+const size = (u: string) => { try { const b = fs.statSync(`${process.cwd()}/public${u}`).size; return b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`; } catch { return ''; } };
 const PACK = '/docs/kaycee-tender-pack.zip';
 const ALL = '/docs/spec/kaycee-all-spec-sheets.pdf';
 const certRow = (c: any) => c.rows.filter((r: any) => /no\./i.test(r.label)).map((r: any) => `${r.label} ${r.value}`).join(' · ');

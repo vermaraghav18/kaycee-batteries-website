@@ -1,0 +1,11 @@
+---
+// The visitor-counting notice (shown only when a Google Analytics ID is set). Logic lives in Analytics.astro.
+import { GA_ID } from '../data/site';
+const GA = GA_ID || import.meta.env.PUBLIC_GA_ID || '';
+---
+{GA && (
+  <div class="ccn" data-ccn hidden role="region" aria-label="Visitor counting">
+    <p><span>We would like to count visits with Google Analytics to improve this website. No ads, and we never sell your details.</span> <a href="/privacy/">Privacy Policy</a></p>
+    <div class="ccn-b"><button type="button" class="btn btn-y btn-sm" data-ccn-ok>OK</button><button type="button" class="btn btn-line btn-sm" data-ccn-no>No thanks</button></div>
+  </div>
+)}

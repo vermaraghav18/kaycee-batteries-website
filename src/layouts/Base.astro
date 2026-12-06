@@ -13,6 +13,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import Analytics from '../components/Analytics.astro';
+import AnalyticsNotice from '../components/AnalyticsNotice.astro';
 import CompareTray from '../components/CompareTray.astro';
 import EnquiryTray from '../components/EnquiryTray.astro';
 import { SITE, wa } from '../data/site';
@@ -76,6 +77,13 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
   <script is:inline>try{if(localStorage.getItem('kc-admin')){var l=document.createElement('link');l.rel='stylesheet';l.href='/admin/editor.css';document.head.appendChild(l);addEventListener('DOMContentLoaded',function(){var s=document.createElement('script');s.type='module';s.src='/admin/editor.js';document.body.appendChild(s)})}}catch(e){}</script>
   <script is:inline>try{var P=location.pathname,H=P.indexOf('/hi/')===0;if(!H&&localStorage.getItem('kc-lang')==='hi'&&!localStorage.getItem('kc-admin')&&!/^\/(admin|print)\//.test(P)&&/\/$/.test(P)&&!document.querySelector('meta[name=kc-404]')){location.replace('/hi'+P+location.search+location.hash)}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>/* error log: if a page script breaks, send one short note (error, page) to the editor's Error log. Max 3 per page. */
+(function(){var n=0,seen={};function send(m,s,l){try{if(n>=3||!navigator.sendBeacon)return;var k=m+'|'+s+'|'+l;if(seen[k])return;seen[k]=1;n++;navigator.sendBeacon('/.netlify/functions/admin?action=jslog',JSON.stringify({msg:String(m).slice(0,300),src:String(s||'').slice(0,200),line:l||0,page:location.pathname}))}catch(e){}}
+addEventListener('error',function(e){if(e&&e.message)send(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',function(e){var r=e&&e.reason;send('Promise: '+((r&&r.message)||r),'',0)})})()</script>
+  <script is:inline>/* lead source: remember how the visitor first arrived (Instagram link, Google, direct) and send it with any form */
+try{var q=new URLSearchParams(location.search),u=q.get('utm_source'),r=document.referrer,ext='';try{var h=r&&new URL(r).hostname;if(h&&h!==location.hostname)ext=h.replace(/^www\./,'')}catch(e){}
+var o=JSON.parse(localStorage.getItem('kc-src')||'null');if(u||!o){{o={s:u||(q.get('gclid')?'google ads':ext)||'direct',m:q.get('utm_medium')||'',c:q.get('utm_campaign')||'',l:location.pathname,d:new Date().toISOString().slice(0,10)};localStorage.setItem('kc-src',JSON.stringify(o))}}
+addEventListener('submit',function(e){var f=e.target,i=f&&f.querySelector&&f.querySelector('input[name=lead_source]');if(!i)return;if(navigator.onLine===false){e.preventDefault();e.stopImmediatePropagation();var m=f.querySelector('[data-offline]');if(!m){m=document.createElement('p');m.setAttribute('data-offline','');m.setAttribute('role','alert');m.setAttribute('data-noi18n','');m.className='form-off';var b=f.querySelector('[type=submit]');b.parentNode.insertBefore(m,b)}m.textContent=document.documentElement.lang==='hi'?'इंटरनेट नहीं है। आपका भरा हुआ फ़ॉर्म यहीं है: इंटरनेट आने पर फिर से भेजें।':'No internet right now. Your answers are still here: press the button again when you are back online.';return}var mo=f.querySelector('[data-offline]');if(mo)mo.remove();try{var x=JSON.parse(localStorage.getItem('kc-src')||'null');if(x)i.value=[x.s,x.m,x.c].filter(Boolean).join(' / ')+' · first page '+x.l+' · '+x.d}catch(e){}},true)}catch(e){}</script>
   <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
@@ -251,5 +259,6 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
       nums.forEach((n) => cio.observe(n));
     }
   </script>
+<AnalyticsNotice />
 </body>
 </html>

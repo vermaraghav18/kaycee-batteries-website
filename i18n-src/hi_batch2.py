@@ -112,3 +112,5 @@ S.update({'JPG, PNG or PDF. Big photos are made smaller for you.': 'JPG, PNG य
 S.update({'Privacy Policy': 'प्राइवेसी पॉलिसी', 'Terms of Use': 'इस्तेमाल की शर्तें', 'Your details': 'आपकी जानकारी', 'Using this site': 'इस साइट का इस्तेमाल',
  'What we collect when you use this website, why, who sees it, and how to ask us to change or delete it.': 'इस वेबसाइट पर हम क्या जानकारी लेते हैं, क्यों, उसे कौन देखता है, और उसे बदलने या मिटाने के लिए कैसे कहें।',
  'The simple rules for using this website.': 'इस वेबसाइट के इस्तेमाल के आसान नियम।'})
+# 06-12 visitor-counting notice + lead source in privacy
+S.update({'We would like to count visits with Google Analytics to improve this website. No ads, and we never sell your details.': 'वेबसाइट बेहतर बनाने के लिए हम Google Analytics से विज़िट गिनना चाहते हैं। कोई विज्ञापन नहीं, और हम आपकी जानकारी कभी नहीं बेचते।', 'OK': 'ठीक है', 'No thanks': 'नहीं, धन्यवाद'})

@@ -13,7 +13,7 @@ const withW = products.filter((p) => p.warranty_months).sort((a, b) => (b.warran
     <div class="wrap split" style="align-items:start">
       <div class="formcard">
         <form class="form" name="warranty" method="POST" action="/thank-you/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_site">
-          <input type="hidden" name="form-name" value="warranty" />
+          <input type="hidden" name="form-name" value="warranty" /><input type="hidden" name="lead_source" />
           <p class="hp"><label>Leave this empty <input name="company_site" /></label></p>
           <div class="seg" role="radiogroup">
             <label><input type="radio" name="request" value="Register battery" checked /><span>Register battery</span></label>

@@ -186,8 +186,38 @@ export function leadFromPayload(p) {
 }
 const STATUSES = ['New', 'Called', 'Done'];
 
-/** handle(request, env, publish, store) -> Response.  publish(files, message) does the actual saving. */
+// Error log: short notes when a page script or the server breaks, so we can fix it. No IP, no personal details:
+// only the error text, the page, and the browser name (e.g. "Chrome 131 · Android"). Max 300 notes a day.
+const LOG_PER_DAY = 300;
+const browserOf = (ua = '') => {
+  const b = (ua.match(/(Edg|OPR|SamsungBrowser|Firefox|CriOS|Chrome|Version)\/(\d+)/) || []);
+  const name = { Edg: 'Edge', OPR: 'Opera', CriOS: 'Chrome', Version: 'Safari' }[b[1]] || b[1] || 'Other';
+  const os = /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iPhone/iPad' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'Other';
+  return `${name}${b[2] ? ' ' + b[2] : ''} · ${os}`;
+};
+const cut = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+export async function saveLog(store, rec) {
+  if (!store) return;
+  try {
+    const now = new Date(); const ck = 'logcount/' + now.toISOString().slice(0, 10);
+    const c = (await store.get(ck).catch(() => null)) || { n: 0 };
+    if (c.n >= LOG_PER_DAY) return;
+    await store.set(ck, { n: c.n + 1 });
+    await store.set(`log/${now.getTime()}-${crypto.randomBytes(3).toString('hex')}`, {
+      kind: rec.kind === 'server' ? 'server' : 'page', msg: cut(rec.msg, 300), src: cut(rec.src, 200), line: Number(rec.line) || 0,
+      page: cut(rec.page, 200), browser: cut(rec.browser, 60), at: now.toISOString(),
+    });
+  } catch { /* the log must never break anything */ }
+}
+
+/** handle(request, env, publish, store) -> Response. Any crash is written to the error log and answered politely. */
 export async function handle(req, env, publish, store) {
+  try { return await handleInner(req, env, publish, store); } catch (e) {
+    await saveLog(store, { kind: 'server', msg: (e && e.message) || String(e), page: 'editor server: ' + (new URL(req.url).searchParams.get('action') || '') });
+    return json({ error: 'Something went wrong on the server. Try again in a minute.' }, 500);
+  }
+}
+async function handleInner(req, env, publish, store) {
   const url = new URL(req.url);
   const action = url.searchParams.get('action') || '';
   const authed = () => session(req, env, store);
@@ -199,6 +229,13 @@ export async function handle(req, env, publish, store) {
     const leads = [];
     for (let i = 0; i < keys.length; i += 25) leads.push(...(await Promise.all(keys.slice(i, i + 25).map((k) => store.get(k).catch(() => null)))).filter(Boolean));
     return json({ leads });
+  }
+  if (req.method === 'GET' && action === 'logs') {
+    if (!(await authed())) return json({ error: 'Please log in again' }, 401);
+    if (!store) return json({ logs: [] });
+    const keys = (await store.list('log/')).sort().reverse().slice(0, 200);
+    const logs = (await Promise.all(keys.map((k) => store.get(k).catch(() => null)))).filter(Boolean);
+    return json({ logs });
   }
   if (req.method === 'GET' && action === 'video') {
     if (!(await authed())) return json({ error: 'Please log in again' }, 401);
@@ -212,6 +249,12 @@ export async function handle(req, env, publish, store) {
     } catch { return json({ error: 'Could not reach YouTube. Try again.' }, 502); }
   }
   if (req.method !== 'POST') return json({ error: 'Not found' }, 404);
+  if (action === 'jslog') { // page error note from a visitor's browser (sendBeacon), no login
+    if (Number(req.headers.get('content-length') || 0) > 4000) return json({ ok: false }, 413);
+    let b = {}; try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch { /* ignore */ }
+    if (b && b.msg && !/^Script error\.?$/.test(b.msg) && !/^(chrome|moz|safari)-extension:/.test(b.src || '')) await saveLog(store, { kind: 'page', msg: b.msg, src: b.src, line: b.line, page: b.page, browser: browserOf(req.headers.get('user-agent') || '') });
+    return json({ ok: true });
+  }
   let body = {};
   try { body = await req.json(); } catch { /* empty */ }
   if (action === 'login') {

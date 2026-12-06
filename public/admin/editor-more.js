@@ -24,16 +24,35 @@ export function openManage() {
     ['guides', 'book', 'Guides', 'The 4 help guides, English and Hindi side by side.'],
     ['biz', 'phone', 'Business details', 'Phone numbers, email, address, numbers on the home page, Google Analytics.'],
     ['password', 'key', 'Change password', 'Your editor password.'],
+    ['logs', 'pulse', 'Error log', 'Short notes when something on the website breaks. Usually empty: send it to your web team if not.'],
   ];
   const w = C.panel({ eyebrow: 'Website editor', title: 'Manage', intro: 'Things that are not on one page. Changes here also wait in <b>Changes</b> until you Publish (except Enquiries and Password, which save at once).',
     body: `<div class="kc-hub">${T.map(([k, i, t, d]) => `<button data-go="${k}">${svg(i)}<span><b>${t}</b><em>${d}</em></span></button>`).join('')}</div>` });
   w.addEventListener('click', (e) => {
     const k = e.target.closest('[data-go]')?.dataset.go; if (!k) return;
-    ({ leads: openLeads, batteries: openBatteries, videos: openVideos, faq: openFaq, guides: openGuides, biz: () => C.openBusiness(), password: openPassword })[k]();
+    ({ leads: openLeads, batteries: openBatteries, videos: openVideos, faq: openFaq, guides: openGuides, biz: () => C.openBusiness(), password: openPassword, logs: openLogs })[k]();
   });
 }
 const backBtn = () => `<button class="kc-btn line" data-manage>${svg('grid')}Manage</button>`;
 const wireBack = (w) => w.querySelector('[data-manage]')?.addEventListener('click', () => openManage());
+
+// ---------- Error log ----------
+export async function openLogs() {
+  const w = C.panel({ eyebrow: 'Website health', title: 'Error log', wide: true, intro: 'When a page breaks for a visitor, or the editor server has a problem, a short note lands here (no names or phone numbers). An empty list is good news.',
+    body: '<div class="kc-center" style="padding:40px 0"><div class="kc-spin"></div><p>Loading…</p></div>', foot: backBtn() });
+  wireBack(w);
+  const bd = w.querySelector('.bd');
+  let r; try { r = await fetch(C.API + '?action=logs', { cache: 'no-store' }); } catch { r = null; }
+  if (r && r.status === 401) { bd.innerHTML = `<div class="kc-empty">You are logged out. <a href="/admin/?back=${encodeURIComponent(location.pathname)}">Log in</a> again.</div>`; return; }
+  if (!r || !r.ok) { bd.innerHTML = '<div class="kc-empty">Could not load the error log. Check the internet and try again.</div>'; return; }
+  const logs = (await r.json()).logs || [];
+  const lc = await fetch('/admin/linkcheck.json', { cache: 'no-store' }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  const links = !lc ? '' : lc.broken.length
+    ? `<div class="kc-lead"><div class="top"><b>Link check</b> · ${esc(dateIN(lc.at))}</div><div><b>${lc.broken.length} broken link${lc.broken.length > 1 ? 's' : ''}</b> on the website:</div>${lc.broken.slice(0, 20).map((b) => `<div class="kc-logsub">${esc(b.url)} · on ${b.pages.map(esc).join(', ')}${b.count > b.pages.length ? ` and ${b.count - b.pages.length} more` : ''}</div>`).join('')}</div>`
+    : `<div class="kc-lead s-done"><div class="top"><b>Link check</b> · ${esc(dateIN(lc.at))}</div><div>All ${lc.links.toLocaleString('en-IN')} links and pictures on ${lc.pages} pages work.</div></div>`;
+  if (!logs.length) { bd.innerHTML = links + '<div class="kc-empty">No errors. Everything is working.</div>'; return; }
+  bd.innerHTML = links + `<p class="kc-note">Newest first, last ${logs.length}. Send a screenshot of this list to your web team.</p>` + logs.map((l) => `<div class="kc-lead"><div class="top"><b>${l.kind === 'server' ? 'Server' : 'Page'}</b> · ${esc(dateIN(l.at))}</div><div>${esc(l.msg)}</div><div class="kc-logsub">${esc(l.page || '')}${l.src ? ` · ${esc(l.src)}${l.line ? ':' + l.line : ''}` : ''}${l.browser ? ` · ${esc(l.browser)}` : ''}</div></div>`).join('');
+}
 
 // ---------- Enquiries ----------
 const FORM = { contact: 'Contact', dealer: 'Dealer', warranty: 'Warranty' };
@@ -83,7 +102,8 @@ function leadCard(l) {
   </div>`;
 }
 function downloadCsv(leads) {
-  const q = (v) => `"${String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
+  // a cell starting with = + - @ (or tab/CR) would run as an Excel formula: put a ' in front so it shows as plain text
+  const q = (v) => { let t = String(v ?? '').replace(/\r?\n/g, ' '); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
   const head = ['Date', 'Form', 'Name', 'Mobile', 'City', 'Message', 'Status', 'Other details'];
   const rows = leads.map((l) => [dateIN(l.at), FORM[l.form] || l.form, l.name, l.mobile, l.city, l.message, l.status || 'New',
     Object.entries(l.fields || {}).filter(([k]) => !['name', 'mobile', 'city', 'message'].includes(k)).map(([k, v]) => `${k}: ${v}`).join(' | ')]);

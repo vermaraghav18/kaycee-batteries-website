@@ -202,3 +202,5 @@ img.kc-edited { box-shadow: 0 0 0 3px #FFB020; }
 .kc-live { background: #FFF4DB; border: 1px solid #F3D08A; border-radius: 10px; padding: 10px 12px; font: 600 14px Inter, sans-serif; color: #6B4A00; margin: 10px 0; }
 .kc-f textarea.mono { font: 400 14px/1.5 ui-monospace, Menlo, monospace; }
 .kc-guide .kc-f textarea.mono { min-height: 420px; }
+
+.kc-logsub { font-size: 13px; color: #5E636D; margin-top: 4px; word-break: break-word; }

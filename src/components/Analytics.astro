@@ -1,18 +1,34 @@
 ---
 // GA4 + event tracking (blueprint §17). Events are always pushed to dataLayer;
-// they reach Google Analytics only when PUBLIC_GA_ID is set at build time.
+// they reach Google Analytics only when an ID is set AND the visitor says OK in the notice (DPDP Act: ask first).
 import { GA_ID } from '../data/site';
-// The ID typed in the website editor (Business details) wins; PUBLIC_GA_ID at build time is the fallback. Empty = no tracking.
+// The ID typed in the website editor (Business details) wins; PUBLIC_GA_ID at build time is the fallback. Empty = no tracking, no notice.
 const GA = GA_ID || import.meta.env.PUBLIC_GA_ID || '';
 ---
-{GA && <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA}`}></script>}
 <script is:inline define:vars={{ GA }}>
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
-  if (GA) { gtag('js', new Date()); gtag('config', GA); }
   window.kcTrack = function (name, params) {
     try { gtag('event', name, Object.assign({ page_path: location.pathname }, params || {})); } catch (e) {}
   };
+  if (GA) {
+    var start = function () {
+      if (window.kcGA) return; window.kcGA = 1;
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA); document.head.appendChild(s);
+      gtag('js', new Date()); gtag('config', GA);
+    };
+    var choice = null; try { choice = localStorage.getItem('kc-consent'); } catch (e) {}
+    if (choice === 'yes') start();
+    else if (choice !== 'no' && !document.documentElement.classList.contains('kc-admin')) {
+      document.addEventListener('DOMContentLoaded', function () {
+        var box = document.querySelector('[data-ccn]'); if (!box) return;
+        box.hidden = false;
+        var pick = function (v) { try { localStorage.setItem('kc-consent', v); } catch (e) {} box.hidden = true; if (v === 'yes') start(); };
+        box.querySelector('[data-ccn-ok]').addEventListener('click', function () { pick('yes'); });
+        box.querySelector('[data-ccn-no]').addEventListener('click', function () { pick('no'); });
+      });
+    }
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a,button');
     if (!a) return;

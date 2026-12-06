@@ -11,6 +11,7 @@ import { parseHTML } from 'linkedom';
 import { applyEdits, blocks, textOf, hash, key, norm } from '../public/admin/apply.js';
 import { buildHindiPages, keepTail } from './hindi-pages.mjs';
 import { specPdfs } from './spec-pdfs.mjs';
+import { checkLinks } from './check-links.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -72,3 +73,30 @@ console.log(`[edits] ${data.edits.length} text + ${data.images.length} photo cha
 // spec-sheet PDFs for sheets that changed (after the Hindi pages, so a fallback link also lands in /hi/ pages)
 const sp = await specPdfs(DIST, ROOT);
 console.log(`[spec-pdf] ${sp.total} sheets: ${sp.made} made, ${sp.total - sp.made - sp.fallback} unchanged${sp.fallback ? `, ${sp.fallback} FALLBACK to print page (${sp.links} links)` : ''} in ${sp.ms} ms`);
+
+// Share pictures: WhatsApp and some apps do not show WebP link previews, so every og:image gets a JPG twin
+// (max 1200 px wide, transparent cut-outs on white) and the pages point at the JPG.
+{
+  const t2 = Date.now();
+  const sharp = (await import('sharp')).default;
+  const all = []; const walkAll = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walkAll(p); else if (f.name.endsWith('.html')) all.push(p); } };
+  walkAll(DIST);
+  const RE = /(<meta property="og:image" content=")([^"]+?)\.webp(")/;
+  const made = new Map(); let pagesFixed = 0, missing = 0;
+  for (const file of all) {
+    const html = fs.readFileSync(file, 'utf8'); const m = html.match(RE); if (!m) continue;
+    const url = new URL(m[2] + '.webp'); const src = path.join(DIST, decodeURIComponent(url.pathname)); const out = src.replace(/\.webp$/, '.jpg');
+    if (!made.has(out)) {
+      if (!fs.existsSync(src)) { missing++; made.set(out, false); }
+      else { await sharp(src).resize({ width: 1200, withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true }).toFile(out); made.set(out, true); }
+    }
+    if (made.get(out)) { fs.writeFileSync(file, html.replace(RE, '$1$2.jpg$3')); pagesFixed++; }
+  }
+  console.log(`[og-jpg] ${[...made.values()].filter(Boolean).length} JPG share pictures, ${pagesFixed} pages updated${missing ? `, ${missing} source pictures MISSING` : ''} in ${Date.now() - t2} ms`);
+}
+
+// Link check last (after Hindi pages, PDFs and share pictures): result in dist/admin/linkcheck.json for the editor's Error log
+{
+  const r = checkLinks(DIST);
+  console.log(`[links] ${r.pages} pages, ${r.links} links, ${r.broken.length} broken${r.broken.length ? ': ' + r.broken.slice(0, 5).map((b) => b.url).join(', ') : ''} in ${r.ms} ms`);
+}

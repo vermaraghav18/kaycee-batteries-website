@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import DealerBand from '../components/DealerBand.astro';
 import { RANGES, inRange, ahOf, imgOf, urlOf, slugOf, CERTS, products } from '../data/site';
-const size = (u: string) => { try { const b = fs.statSync(new URL(`../../public${u}`, import.meta.url)).size; return b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`; } catch { return ''; } };
+const size = (u: string) => { try { const b = fs.statSync(`${process.cwd()}/public${u}`).size; return b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`; } catch { return ''; } };
 const spec = (m: string) => `/docs/spec/kaycee-${m.toLowerCase()}-spec-sheet.pdf`;
 const ALL = '/docs/spec/kaycee-all-spec-sheets.pdf';
 ---
