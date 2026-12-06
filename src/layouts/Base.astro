@@ -209,7 +209,10 @@ const local = ['/', '/contact/'].includes(Astro.url.pathname) ? {
     // card -> product page: the battery picture carries over (cross-document view transition, Chrome/Edge/Safari 18.2+)
     let lastCard: HTMLImageElement | null = null;
     document.addEventListener('click', (e) => { const a = (e.target as Element).closest?.('.pcard a'); lastCard = a ? a.closest('.pcard')!.querySelector('.pic img') : null; }, true);
-    addEventListener('pageswap', (e: any) => { if (e.viewTransition && lastCard) lastCard.style.viewTransitionName = 'pimg'; });
+    // a skipped transition (slow page, tab hidden) rejects its promises: that is harmless, so keep it out of the console
+    const quiet = (vt: any) => { vt?.ready?.catch(() => {}); vt?.finished?.catch(() => {}); vt?.updateCallbackDone?.catch(() => {}); };
+    addEventListener('pageswap', (e: any) => { quiet(e.viewTransition); if (e.viewTransition && lastCard) lastCard.style.viewTransitionName = 'pimg'; });
+    addEventListener('pagereveal', (e: any) => quiet(e.viewTransition));
 
     // 06-12 shimmer: picture boxes shimmer until their image has loaded (a broken or slow image never stays hidden: 6 s cap)
     document.querySelectorAll<HTMLElement>('.pcard .pic, .cat .ar, .gal .thumbs button, .hp-card, .pstrip figure, .pstrip a').forEach((box) => {
