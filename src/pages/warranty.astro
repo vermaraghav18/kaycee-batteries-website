@@ -33,7 +33,7 @@ const withW = products.filter((p) => p.warranty_months).sort((a, b) => (b.warran
           </div>
           <div class="two">
             <div><label for="w-city">City</label><input id="w-city" name="city" autocomplete="address-level2" /></div>
-            <div><label for="w-bill">Photo of the bill</label><input id="w-bill" name="bill" type="file" accept="image/*,application/pdf" /><div class="hint">JPG, PNG or PDF</div></div>
+            <div><label for="w-bill">Photo of the bill</label><input id="w-bill" name="bill" type="file" accept="image/*,application/pdf" data-bill /><div class="hint" data-bill-note>JPG, PNG or PDF. Big photos are made smaller for you.</div></div>
           </div>
           <div><label for="w-msg">Problem (for claims)</label><textarea id="w-msg" name="problem" style="min-height:80px"></textarea></div>
           <button class="btn btn-y" type="submit">Send <Icon name="arrow" /></button>
@@ -59,4 +59,57 @@ const withW = products.filter((p) => p.warranty_months).sort((a, b) => (b.warran
       </div>
     </div>
   </section>
+<script>
+  // Netlify refuses a form send over 8 MB (and one that takes over 30 s), and phone photos are often bigger.
+  // So a big bill photo is made smaller here, in the visitor's browser, before the form is sent.
+  const inp = document.querySelector<HTMLInputElement>('[data-bill]');
+  const note = document.querySelector<HTMLElement>('[data-bill-note]');
+  if (inp && note && inp.form) {
+    const form = inp.form;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    const HI = document.documentElement.lang.startsWith('hi');
+    const T = HI
+      ? { work: 'फ़ोटो छोटी की जा रही है…', done: 'फ़ोटो तैयार: {a} → {b}', ok: 'फ़ोटो तैयार ({b})', pdf: 'यह PDF {a} की है, भेजने के लिए बहुत बड़ी है। बिल की फ़ोटो चुनें, या WhatsApp पर भेजें।', big: 'यह फ़ाइल {a} की है, भेजने के लिए बहुत बड़ी है। फ़ोटो (JPG या PNG) चुनें, या WhatsApp पर भेजें।' }
+      : { work: 'Making the photo smaller…', done: 'Photo ready: {a} → {b}', ok: 'Photo ready ({b})', pdf: 'This PDF is {a}, too big to send. Choose a photo of the bill instead, or send it on WhatsApp.', big: 'This file is {a}, too big to send. Choose a photo (JPG or PNG) instead, or send it on WhatsApp.' };
+    const first = note.textContent;
+    const LIMIT = 7 * 1048576; // stay well under Netlify's 8 MB
+    const SMALL = 1.5 * 1048576; // smaller photos are sent as they are
+    const size = (n: number) => (n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1)} MB`);
+    const say = (t: string, bad = false, a = 0, b = 0) => { note.textContent = t.replace('{a}', size(a)).replace('{b}', size(b)); note.style.color = bad ? 'var(--red, #C8102E)' : ''; };
+    let busy = false;
+    const setBusy = (v: boolean) => { busy = v; if (btn) btn.disabled = v; };
+    const canSwap = (() => { try { return typeof DataTransfer !== 'undefined' && !!new DataTransfer().items; } catch { return false; } })();
+    const swap = (f: File) => { const dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; };
+    const load = (f: File) => new Promise<HTMLImageElement>((ok, no) => { const u = URL.createObjectURL(f); const im = new Image(); im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error('decode')); }; im.src = u; });
+    const toJpeg = (im: HTMLImageElement, max: number, q: number) => new Promise<Blob | null>((ok) => {
+      const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const g = c.getContext('2d'); if (!g) return ok(null);
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob(ok, 'image/jpeg', q);
+    });
+    const refuse = (msg: string, f: File) => { inp.value = ''; say(msg, true, f.size); };
+    inp.addEventListener('change', async () => {
+      const f = inp.files && inp.files[0];
+      if (!f) { say(first || ''); return; }
+      const isImg = f.type.startsWith('image/') || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name);
+      if (!isImg) { if (f.size > LIMIT) refuse(T.pdf, f); else say(T.ok, false, 0, f.size); return; }
+      if (f.size <= SMALL) { say(T.ok, false, 0, f.size); return; }
+      if (!canSwap) { if (f.size > LIMIT) refuse(T.big, f); else say(T.ok, false, 0, f.size); return; }
+      setBusy(true); say(T.work);
+      try {
+        const im = await load(f);
+        let blob = await toJpeg(im, 2000, 0.82);
+        if (blob && blob.size > LIMIT) blob = await toJpeg(im, 1400, 0.7);
+        if (!blob || blob.size >= f.size) { if (f.size > LIMIT) refuse(T.big, f); else say(T.ok, false, 0, f.size); return; }
+        swap(new File([blob], (f.name.replace(/\.[^.]+$/, '') || 'bill') + '.jpg', { type: 'image/jpeg', lastModified: Date.now() }));
+        say(T.done, false, f.size, blob.size);
+      } catch {
+        // a photo this browser cannot open (for example HEIC on a computer): send it if it fits, otherwise ask for another
+        if (f.size > LIMIT) refuse(T.big, f); else say(T.ok, false, 0, f.size);
+      } finally { setBusy(false); }
+    });
+    form.addEventListener('submit', (e) => { if (busy) e.preventDefault(); });
+  }
+</script>
 </Base>

@@ -106,3 +106,5 @@ S.update({'See how every battery is tested': 'देखिए हर बैट�
 # 06-12 home trust strip
 S.update({'Supplier to': 'सप्लायर', 'Defence, Railways and State Transport': 'रक्षा, रेलवे और स्टेट ट्रांसपोर्ट के'})
 S.update({'Our plant': 'हमारा प्लांट'})
+# 06-12 bill photo shrink
+S.update({'JPG, PNG or PDF. Big photos are made smaller for you.': 'JPG, PNG या PDF। बड़ी फ़ोटो अपने-आप छोटी हो जाती है।'})
